@@ -13,7 +13,7 @@
 
   // Coming soon (rows only, no game yet). Delete a line when its game goes live.
   [
-    { id: "biology/dna", subject: "Biology", icon: "🧬", title: "DNA Decoder", description: "Transcribe, translate and classify mutations." },
+    // e.g. { id: "biology/cells", subject: "Biology", icon: "🦠", title: "Cell Builder", description: "…" },
   ].forEach((g) => SS.registerGame(Object.assign({ status: "soon" }, g)));
 
   // "Best: 7/8 (Physics)", from the saved best scores
