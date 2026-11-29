@@ -1115,3 +1115,14 @@ body.drawer-open { overflow: hidden; }
 .pop { animation: pop-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pop { animation: fade-in 0.15s ease-out both; } }
+
+/* ---------- Predict & Reveal ---------- */
+.pr-title { margin: 10px 0 0; font-size: 1.25rem; color: var(--amber); }
+.pr-ask { margin: 0 0 8px; color: var(--muted); font-weight: 700; }
+.quiz-option.is-picked { border-color: var(--cyan); background: rgba(77, 217, 255, 0.12); }
+.quiz-option.is-picked .quiz-letter { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
+.pr-stage { margin-top: 14px; }
+.pr-caption { text-align: center; color: var(--cyan); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.pr-verdict { text-align: center; font-size: 1.15rem; font-weight: 900; margin: 8px 0 0; min-height: 1.4em; }
+.pr-verdict.right { color: var(--green); }
+.pr-verdict.wrong { color: var(--red); }
