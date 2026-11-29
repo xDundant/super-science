@@ -1143,3 +1143,32 @@ body.drawer-open { overflow: hidden; }
 .mg-mine.is-solved { animation: mg-flash 0.35s ease-in-out 3; stroke-width: 5; }
 @keyframes mg-flash { 50% { stroke: #fff; filter: drop-shadow(0 0 6px #FFB300); } }
 @media (prefers-reduced-motion: reduce) { .mg-mine.is-solved { animation: none; } }
+
+/* ---------- Spot the Mistake ---------- */
+.sm-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sm-line {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 48px; padding: 12px 14px;
+  text-align: left; font: inherit; color: var(--white); cursor: pointer;
+  background: rgba(77, 217, 255, 0.04); border: 2px solid rgba(77, 217, 255, 0.2); border-radius: 12px;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+}
+.sm-line:hover:not(:disabled) { border-color: var(--amber); }
+.sm-line:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.sm-line:disabled { cursor: default; }
+.sm-num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; border: 2px solid var(--cyan); color: var(--cyan); }
+.sm-text { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05rem; line-height: 1.45; padding-top: 1px; }
+.sm-line.is-wrong { border-color: rgba(255, 77, 94, 0.6); opacity: 0.6; }
+.sm-line.is-wrong .sm-num { border-color: var(--red); color: var(--red); }
+.sm-line.is-mistake { border-color: var(--red); background: rgba(255, 77, 94, 0.14); opacity: 1; }
+.sm-line.is-mistake .sm-text { text-decoration: line-through; text-decoration-color: var(--red); }
+.sm-line.is-mistake .sm-num { background: var(--red); border-color: var(--red); color: var(--bg); }
+.shake { animation: shake 0.4s ease-in-out; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+.sm-feedback { text-align: center; font-weight: 900; font-size: 1.1rem; min-height: 1.4em; margin: 12px 0 0; }
+.sm-feedback.right { color: var(--green); }
+.sm-feedback.wrong { color: var(--red); }
+.sm-fix { margin-top: 10px; padding: 12px 14px; border: 2px solid var(--green); border-radius: 12px; background: rgba(46, 229, 157, 0.08); }
+.sm-fix-label { margin: 0; color: var(--green); font-weight: 800; font-size: 0.9rem; }
+.sm-fix-line { margin: 4px 0 8px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.1rem; font-weight: 700; }
+.sm-fix .note { margin: 0; }
