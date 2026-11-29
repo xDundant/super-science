@@ -29,7 +29,7 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
   - At the end it shows your score with a Try again button that reshuffles the order.
   - The quiz score itself lasts for the current visit only, but the XP you earn is saved (see below).
 - **Sidebar:** 🏠 Home, 📚 Concepts (by subject), 🎮 Minigames, 👤 Profile, 🔊 Sound, and a mini Power Level bar. Always visible on laptops; on phones the ☰ button opens it as a drawer (close it with the backdrop, Escape, ✕ or by choosing an item).
-- **Minigames (`#games`):** the **3-Second Quiz** (`#games/quiz`). Pick a subject, then answer 8 questions (2 each 🟢 Easy, 🟡 Medium, 🟠 Hard, 🔴 Expert) with 3 seconds per question. Best scores are saved per subject; "Copy my score" copies a shareable line.
+- **Minigames (`#games`):** five games, each with its own page. Every game ends on a results screen with the score, a short message, the XP earned, **Copy my score** (a shareable line), **Play again** and **Back to Minigames**. Each hub card shows your best score. See **The minigames** below.
 - **Power Level / XP:** a bar in the header on every page shows your rank, level, XP progress and 🔥 day streak. Tap it to open your **Profile** (`#profile`).
 
 ## Files
@@ -47,8 +47,10 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 | `concepts/<id>.js` | One file per concept: its maths, home-card details and drawing code |
 | `questions/<id>.js` | One file per concept: its quiz questions as plain data |
 | `nav.js` | Sidebar: permanent on laptops, slide-out drawer (☰) on phones |
-| `games/hub.js` | Minigames hub (`#games`) and the "Coming soon" cards |
-| `games/<id>.js` | One file per minigame (e.g. `games/quiz.js`, the 3-Second Quiz at `#games/quiz`) |
+| `games/hub.js` | Minigames hub (`#games`); can also show "Coming soon" cards for games not built yet |
+| `games/kit.js` | Shared minigame tools: seeded random numbers, copy to clipboard, frame-based waits, the standard results screen |
+| `games/<id>.js` | One file per minigame: its rules (tested) and its screen (e.g. `games/quiz.js` at `#games/quiz`) |
+| `games/data/<id>.js` | The content of a minigame (questions, puzzles, rounds, problems) as plain data |
 | `app.js` | Home screen and `#hash` routing (adds the quiz under each concept automatically) |
 | `manifest.json`, `sw.js`, `icons/` | Make it installable and work offline |
 | `tests/*.test.js` | All tests (run together by `tests/run-all.js`) |
@@ -129,7 +131,15 @@ The question tests check that every question has exactly 4 different options, on
 | Score 5/5 on a concept's questions | +25 XP | Once per concept, ever |
 | Earn any XP on a new day (daily streak) | +5 XP, then +1 more for each day in a row, max +15 | Once per day |
 
-| Finish a minigame | +2 XP per correct answer, +10 for a perfect 8/8 | Up to 40 minigame XP per day, then "for fun" |
+| Finish a minigame | See the table below | Up to **60 minigame XP per day** across all games, then "for fun" |
+
+| Minigame | XP (numbers in `xp/config.js` → `minigames`) |
+|---|---|
+| ⏱️ 3-Second Quiz | +2 per correct answer, +10 for a perfect 8/8 |
+| 🎯 Estimate It | +3 / +2 / +1 per round for 3 / 2 / 1 stars |
+| 🔮 Predict & Reveal | +3 per correct prediction |
+| 📈 Match the Graph | +5 per solved round, +2 per speed star |
+| 🕵️ Spot the Mistake | +3 found first try, +1 found on the second try |
 
 - **Anti-farming:** everything pays once. Retaking a question you already got right shows "XP already collected" and earns 0. A day with no *new* XP doesn't earn a streak bonus.
 - **Streak:** counts the days in a row on which you earned XP. Miss a day and it starts again at 1 (+5).
@@ -137,7 +147,7 @@ The question tests check that every question has exactly 4 different options, on
 - **Ranks:** a new rank every 5 levels: Spark (1–4), Charged (5–9), Surge (10–14), Overdrive (15–19), Supernova (20–24), Singularity (25+).
 - **Auras:** cosmetic glow colours for the header bar. Amber from the start, then Cyan at level 5, Red at 10 and White-gold at 15. Pick one on the Profile screen; locked ones are greyed out.
 - **Level up:** a "POWER UP!" banner, an amber glow, and a short vibration on phones that support it. With "reduce motion" turned on in the device settings, these become simple fades, with no movement or pulsing.
-- **Saved** on the device in `localStorage` under the key `superscience.progress`, as `{ version: 2, xp, level, streak, lastActiveDate, completedQuestions, seenConcepts, perfectConcepts, unlockedAuras, chosenAura, minigames: { quiz: { best: { Physics: 6, … } } }, minigameXP: { date, earned } }`. Version 1 saves (before minigames) are upgraded automatically with all progress kept. If the browser blocks storage, XP still works for that visit and the Profile screen shows a warning. **Reset progress** (with a confirm step) is at the bottom of the Profile screen.
+- **Saved** on the device in `localStorage` under the key `superscience.progress`, as `{ version: 3, xp, level, streak, lastActiveDate, completedQuestions, seenConcepts, perfectConcepts, unlockedAuras, chosenAura, minigames: { quiz: { best: { Physics: 6, … } }, estimate: { best: { All: 14 } }, predict: {…}, match: {…}, mistake: {…} }, minigameXP: { date, earned } }`. Games without subjects save their best under `All`. Version 1 saves (before minigames) and version 2 saves (quiz only) are upgraded automatically with all progress kept. If the browser blocks storage, XP still works for that visit and the Profile screen shows a warning. **Reset progress** (with a confirm step) is at the bottom of the Profile screen.
 
 ## Sound effects
 All sounds are made in code with the Web Audio API in **`sound/sfx.js`**. There are no audio files, so nothing to download and no copyright issues. They are simple original synth tones.
@@ -156,6 +166,17 @@ All sounds are made in code with the Web Audio API in **`sound/sfx.js`**. There 
 - **Mute:** the 🔊/🔇 button next to the Power Level bar. The choice is saved on the device (`localStorage` key `superscience.sound`; still works this visit if storage is blocked). If the device has "reduce motion" turned on, sound starts **muted** until you switch it on.
 - **Using sounds in new code (one line):** `SFX.playXP()`, `SFX.playCorrect()`, `SFX.playWrong()`, `SFX.playLevelUp()` or `SFX.playStreak()`. To add a brand-new sound, add a function to `SOUNDS` in `sound/sfx.js`, give it a `PRIORITY`, and add a `playX` line at the bottom.
 
+## The minigames
+Each game's **content** lives in `games/data/<id>.js`, so you can add or change questions without touching the game code. After editing content, run the tests (they check every answer), bump `CACHE_VERSION` in `sw.js`, and push.
+
+| Game | Page | How it plays | Content file and its shape |
+|---|---|---|---|
+| ⏱️ 3-Second Quiz | `#games/quiz` | Pick a subject; 8 questions, 2 per tier (🟢🟡🟠🔴), 3 seconds each. Best saved per subject. | Uses the concepts' own questions in `questions/<id>.js` (each has a `difficulty`). |
+| 🎯 Estimate It | `#games/estimate` | 6 random questions. Drag a slider to your gut guess, **Lock in**, watch the real answer count up on a number line. ⭐⭐⭐ within 10%, ⭐⭐ 25%, ⭐ 50%. Score out of 18 stars. | `games/data/estimate.js`: `{ id, subject, prompt, unit, min, max, log, answer(), how }`. `answer()` **calculates** the answer from named constants; `log: true` for ranges over many powers of ten. |
+| 🔮 Predict & Reveal | `#games/predict` | 6 puzzles. Read the setup, pick one of 3 predictions, tap **Reveal** to watch it happen, then a 2-sentence explanation. Score out of 6. | `games/data/predict.js`: `{ id, subject, title, scenario, options[3], correct, explanation, reveal }`. `reveal.type` picks a reusable animation: `fall` (objects falling side by side), `scale` (a weight lowered into water on a scale), `bars` (bars growing to values), `monty` (a live Monty Hall simulation), `dice` (the 6 × 6 two-dice grid). |
+| 📈 Match the Graph | `#games/match` | 5 rounds. A dashed target curve; sliders draw your curve live with a **match %** meter (average gap between the curves over the visible range). 97% solves it (the curve flashes), solving within 25 s earns a ⭐. **Skip round** shows the answer. Score out of 10 (5 solves + 5 stars). | `games/data/match.js`: `{ id, title, formula, x, y, f(x, p), params: [{ key, label, min, max, step, start }], fits(p) }`. Targets are random (seedable) but always on the slider steps, so 100% is always reachable. `fits` keeps a target on screen. |
+| 🕵️ Spot the Mistake | `#games/mistake` | 5 random worked solutions, each with exactly one wrong line. Tap it. A wrong tap shakes and gives one retry. Then the corrected line and why. Score out of 5. | `games/data/mistake.js`: `{ id, subject, question, lines: [{ text, check }], wrong, fix: { text, check }, why }`. Each `check()` does that line's sum with real numbers; the tests make sure exactly one line (the `wrong` one) fails and the fix passes. |
+
 ## How to add a new minigame
 Use a short id, e.g. `estimate`. Its page is `#games/estimate`.
 
@@ -163,15 +184,17 @@ Use a short id, e.g. `estimate`. Its page is `#games/estimate`.
    - Game rules at the top (no screen code) with a `module.exports` line, so they can be tested.
    - The **hub card**, which is the `SS.registerGame({ ... })` block: `id`, `icon` (an emoji), `title`, `description`, `status: "live"`, `maxScore`. The card appears on the hub automatically; there is no separate card list.
    - `render(root)`: draws the game into `root`. Return a clean-up function that stops timers and loops.
-   - When a game ends, call `SuperScience.xp.recordMinigame({ game: "estimate", subject, score, total }, element)`. It saves the best score and pays XP within the daily cap.
+   - When a game ends, call `SuperScience.gameKit.results(box, { game, title, score, total, message, xp, onAgain })`. It draws the standard results screen, saves the best score and pays `xp` within the shared daily cap.
+   - Put the game's content in `games/data/<id>.js` and its XP numbers in `xp/config.js` under `minigames`.
+   - Add the id to `GAMES` in `xp/engine.js` so its best score is kept when saves are loaded.
 2. **Remove its "Coming soon" entry** from the list at the top of `games/hub.js` (if it has one).
-3. **Register the script in `index.html`:** add `<script src="games/estimate.js"></script>` after `games/hub.js` and before `app.js`.
-4. **Add it to `sw.js`** (`"games/estimate.js"` in `FILES`) and bump `CACHE_VERSION`.
+3. **Register the scripts in `index.html`:** add `<script src="games/data/estimate.js"></script>` then `<script src="games/estimate.js"></script>` after `games/kit.js` and `games/hub.js`, before `nav.js` and `app.js`.
+4. **Add both to `sw.js`** (`FILES`) and bump `CACHE_VERSION`.
 5. **Add `tests/estimate.test.js`** for its rules. `tests/structure.test.js` fails if the file isn't loaded and cached.
 6. Follow the **Animation rules** above: timers use `SS.loop`/`performance.now()`, never `setInterval`.
 
 ### Changing the numbers
-Edit **`xp/config.js`**. Every reward (including `minigames.perCorrect`, `perfectBonus` and `dailyCap`), the streak bonus and cap, the level curve (`firstLevelUp`, `extraPerLevel`), the rank names and the aura unlock levels are there. Then run the tests, bump `CACHE_VERSION` in `sw.js`, and push.
+Edit **`xp/config.js`**. Every reward (including each minigame's XP and the shared `minigames.dailyCap`), the streak bonus and cap, the level curve (`firstLevelUp`, `extraPerLevel`), the rank names and the aura unlock levels are there. Then run the tests, bump `CACHE_VERSION` in `sw.js`, and push.
 
 > With today's 15 concepts there are 1,275 XP of one-off rewards (85 XP per concept: 10 for opening it, 50 for its 5 questions, 25 for a perfect score). That's enough for Level 10 (1,170 XP) without any streak bonuses, so the cyan (Level 5) and red (Level 10) auras are both reachable. White-gold (Level 15) needs more concepts or streak days.
 
