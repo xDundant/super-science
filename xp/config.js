@@ -20,6 +20,7 @@
       "physics/target": { perClear: 4, oneShotBonus: 2 },  // Hit the Target: per cleared level, +bonus for a 1-shot clear
       "physics/righthand": { perCorrect: 2, perfectBonus: 10 }, // Right-Hand Rule Rush: per correct, +bonus for 10/10
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
+      "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
     },
 
     // Daily streak bonus, added the first time you earn XP on a new day.

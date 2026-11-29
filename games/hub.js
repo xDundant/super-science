@@ -13,7 +13,6 @@
 
   // Coming soon (rows only, no game yet). Delete a line when its game goes live.
   [
-    { id: "chemistry/balance", subject: "Chemistry", icon: "⚖️", title: "Balance the Equation", description: "Set the coefficients until every atom is counted." },
     { id: "biology/dna", subject: "Biology", icon: "🧬", title: "DNA Decoder", description: "Transcribe, translate and classify mutations." },
   ].forEach((g) => SS.registerGame(Object.assign({ status: "soon" }, g)));
 

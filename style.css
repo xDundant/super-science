@@ -1280,3 +1280,29 @@ body.drawer-open { overflow: hidden; }
 .od-formula { margin: 4px 0; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1rem; color: var(--muted); }
 .od-formula b { color: var(--white); font-family: system-ui, sans-serif; }
 .od-why { margin-top: 10px; }
+
+/* ---------- Balance the Equation ---------- */
+.bq-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin: 12px 0; padding: 12px 6px; border-radius: 14px; background: rgba(179, 136, 255, 0.06); border: 2px solid rgba(179, 136, 255, 0.25); transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out); }
+.bq-equation.is-solved { border-color: var(--green); background: rgba(46, 229, 157, 0.1); }
+.bq-species { display: flex; align-items: center; gap: 4px; }
+.bq-stepper { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bq-btn { width: 44px; height: 36px; font: inherit; font-size: 1.2rem; font-weight: 900; color: var(--white); background: var(--bg); border: 2px solid rgba(179, 136, 255, 0.5); border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.bq-btn:hover:not(:disabled) { border-color: var(--amber); }
+.bq-btn:active:not(:disabled) { transform: scale(0.94); }
+.bq-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.bq-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.bq-coeff { font-size: 1.4rem; font-weight: 900; color: var(--amber); min-width: 1.6em; text-align: center; font-variant-numeric: tabular-nums; }
+.bq-formula { font-size: 1.3rem; font-weight: 700; }
+.bq-formula sub { font-size: 0.7em; }
+.bq-plus, .bq-arrow { font-size: 1.3rem; font-weight: 900; color: var(--muted); }
+.bq-arrow { color: var(--violet); padding: 0 4px; }
+.bq-table { width: 100%; max-width: 420px; margin: 4px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bq-table th, .bq-table td { padding: 6px 8px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.bq-table thead th { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.bq-table tbody th { color: var(--violet); font-weight: 800; }
+.bq-table td { font-weight: 800; font-size: 1.1rem; }
+.bq-table td.pop { display: table-cell; }
+.bq-ok { color: var(--red); }
+.is-ok .bq-ok { color: var(--green); }
+.bq-feedback.hint { color: var(--amber); }
+.bq-checks { text-align: center; }
