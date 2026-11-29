@@ -44,6 +44,21 @@ assert.strictEqual(fromV2.xp, 437);
 assert.deepStrictEqual(fromV2.minigames.quiz.best, { Physics: 7, Mixed: 4 }, "v2 quiz best scores kept");
 assert.deepStrictEqual(fromV2.minigames.estimate.best, {}, "new games start empty");
 assert.deepStrictEqual(fromV2.minigameXP, { date: "2026-11-21", earned: 22 });
+// A version 3 save (all five Mixed games) is upgraded to v4: everything kept, signature games start empty
+const v3Save = { ...oldSave, version: 3, minigames: { quiz: { best: { Physics: 7 } }, estimate: { best: { All: 12 } }, mistake: { best: { All: 4 } } }, minigameXP: { date: "2026-11-25", earned: 40 } };
+const fromV3 = E.normalizeState(JSON.parse(JSON.stringify(v3Save)));
+assert.strictEqual(E.VERSION, 4);
+assert.strictEqual(fromV3.version, 4);
+assert.strictEqual(fromV3.xp, 437);
+assert.deepStrictEqual(fromV3.minigames.quiz.best, { Physics: 7 });
+assert.deepStrictEqual(fromV3.minigames.estimate.best, { All: 12 });
+assert.deepStrictEqual(fromV3.minigames.mistake.best, { All: 4 });
+assert.deepStrictEqual(fromV3.minigames["physics/target"].best, {}, "signature games start empty");
+assert.deepStrictEqual(fromV3.minigameXP, { date: "2026-11-25", earned: 40 });
+// A v4 signature best score survives a reload
+const v4 = E.normalizeState(JSON.parse(JSON.stringify(E.recordMinigame(fromV3, { game: "physics/target", score: 15, total: 18, xp: 10 }, day(30)).state)));
+assert.deepStrictEqual(v4.minigames["physics/target"].best, { All: 15 });
+assert.strictEqual(M.dailyCap, 80, "daily minigame cap is 80 XP");
 delete globalThis.localStorage;
 console.log("Migration: v1 save with 437 XP → v" + migrated.version + " with", migrated.xp, "XP, all progress kept");
 

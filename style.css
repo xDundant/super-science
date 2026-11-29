@@ -1172,3 +1172,50 @@ body.drawer-open { overflow: hidden; }
 .sm-fix-label { margin: 0; color: var(--green); font-weight: 800; font-size: 0.9rem; }
 .sm-fix-line { margin: 4px 0 8px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.1rem; font-weight: 700; }
 .sm-fix .note { margin: 0; }
+
+/* ---------- Minigames hub: Mixed Challenge + subject cards ---------- */
+.hub-heading { margin: 22px 0 10px; font-size: 1.1rem; color: var(--white); letter-spacing: 0.02em; }
+.hub-heading:first-of-type { margin-top: 4px; }
+.subject-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.subject-card { padding: 14px 14px 10px; background: var(--panel); border: 1px solid rgba(77, 217, 255, 0.15); border-radius: 18px; }
+.subject-maths { border-color: rgba(255, 179, 0, 0.35); }
+.subject-physics { border-color: rgba(77, 217, 255, 0.35); }
+.subject-chemistry { border-color: rgba(179, 136, 255, 0.35); }
+.subject-biology { border-color: rgba(46, 229, 157, 0.35); }
+.subject-card-title { margin: 0 0 8px; }
+.sig-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sig-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.sig-row:first-child { border-top: 0; }
+.sig-row.is-soon { opacity: 0.5; }
+.sig-icon { font-size: 1.7rem; line-height: 1; flex: none; }
+.sig-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.sig-name { font-weight: 800; color: var(--amber); }
+.sig-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.sig-play { flex: none; width: auto; margin: 0; padding: 10px 18px; min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; }
+.sig-empty { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+
+/* Small "−" / "+" nudge buttons beside a slider (for precise taps on phones) */
+.nudge-row { display: flex; align-items: flex-end; gap: 8px; }
+.nudge-row .control { flex: 1; min-width: 0; }
+.nudge { flex: none; width: 44px; height: 44px; margin-bottom: 22px; font: inherit; font-size: 1.3rem; font-weight: 900; color: var(--white); background: var(--bg); border: 2px solid rgba(77, 217, 255, 0.4); border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+.nudge:hover:not(:disabled) { border-color: var(--amber); }
+.nudge:active:not(:disabled) { transform: scale(0.94); }
+.nudge:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.nudge:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Hit the Target ---------- */
+.ht-tip { margin: 2px 0 10px; }
+.ht-stage { margin-top: 6px; }
+.ht-svg { display: block; width: 100%; height: auto; border-radius: 12px; touch-action: pan-y; }
+.ht-shots { display: flex; justify-content: center; gap: 10px; margin: 10px 0 0; font-size: 1.2rem; }
+.ht-shot.is-left { color: var(--amber); }
+.ht-shot.is-hit { color: var(--green); }
+.ht-shot.is-miss { color: rgba(169, 180, 214, 0.35); }
+.ht-feedback { text-align: center; font-weight: 900; font-size: 1.1rem; min-height: 1.5em; margin: 6px 0 0; }
+.ht-feedback.right { color: var(--green); }
+.ht-feedback.wrong { color: var(--red); }
+.ht-actions { align-items: center; }
+.ht-stars { flex-basis: 100%; text-align: center; font-size: 2rem; letter-spacing: 0.15em; color: var(--amber); margin: 0; text-shadow: 0 0 14px rgba(255, 179, 0, 0.5); }
+.ht-stars.stars-0 { color: var(--muted); text-shadow: none; }
+.nudge-row .control-label { font-size: 0.95rem; white-space: nowrap; }
+.nudge-row .control-label strong { font-size: 1.2rem; }

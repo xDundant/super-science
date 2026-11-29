@@ -8,10 +8,14 @@
     : require("./config.js");
 
   // Save format version. 2 added minigame best scores and the daily minigame XP tracker;
-  // 3 added best scores for the other four minigames.
+  // 3 added best scores for the other four minigames;
+  // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target").
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 3;
-  const GAMES = ["quiz", "estimate", "predict", "match", "mistake"];
+  const VERSION = 4;
+  const GAMES = [
+    "quiz", "estimate", "predict", "match", "mistake",                               // Mixed Challenge
+    "physics/target", "physics/righthand", "maths/odds", "chemistry/balance", "biology/dna", // signature games
+  ];
   const emptyMinigames = () => Object.fromEntries(GAMES.map((g) => [g, { best: {} }]));
 
   /* ---------- Levels and ranks ---------- */
@@ -103,8 +107,8 @@
   // Clean up anything loaded from storage, so broken or edited data can't break the app.
   function normalizeState(raw) {
     const s = freshState();
-    // Version 1 saves are upgraded: same fields, plus the new minigame ones (empty).
-    if (!raw || typeof raw !== "object" || ![1, 2, VERSION].includes(raw.version)) return s;
+    // Version 1–3 saves are upgraded: same fields, plus the newer minigame ones (empty).
+    if (!raw || typeof raw !== "object" || ![1, 2, 3, VERSION].includes(raw.version)) return s;
     const ids = (list) => Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === "string"))] : [];
     s.xp = Number.isFinite(raw.xp) && raw.xp > 0 ? Math.floor(raw.xp) : 0;
     s.streak = Number.isFinite(raw.streak) && raw.streak > 0 ? Math.floor(raw.streak) : 0;
