@@ -1,7 +1,7 @@
 /* Super Science service worker: makes the app work offline.
  * When you change any file, bump CACHE_VERSION so phones get the new version.
  */
-const CACHE_VERSION = "super-science-v18";
+const CACHE_VERSION = "super-science-v19";
 const FILES = [
   "./",
   "index.html",
@@ -58,6 +58,8 @@ const FILES = [
   "games/target.js",
   "games/data/righthand.js",
   "games/righthand.js",
+  "games/data/odds.js",
+  "games/odds.js",
   "nav.js",
   "app.js",
   "manifest.json",

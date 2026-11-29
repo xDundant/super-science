@@ -1244,3 +1244,39 @@ body.drawer-open { overflow: hidden; }
 .rh-maths { margin: 0 0 6px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--green); }
 .rh-step { margin: 2px 0; color: var(--white); line-height: 1.4; }
 @media (min-width: 700px) { .rh-options { grid-template-columns: repeat(4, 1fr); } .rh-option.rh-none { grid-column: auto; flex-direction: column; } }
+
+/* ---------- Beat the Odds ---------- */
+.od-cards { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: stretch; }
+@media (min-width: 640px) { .od-cards { grid-template-columns: 1fr auto 1fr; } }
+.od-vs { align-self: center; text-align: center; font-weight: 900; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.od-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 110px; padding: 16px 14px; font: inherit; color: var(--white); text-align: center; cursor: pointer;
+  background: rgba(77, 217, 255, 0.04); border: 2px solid rgba(77, 217, 255, 0.25); border-radius: 14px; touch-action: manipulation;
+  transition: border-color 0.15s ease-out, transform 0.15s var(--ease-out), background-color 0.15s ease-out;
+}
+.od-card:hover:not(:disabled) { border-color: var(--amber); }
+.od-card:active:not(:disabled) { transform: scale(0.98); }
+.od-card:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.od-card:disabled { cursor: default; }
+.od-card.is-picked { border-color: var(--cyan); background: rgba(77, 217, 255, 0.12); }
+.od-card.is-correct { border-color: var(--green); background: rgba(46, 229, 157, 0.14); }
+.od-card.is-wrong { border-color: var(--red); background: rgba(255, 77, 94, 0.14); }
+.od-letter { position: absolute; top: 8px; left: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 0.85rem; border: 2px solid var(--amber); color: var(--amber); }
+.od-icon { font-size: 1.8rem; line-height: 1; }
+.od-text { font-weight: 700; line-height: 1.35; }
+.od-sim { margin-top: 12px; }
+.od-count { text-align: center; color: var(--muted); margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.od-count b { color: var(--white); }
+.od-bar-row { display: grid; grid-template-columns: 24px 1fr 64px; align-items: center; gap: 10px; margin: 8px 0; }
+.od-bar-label { font-weight: 900; color: var(--amber); text-align: center; }
+.od-track { position: relative; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.od-fill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); border-radius: 999px; will-change: transform; }
+.od-a .od-fill { background: var(--amber); }
+.od-b .od-fill { background: var(--cyan); }
+.od-exact { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--white); box-shadow: 0 0 6px rgba(255, 255, 255, 0.8); }
+.od-bar-pct { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.od-bar-row.is-winner .od-bar-pct { color: var(--green); }
+.od-formula { margin: 4px 0; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1rem; color: var(--muted); }
+.od-formula b { color: var(--white); font-family: system-ui, sans-serif; }
+.od-why { margin-top: 10px; }
