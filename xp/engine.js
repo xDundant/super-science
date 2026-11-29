@@ -7,9 +7,12 @@
     ? window.SuperScienceXPConfig
     : require("./config.js");
 
-  // Save format version. 2 added minigame best scores and the daily minigame XP tracker.
+  // Save format version. 2 added minigame best scores and the daily minigame XP tracker;
+  // 3 added best scores for the other four minigames.
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 2;
+  const VERSION = 3;
+  const GAMES = ["quiz", "estimate", "predict", "match", "mistake"];
+  const emptyMinigames = () => Object.fromEntries(GAMES.map((g) => [g, { best: {} }]));
 
   /* ---------- Levels and ranks ---------- */
 
@@ -92,7 +95,7 @@
       perfectConcepts: [],    // concept ids already scored 5/5 (paid once)
       unlockedAuras: ["amber"],
       chosenAura: "amber",
-      minigames: { quiz: { best: {} } },        // best score per subject, e.g. { Physics: 6 }
+      minigames: emptyMinigames(),              // best score per game, e.g. quiz.best = { Physics: 6 }, estimate.best = { All: 14 }
       minigameXP: { date: null, earned: 0 },    // minigame XP earned on `date` (for the daily cap)
     };
   }
@@ -101,7 +104,7 @@
   function normalizeState(raw) {
     const s = freshState();
     // Version 1 saves are upgraded: same fields, plus the new minigame ones (empty).
-    if (!raw || typeof raw !== "object" || (raw.version !== 1 && raw.version !== VERSION)) return s;
+    if (!raw || typeof raw !== "object" || ![1, 2, VERSION].includes(raw.version)) return s;
     const ids = (list) => Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === "string"))] : [];
     s.xp = Number.isFinite(raw.xp) && raw.xp > 0 ? Math.floor(raw.xp) : 0;
     s.streak = Number.isFinite(raw.streak) && raw.streak > 0 ? Math.floor(raw.streak) : 0;
@@ -114,10 +117,11 @@
     s.unlockedAuras = aurasForLevel(s.level);
     s.chosenAura = s.unlockedAuras.includes(raw.chosenAura) ? raw.chosenAura : "amber";
     // Minigames (version 2+): only keep sensible numbers
-    const best = raw.minigames && raw.minigames.quiz && raw.minigames.quiz.best;
-    if (best && typeof best === "object") {
-      for (const [subject, score] of Object.entries(best)) {
-        if (typeof subject === "string" && Number.isInteger(score) && score >= 0 && score <= 100) s.minigames.quiz.best[subject] = score;
+    for (const game of GAMES) {
+      const best = raw.minigames && raw.minigames[game] && raw.minigames[game].best;
+      if (!best || typeof best !== "object") continue;
+      for (const [key, score] of Object.entries(best)) {
+        if (typeof key === "string" && Number.isInteger(score) && score >= 0 && score <= 1000) s.minigames[game].best[key] = score;
       }
     }
     const mx = raw.minigameXP;
@@ -191,20 +195,23 @@
     return Math.max(0, CONFIG.minigames.dailyCap - used);
   }
 
-  // A finished minigame: { game: "quiz", subject, score, total }.
-  // Saves the best score, and pays perCorrect × score (+ perfectBonus for a perfect game),
-  // but never more than what's left of today's minigame cap.
-  function recordMinigame(state, { game, subject, score, total }, now = new Date()) {
+  // XP a 3-Second Quiz is worth before the cap (other games work out their own `xp`)
+  const quizXP = (score, total) => score * CONFIG.minigames.quiz.perCorrect + (score === total && total > 0 ? CONFIG.minigames.quiz.perfectBonus : 0);
+
+  // A finished minigame: { game, subject, score, total, xp }.
+  //   subject: e.g. "Physics" for the quiz, "All" for games without subjects
+  //   xp:      what the game says it's worth (from its numbers in config.js); the quiz may leave it out
+  // Saves the best score and pays the XP, but never more than what's left of today's minigame cap.
+  function recordMinigame(state, { game, subject = "All", score, total, xp }, now = new Date()) {
     const s = JSON.parse(JSON.stringify(state));
-    const M = CONFIG.minigames;
     const today = dateKey(now);
-    if (!s.minigames) s.minigames = { quiz: { best: {} } };
+    if (!s.minigames) s.minigames = emptyMinigames();
     if (!s.minigames[game]) s.minigames[game] = { best: {} };
     const previousBest = s.minigames[game].best[subject];
     const newBest = previousBest === undefined || score > previousBest;
     if (newBest) s.minigames[game].best[subject] = score;
 
-    const earned = score * M.perCorrect + (score === total && total > 0 ? M.perfectBonus : 0);
+    const earned = Number.isFinite(xp) ? Math.max(0, Math.floor(xp)) : quizXP(score, total);
     const left = minigameXPLeft(s, now);
     const paid = Math.min(earned, left);
     if (!s.minigameXP || s.minigameXP.date !== today) s.minigameXP = { date: today, earned: 0 };
@@ -224,7 +231,7 @@
   }
 
   const ENGINE = {
-    CONFIG, VERSION, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
+    CONFIG, VERSION, GAMES, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
     dateKey, streakBonus, currentStreak, freshState, normalizeState, award, chooseAura, recordMinigame, minigameXPLeft,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = ENGINE;

@@ -8,11 +8,14 @@
     firstCorrectQuestion: 10,  // first time you get a particular question right
     perfectScore: 25,          // first perfect score (5/5) on a concept's questions
 
-    // Minigames (e.g. the 3-Second Quiz). These CAN be replayed, so they are capped per day.
+    // Minigames. These CAN be replayed, so ALL minigame XP together is capped per day.
     minigames: {
-      perCorrect: 2,      // XP for each correct answer in a game
-      perfectBonus: 10,   // extra XP for a perfect game (e.g. 8/8)
-      dailyCap: 40,       // most minigame XP you can earn in one day (then it's just for fun)
+      dailyCap: 60,                              // most minigame XP you can earn in one day (then it's just for fun)
+      quiz: { perCorrect: 2, perfectBonus: 10 }, // 3-Second Quiz: per correct answer, +bonus for 8/8
+      estimate: { byStars: [0, 1, 2, 3] },       // Estimate It: XP for 0, 1, 2 or 3 stars in a round
+      predict: { perCorrect: 3 },                // Predict & Reveal: per correct prediction
+      match: { perSolved: 5 },                   // Match the Graph: per solved round
+      mistake: { firstTry: 3, secondTry: 1 },    // Spot the Mistake: found first try / second try
     },
 
     // Daily streak bonus, added the first time you earn XP on a new day.

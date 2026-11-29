@@ -1097,3 +1097,21 @@ body.drawer-open { overflow: hidden; }
 .q3-reached { margin: 10px 0 0; font-size: 1.05rem; }
 .q3-xp { margin: 8px 0 0; color: var(--amber); font-weight: 700; min-height: 1.4em; }
 .q3-share { margin: 10px auto 0; max-width: 460px; padding: 10px; border-radius: 10px; background: var(--bg); user-select: all; }
+
+/* Shared minigame bits */
+.btn-link { text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; }
+.game-end .quiz-score small { font-size: 1rem; }
+.game-detail { margin: 6px 0 0; color: var(--muted); }
+.game-progress { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 0.9rem; }
+.game-prompt { font-size: 1.15rem; font-weight: 700; line-height: 1.45; margin: 12px 0; }
+
+/* Estimate It */
+.est-unit { color: var(--muted); font-weight: 600; }
+.est-guess { text-align: center; font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 900; color: var(--cyan); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.est-line-wrap { margin-top: 12px; }
+.est-reveal { text-align: center; font-weight: 800; color: var(--amber); font-size: 1.1rem; margin: 10px 0 0; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.est-stars { text-align: center; font-size: 2.2rem; letter-spacing: 0.15em; color: var(--amber); margin: 4px 0 0; min-height: 1.2em; text-shadow: 0 0 14px rgba(255, 179, 0, 0.5); }
+.est-stars.stars-0 { color: var(--muted); text-shadow: none; }
+.pop { animation: pop-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: fade-in 0.15s ease-out both; } }

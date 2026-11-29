@@ -9,7 +9,7 @@
   // Coming soon (cards only, no game yet)
   [
     { id: "predict", icon: "🔮", title: "Predict & Reveal", description: "Guess what happens next, then watch the simulation." },
-    { id: "match-graph", icon: "📈", title: "Match the Graph", description: "Drag the sliders until your curve matches the target." },
+    { id: "match", icon: "📈", title: "Match the Graph", description: "Drag the sliders until your curve matches the target." },
     { id: "estimate", icon: "🎯", title: "Estimate It", description: "No calculator: how close can your gut feeling get?" },
     { id: "mistake", icon: "🕵️", title: "Spot the Mistake", description: "One step in the working is wrong. Can you find it?" },
   ].forEach((g) => SS.registerGame(Object.assign({ status: "soon" }, g)));
@@ -19,12 +19,13 @@
     const best = SS.xp && SS.xp.state.minigames && SS.xp.state.minigames[game.id] && SS.xp.state.minigames[game.id].best;
     if (!best || !Object.keys(best).length) return "";
     const [subject, score] = Object.entries(best).sort((a, b) => b[1] - a[1])[0];
-    return `Best: ${score}/${game.maxScore || 8} (${subject})`;
+    return `Best: ${score}/${game.maxScore || 8}${subject === "All" ? "" : ` (${subject})`}`;
   }
 
   SS.renderGamesHub = function (section) {
     const live = SS.games.filter((g) => g.status === "live");
-    const soon = SS.games.filter((g) => g.status !== "live");
+    // A "Coming soon" card disappears once a live game with the same id is registered
+    const soon = SS.games.filter((g) => g.status !== "live" && !live.some((l) => l.id === g.id));
     section.insertAdjacentHTML("beforeend", `
       <p class="intro">Quick games to test what you know. Correct answers earn XP (up to a daily limit).</p>
       <ul class="cards game-cards">

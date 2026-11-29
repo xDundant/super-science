@@ -42,6 +42,12 @@ for (const g of list("games")) {
   assert.ok(cached.includes(f), `${f} is not in the FILES list in sw.js`);
   assert.ok(scripts.indexOf(f) < appAt, `${f} must be loaded before app.js`);
 }
+// Game content files (games/data/*.js) too
+if (fs.existsSync(path.join(root, "games/data"))) for (const d of list("games/data")) {
+  const f = `games/data/${d}.js`;
+  assert.ok(scripts.includes(f) && cached.includes(f), `${f} must be loaded in index.html and cached in sw.js`);
+  assert.ok(scripts.indexOf(f) < scripts.indexOf(`games/${d}.js`), `${f} must load before games/${d}.js`);
+}
 for (const f of ["nav.js"]) { assert.ok(scripts.includes(f) && cached.includes(f), `${f} must be loaded and cached`); }
 console.log(`Checked ${concepts.length} concepts are fully wired up`);
 console.log("All structure tests passed ✅");

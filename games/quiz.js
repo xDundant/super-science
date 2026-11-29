@@ -221,6 +221,7 @@
               <button type="button" class="btn" data-act="copy">Copy my score</button>
               <button type="button" class="btn-secondary" data-act="again">Play again</button>
               <button type="button" class="btn-secondary" data-act="subjects">Change subject</button>
+              <a class="btn-secondary btn-link" href="#games">Back to Minigames</a>
             </div>
             <p class="q3-share" hidden></p>
           </div>`;
