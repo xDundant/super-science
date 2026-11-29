@@ -13,7 +13,6 @@
 
   // Coming soon (rows only, no game yet). Delete a line when its game goes live.
   [
-    { id: "physics/righthand", subject: "Physics", icon: "🧲", title: "Right-Hand Rule Rush", description: "Which way is the magnetic force? Beat the clock." },
     { id: "maths/odds", subject: "Maths", icon: "🎲", title: "Beat the Odds", description: "Pick the more likely event, then watch 1,000 trials." },
     { id: "chemistry/balance", subject: "Chemistry", icon: "⚖️", title: "Balance the Equation", description: "Set the coefficients until every atom is counted." },
     { id: "biology/dna", subject: "Biology", icon: "🧬", title: "DNA Decoder", description: "Transcribe, translate and classify mutations." },
