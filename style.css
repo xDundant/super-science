@@ -1126,3 +1126,20 @@ body.drawer-open { overflow: hidden; }
 .pr-verdict { text-align: center; font-size: 1.15rem; font-weight: 900; margin: 8px 0 0; min-height: 1.4em; }
 .pr-verdict.right { color: var(--green); }
 .pr-verdict.wrong { color: var(--red); }
+
+/* ---------- Match the Graph ---------- */
+.mg-formula { margin: 4px 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--cyan); font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+.mg-meter { position: relative; height: 14px; margin-top: 12px; border-radius: 999px; background: rgba(77, 217, 255, 0.12); overflow: hidden; }
+.mg-meter-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--cyan); border-radius: 999px; will-change: transform; }
+.mg-meter-fill.is-close { background: var(--amber); }
+.mg-meter-goal { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--green); }
+.mg-status { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.mg-pct { font-weight: 900; font-size: 1.1rem; color: var(--amber); }
+.mg-clock { color: var(--muted); font-size: 0.9rem; align-self: center; }
+.mg-verdict { text-align: center; font-size: 1.1rem; font-weight: 900; min-height: 1.4em; margin: 8px 0 0; }
+.mg-verdict.right { color: var(--green); }
+.mg-verdict.wrong { color: var(--red); }
+.mg-answer { text-align: center; }
+.mg-mine.is-solved { animation: mg-flash 0.35s ease-in-out 3; stroke-width: 5; }
+@keyframes mg-flash { 50% { stroke: #fff; filter: drop-shadow(0 0 6px #FFB300); } }
+@media (prefers-reduced-motion: reduce) { .mg-mine.is-solved { animation: none; } }

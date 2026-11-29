@@ -14,7 +14,7 @@
       quiz: { perCorrect: 2, perfectBonus: 10 }, // 3-Second Quiz: per correct answer, +bonus for 8/8
       estimate: { byStars: [0, 1, 2, 3] },       // Estimate It: XP for 0, 1, 2 or 3 stars in a round
       predict: { perCorrect: 3 },                // Predict & Reveal: per correct prediction
-      match: { perSolved: 5 },                   // Match the Graph: per solved round
+      match: { perSolved: 5, perStar: 2 },       // Match the Graph: per solved round, +bonus per ⭐ (solved fast)
       mistake: { firstTry: 3, secondTry: 1 },    // Spot the Mistake: found first try / second try
     },
 
