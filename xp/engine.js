@@ -9,9 +9,13 @@
 
   // Save format version. 2 added minigame best scores and the daily minigame XP tracker;
   // 3 added best scores for the other four minigames;
-  // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target").
+  // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target");
+  // 5 added personalisation: subjects, goal, onboardingDone, exploreEverything, lastConceptId, activityByDate.
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 4;
+  const VERSION = 5;
+  const SUBJECTS = ["Maths", "Physics", "Chemistry", "Biology"];
+  const GOALS = ["hsc", "curious"];      // "HSC revision" / "Just curious"
+  const ACTIVITY_DAYS = 60;              // how many days of activityByDate to keep
   const GAMES = [
     "quiz", "estimate", "predict", "match", "mistake",                               // Mixed Challenge
     "physics/target", "physics/righthand", "maths/odds", "chemistry/balance", "biology/dna", // signature games
@@ -101,6 +105,13 @@
       chosenAura: "amber",
       minigames: emptyMinigames(),              // best score per game, e.g. quiz.best = { Physics: 6 }, estimate.best = { All: 14 }
       minigameXP: { date: null, earned: 0 },    // minigame XP earned on `date` (for the daily cap)
+      // Personalisation (version 5). Nothing personal: just choices, all kept on this device.
+      subjects: [],              // chosen on the welcome screen, e.g. ["Physics", "Maths"]
+      goal: null,                // "hsc" or "curious"
+      onboardingDone: false,     // true once the welcome screen has been answered or skipped
+      exploreEverything: false,  // true = ignore the chosen subjects and show everything
+      lastConceptId: null,       // the concept opened most recently (for "Continue")
+      activityByDate: {},        // days XP was earned: { "2026-11-30": 35 } (XP that day; 0 = amount unknown)
     };
   }
 
@@ -108,7 +119,7 @@
   function normalizeState(raw) {
     const s = freshState();
     // Version 1–3 saves are upgraded: same fields, plus the newer minigame ones (empty).
-    if (!raw || typeof raw !== "object" || ![1, 2, 3, VERSION].includes(raw.version)) return s;
+    if (!raw || typeof raw !== "object" || ![1, 2, 3, 4, VERSION].includes(raw.version)) return s;
     const ids = (list) => Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === "string"))] : [];
     s.xp = Number.isFinite(raw.xp) && raw.xp > 0 ? Math.floor(raw.xp) : 0;
     s.streak = Number.isFinite(raw.streak) && raw.streak > 0 ? Math.floor(raw.streak) : 0;
@@ -132,7 +143,78 @@
     if (mx && typeof mx.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(mx.date) && Number.isFinite(mx.earned) && mx.earned >= 0) {
       s.minigameXP = { date: mx.date, earned: Math.min(Math.floor(mx.earned), CONFIG.minigames.dailyCap) };
     }
+
+    // Personalisation (version 5)
+    if (raw.version === VERSION) {
+      s.subjects = sortSubjects(Array.isArray(raw.subjects) ? raw.subjects : []);
+      s.goal = GOALS.includes(raw.goal) ? raw.goal : null;
+      s.onboardingDone = raw.onboardingDone === true;
+      s.exploreEverything = raw.exploreEverything === true;
+      s.lastConceptId = typeof raw.lastConceptId === "string" && raw.lastConceptId.length < 100 ? raw.lastConceptId : null;
+      if (raw.activityByDate && typeof raw.activityByDate === "object") {
+        for (const [d, xp] of Object.entries(raw.activityByDate)) {
+          if (DATE.test(d) && Number.isFinite(xp) && xp >= 0) s.activityByDate[d] = Math.floor(xp);
+        }
+      }
+    } else {
+      // An older save. Anyone who already has progress skips the welcome screen, with every subject
+      // and "Just curious" (exactly like pressing Skip); they can change it in their Profile.
+      const hasProgress = s.xp > 0 || s.seenConcepts.length > 0 || s.completedQuestions.length > 0 ||
+        GAMES.some((g) => Object.keys(s.minigames[g].best).length > 0);
+      if (hasProgress) Object.assign(s, skippedChoices());
+      // Fill in the streak days we know about (the amount of XP on those days is unknown, so 0)
+      if (s.lastActiveDate && s.streak > 0) {
+        const [y, m, d] = s.lastActiveDate.split("-").map(Number);
+        for (let k = 0; k < Math.min(s.streak, ACTIVITY_DAYS); k++) s.activityByDate[dateKey(new Date(y, m - 1, d - k))] = 0;
+      }
+    }
+    s.activityByDate = pruneActivity(s.activityByDate);
     return s;
+  }
+
+  /* ---------- Personalisation ---------- */
+  const DATE = /^\d{4}-\d{2}-\d{2}$/;
+  // Keep known subjects only, once each, in the usual order
+  const sortSubjects = (list) => SUBJECTS.filter((x) => list.includes(x));
+  const skippedChoices = () => ({ subjects: SUBJECTS.slice(), goal: "curious", onboardingDone: true, exploreEverything: true });
+  // Keep the most recent ACTIVITY_DAYS days only (so the save stays small)
+  function pruneActivity(byDate) {
+    const keep = Object.keys(byDate).sort().slice(-ACTIVITY_DAYS);
+    return Object.fromEntries(keep.map((d) => [d, byDate[d]]));
+  }
+
+  // Show the welcome screen? Only to brand-new users: never answered it AND no progress at all.
+  function needsOnboarding(state) {
+    return !state.onboardingDone && !(state.xp > 0) && state.seenConcepts.length === 0 && state.completedQuestions.length === 0;
+  }
+
+  // The welcome screen was answered ({ subjects, goal }) or skipped ({ skipped: true }).
+  // Skip = all four subjects + "Just curious" + Explore everything on.
+  function completeOnboarding(state, { subjects = [], goal = null, skipped = false } = {}) {
+    const s = JSON.parse(JSON.stringify(state));
+    if (skipped) return Object.assign(s, skippedChoices());
+    const chosen = sortSubjects(subjects);
+    return Object.assign(s, {
+      subjects: chosen,
+      goal: GOALS.includes(goal) ? goal : "curious",
+      onboardingDone: true,
+      exploreEverything: chosen.length === 0, // nothing picked: show everything
+    });
+  }
+
+  // Change any of { subjects, goal, exploreEverything } later (Profile screen)
+  function setPreferences(state, prefs) {
+    const s = JSON.parse(JSON.stringify(state));
+    if (Array.isArray(prefs.subjects)) s.subjects = sortSubjects(prefs.subjects);
+    if (GOALS.includes(prefs.goal)) s.goal = prefs.goal;
+    if (typeof prefs.exploreEverything === "boolean") s.exploreEverything = prefs.exploreEverything;
+    s.onboardingDone = true;
+    return s;
+  }
+
+  // Remember the concept just opened (for "Continue" and "Up next")
+  function visitConcept(state, conceptId) {
+    return Object.assign(JSON.parse(JSON.stringify(state)), { lastConceptId: conceptId });
   }
 
   /* ---------- Earning XP ---------- */
@@ -158,7 +240,7 @@
     else if (event.type === "perfectScore") once(s.perfectConcepts, event.conceptId, CONFIG.perfectScore, "Perfect score");
 
     addStreakBonus(s, gains, now);
-    return finish(state, s, gains);
+    return finish(state, s, gains, now);
   }
 
   // Streak bonus: only on the first XP actually earned each new day.
@@ -172,8 +254,13 @@
   }
 
   // Add up the gains, work out level-ups and newly unlocked auras.
-  function finish(state, s, gains) {
+  function finish(state, s, gains, now) {
     const total = gains.reduce((sum, g) => sum + g.amount, 0);
+    if (total > 0) {
+      // Remember which days XP was earned (for the 7-day streak strip on the home screen)
+      const today = dateKey(now);
+      s.activityByDate = pruneActivity(Object.assign({}, s.activityByDate, { [today]: ((s.activityByDate || {})[today] || 0) + total }));
+    }
     const before = levelInfo(state.xp);
     s.xp += total;
     const after = levelInfo(s.xp);
@@ -223,7 +310,7 @@
 
     const gains = paid > 0 ? [{ amount: paid, reason: "Minigame" }] : [];
     addStreakBonus(s, gains, now);
-    const result = finish(state, s, gains);
+    const result = finish(state, s, gains, now);
     return Object.assign(result, {
       earned, paid, capped: paid < earned, capLeft: minigameXPLeft(s, now), newBest, previousBest: previousBest === undefined ? null : previousBest,
     });
@@ -235,7 +322,7 @@
   }
 
   const ENGINE = {
-    CONFIG, VERSION, GAMES, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
+    CONFIG, VERSION, GAMES, SUBJECTS, GOALS, needsOnboarding, completeOnboarding, setPreferences, visitConcept, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
     dateKey, streakBonus, currentStreak, freshState, normalizeState, award, chooseAura, recordMinigame, minigameXPLeft,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = ENGINE;

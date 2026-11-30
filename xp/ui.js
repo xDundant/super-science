@@ -204,6 +204,23 @@
         <div class="stat"><span class="stat-label">Perfect sets</span><span class="stat-value">${perfect}/${quizConcepts}</span></div>
       </div>
 
+      <h3 class="profile-h">Your subjects &amp; goal</h3>
+      <p class="profile-note">These shape your home screen. Saved on this device only.</p>
+      <div class="prefs">
+        <div class="pref-chips" role="group" aria-label="Subjects you study">
+          ${Engine.SUBJECTS.map((s) => `
+            <button type="button" class="chip pick-chip chip-${s.toLowerCase()}" data-pref-subject="${s}" aria-pressed="${state.subjects.includes(s)}">${s}</button>`).join("")}
+        </div>
+        <div class="pref-chips" role="radiogroup" aria-label="Your goal">
+          ${[["hsc", "📚 HSC revision"], ["curious", "✨ Just curious"]].map(([id, label]) => `
+            <button type="button" class="chip pick-chip" role="radio" data-pref-goal="${id}" aria-checked="${state.goal === id}">${label}</button>`).join("")}
+        </div>
+        <button type="button" class="switch" role="switch" data-pref-explore aria-checked="${state.exploreEverything}">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><b>Explore everything</b><small>Show every subject the same way and ignore my choices</small></span>
+        </button>
+      </div>
+
       <h3 class="profile-h">Aura</h3>
       <p class="profile-note">The glow colour of your Power Level bar.</p>
       <div class="aura-grid" role="radiogroup" aria-label="Aura colour">
@@ -255,6 +272,27 @@
       });
     });
 
+    // Subjects, goal and Explore everything: save straight away, redraw, keep focus where it was
+    const savePrefs = (prefs, selector, message) => {
+      setPreferences(prefs);
+      renderProfile(root);
+      const again = root.querySelector(selector);
+      if (again) again.focus();
+      announce(message);
+    };
+    root.querySelectorAll("[data-pref-subject]").forEach((btn) => btn.addEventListener("click", () => {
+      const s = btn.dataset.prefSubject;
+      const on = !state.subjects.includes(s);
+      savePrefs({ subjects: on ? state.subjects.concat(s) : state.subjects.filter((x) => x !== s) }, `[data-pref-subject="${s}"]`, `${s} ${on ? "added" : "removed"}.`);
+    }));
+    root.querySelectorAll("[data-pref-goal]").forEach((btn) => btn.addEventListener("click", () => {
+      savePrefs({ goal: btn.dataset.prefGoal }, `[data-pref-goal="${btn.dataset.prefGoal}"]`, `Goal: ${btn.textContent.trim()}.`);
+    }));
+    root.querySelector("[data-pref-explore]").addEventListener("click", () => {
+      const on = !state.exploreEverything;
+      savePrefs({ exploreEverything: on }, "[data-pref-explore]", `Explore everything ${on ? "on" : "off"}.`);
+    });
+
     const confirmBox = root.querySelector(".reset-confirm");
     const resetBtn = root.querySelector('[data-act="reset"]');
     resetBtn.addEventListener("click", () => {
@@ -303,7 +341,18 @@
     return result;
   }
 
+  /* ---------- Personalisation (welcome screen, Profile choices, last concept) ---------- */
+  function update(next) {
+    state = next;
+    Storage.save(state);
+  }
+  const needsOnboarding = () => Engine.needsOnboarding(state);
+  const completeOnboarding = (answers) => update(Engine.completeOnboarding(state, answers));
+  const setPreferences = (prefs) => update(Engine.setPreferences(state, prefs));
+  const visitConcept = (id) => { if (state.lastConceptId !== id) update(Engine.visitConcept(state, id)); };
+
   SS.xp = {
+    needsOnboarding, completeOnboarding, setPreferences, visitConcept,
     award,
     recordMinigame,
     minigameXPLeft: () => Engine.minigameXPLeft(state),

@@ -48,6 +48,13 @@ if (fs.existsSync(path.join(root, "games/data"))) for (const d of list("games/da
   assert.ok(scripts.includes(f) && cached.includes(f), `${f} must be loaded in index.html and cached in sw.js`);
   assert.ok(scripts.indexOf(f) < scripts.indexOf(`games/${d}.js`), `${f} must load before games/${d}.js`);
 }
+// Home screen files (home/*.js): loaded before app.js and cached
+for (const h of list("home")) {
+  const f = `home/${h}.js`;
+  assert.ok(scripts.includes(f) && cached.includes(f), `${f} must be loaded in index.html and cached in sw.js`);
+  assert.ok(scripts.indexOf(f) < appAt, `${f} must be loaded before app.js`);
+}
+assert.ok(scripts.indexOf("home/logic.js") < scripts.indexOf("home/home.js"), "home/logic.js loads first");
 for (const f of ["nav.js"]) { assert.ok(scripts.includes(f) && cached.includes(f), `${f} must be loaded and cached`); }
 console.log(`Checked ${concepts.length} concepts are fully wired up`);
 console.log("All structure tests passed ✅");

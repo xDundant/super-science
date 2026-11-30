@@ -23,7 +23,16 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 
 > **Simplified models:** the natural-selection simulation, the enzyme activity curves and the pH indicator colours are deliberately simple teaching models, not real lab data. The everyday pH values are typical approximate values (real ones vary).
 
-- **Home screen:** a grid of cards with **subject filter chips** (All / Maths / Physics / Chemistry / Biology). Each concept has its own link (e.g. `yoursite.vercel.app/#vectors`), and the browser back button works.
+- **Welcome screen (first visit only):** brand-new visitors get one screen: "What do you study?" (Maths, Physics, Chemistry, Biology: pick any) and "What's your goal?" (HSC revision / Just curious), then **Let's go** or **Skip** (Skip = all four subjects + Just curious). No name, age or email, and it's all saved on the device. They land straight in a concept (the first one in their first chosen subject, or the Taylor series if they picked none) with a **"👆 Drag this!"** bubble under the slider that fades after their first touch. Anyone who already has XP never sees it.
+- **Home screen (personalised):** a greeting that matches the goal ("Ready to revise?" / "Ready to explore?") plus a streak line, then dashboard cards:
+  - **Continue**: reopens the last concept (hidden until you've opened one).
+  - **Up next**: one concept you haven't opened, preferring your subjects and the subject you used last.
+  - **Progress**: "5 / 15 concepts explored", with a bar per subject.
+  - **Streak**: a 7-day strip of the days you earned XP.
+  - **Daily challenge**: "Coming soon" (not built yet).
+
+  Below the cards is the concept grid. It shows **Your subjects** first, grouped by subject, then **Explore more**. With **Explore everything** switched on, it's one list with the subject filter chips instead. Cards show **New** if never opened and **✓** for a perfect question score. Each concept has its own link (e.g. `yoursite.vercel.app/#vectors`), and the browser back button works.
+- **Your subjects & goal** can be changed any time on the **Profile** screen, along with the **Explore everything** switch (on after Skip).
 - **"Test yourself" quiz:** under each concept, 5 multiple-choice questions, one at a time.
   - After each answer it shows green (right) or red (wrong) with a short explanation, then a Next button.
   - At the end it shows your score with a Try again button that reshuffles the order.
@@ -47,15 +56,25 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 | `concepts/<id>.js` | One file per concept: its maths, home-card details and drawing code |
 | `questions/<id>.js` | One file per concept: its quiz questions as plain data |
 | `nav.js` | Sidebar: permanent on laptops, slide-out drawer (☰) on phones |
+| `home/logic.js` | The home screen's rules (no screen code; tested): Up next, progress, 7-day streak strip, badges, grouping, greeting, landing concept |
+| `home/welcome.js` | First-run welcome screen and the "Drag this!" slider hint |
+| `home/home.js` | The personalised home screen (dashboard cards + concept grid) |
 | `games/hub.js` | Minigames hub (`#games`): Mixed Challenge cards, then a card per subject with its signature games as rows. Its "Coming soon" list is the availability config |
 | `games/kit.js` | Shared minigame tools: seeded random numbers, copy to clipboard, frame-based waits, the standard results screen |
 | `games/<id>.js` | One file per minigame: its rules (tested) and its screen (e.g. `games/quiz.js` at `#games/quiz`) |
 | `games/data/<id>.js` | The content of a minigame (questions, puzzles, rounds, problems) as plain data |
-| `app.js` | Home screen and `#hash` routing (adds the quiz under each concept automatically) |
+| `app.js` | `#hash` routing: welcome screen or home, concepts (adds the quiz automatically), Profile, Minigames |
 | `manifest.json`, `sw.js`, `icons/` | Make it installable and work offline |
 | `tests/*.test.js` | All tests (run together by `tests/run-all.js`) |
 | `tests/animation.test.js` | Checks the animation helpers with fake screen refreshes (60/120 Hz, tab switches, fixed physics steps) |
 | `tests/checks/<id>.js` | One file per concept: **calculates** the right answer to each of its quiz questions |
+
+## How the home screen decides things
+All in `home/logic.js` (tested by `tests/home.test.js`):
+- **Welcome screen:** shown only if you've never answered it AND have no XP, no opened concept and no answered question.
+- **Up next:** among concepts you haven't opened, a concept in one of your subjects scores +2 and one in the same subject as your last concept scores +1. The highest wins, with ties going to home-screen order. When you've opened everything, it says so and points to the Minigames.
+- **Streak strip:** the last 7 days ending today. A day is lit if you earned any XP that day.
+- **Your subjects / Explore more:** your chosen subjects in the usual order (Maths, Physics, Chemistry, Biology), then the rest. **Explore everything**, or choosing no subjects, shows one list with filter chips.
 
 ## How to add a new concept
 Use an id that is short, lowercase, with no spaces, e.g. `waves`. It becomes the link `#waves`.
@@ -152,7 +171,7 @@ The question tests check that every question has exactly 4 different options, on
 - **Ranks:** a new rank every 5 levels: Spark (1–4), Charged (5–9), Surge (10–14), Overdrive (15–19), Supernova (20–24), Singularity (25+).
 - **Auras:** cosmetic glow colours for the header bar. Amber from the start, then Cyan at level 5, Red at 10 and White-gold at 15. Pick one on the Profile screen; locked ones are greyed out.
 - **Level up:** a "POWER UP!" banner, an amber glow, and a short vibration on phones that support it. With "reduce motion" turned on in the device settings, these become simple fades, with no movement or pulsing.
-- **Saved** on the device in `localStorage` under the key `superscience.progress`, as `{ version: 4, xp, level, streak, lastActiveDate, completedQuestions, seenConcepts, perfectConcepts, unlockedAuras, chosenAura, minigames: { quiz: { best: { Physics: 6, … } }, estimate: { best: { All: 14 } }, predict: {…}, match: {…}, mistake: {…}, "physics/target": {…}, "physics/righthand": {…}, "maths/odds": {…}, "chemistry/balance": {…}, "biology/dna": {…} }, minigameXP: { date, earned } }`. Games without subjects save their best under `All`. Version 1 saves (before minigames), version 2 saves (quiz only) and version 3 saves (before the signature games) are upgraded automatically with all progress kept. If the browser blocks storage, XP still works for that visit and the Profile screen shows a warning. **Reset progress** (with a confirm step) is at the bottom of the Profile screen.
+- **Saved** on the device in `localStorage` under the key `superscience.progress`, as `{ version: 5, xp, level, streak, lastActiveDate, completedQuestions, seenConcepts, perfectConcepts, unlockedAuras, chosenAura, minigames: { quiz: { best: { Physics: 6, … } }, estimate: { best: { All: 14 } }, predict: {…}, match: {…}, mistake: {…}, "physics/target": {…}, "physics/righthand": {…}, "maths/odds": {…}, "chemistry/balance": {…}, "biology/dna": {…} }, minigameXP: { date, earned }, subjects: ["Physics", …], goal: "hsc" | "curious", onboardingDone, exploreEverything, lastConceptId, activityByDate: { "2026-11-30": 35, … } }`. `activityByDate` holds the XP earned per day for the last 60 days (for the streak strip). Games without subjects save their best under `All`. Older saves (version 1 to 4) are upgraded automatically with all progress kept. If an old save already has progress, it's set up like **Skip** (all subjects, Just curious, Explore everything on), so its owner never sees the welcome screen. Its known streak days are filled into `activityByDate`. All loading and saving stays in `xp/storage.js` (wrapped in try/catch; a broken save starts fresh instead of crashing). The upgrade rules are in `normalizeState()` in `xp/engine.js`. If the browser blocks storage, XP still works for that visit and the Profile screen shows a warning. **Reset progress** (with a confirm step) is at the bottom of the Profile screen.
 
 ## Sound effects
 All sounds are made in code with the Web Audio API in **`sound/sfx.js`**. There are no audio files, so nothing to download and no copyright issues. They are simple original synth tones.

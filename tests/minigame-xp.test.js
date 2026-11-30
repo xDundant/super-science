@@ -47,8 +47,8 @@ assert.deepStrictEqual(fromV2.minigameXP, { date: "2026-11-21", earned: 22 });
 // A version 3 save (all five Mixed games) is upgraded to v4: everything kept, signature games start empty
 const v3Save = { ...oldSave, version: 3, minigames: { quiz: { best: { Physics: 7 } }, estimate: { best: { All: 12 } }, mistake: { best: { All: 4 } } }, minigameXP: { date: "2026-11-25", earned: 40 } };
 const fromV3 = E.normalizeState(JSON.parse(JSON.stringify(v3Save)));
-assert.strictEqual(E.VERSION, 4);
-assert.strictEqual(fromV3.version, 4);
+assert.ok(E.VERSION >= 4);
+assert.strictEqual(fromV3.version, E.VERSION);
 assert.strictEqual(fromV3.xp, 437);
 assert.deepStrictEqual(fromV3.minigames.quiz.best, { Physics: 7 });
 assert.deepStrictEqual(fromV3.minigames.estimate.best, { All: 12 });

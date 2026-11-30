@@ -193,6 +193,18 @@ window.SuperScience = (function () {
   const smooth = (current, target, dt, tau) => target + (current - target) * Math.exp(-dt / Math.max(tau, 1e-6));
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  // One-off eased animation: calls fn(e) every frame with e going 0 → 1 along an ease-out curve,
+  // then done(). With reduced motion it takes at most 0.15 s. Returns a stop() function.
+  function tween(seconds, fn, done) {
+    const dur = reducedMotion() ? Math.min(seconds, 0.15) : seconds;
+    let t = 0;
+    return loop((dt) => {
+      t = dur > 0 ? Math.min(1, t + dt / dur) : 1;
+      fn(1 - Math.pow(1 - t, 3));
+      if (t >= 1) { if (done) done(); return false; }
+    });
+  }
+
   // Row of live number tiles. items: [{ key, label, cls }]. Returns set(key, text).
   function stats(parent, items) {
     const wrap = document.createElement("div");
@@ -259,6 +271,6 @@ window.SuperScience = (function () {
 
   return {
     concepts, register, questions, addQuestions, games, registerGame, escapeHTML, svgEl, slider, watchWidth, arrow,
-    reducedMotion, fmt, loop, physicsLoop, perFrame, smooth, lerp, setArrow, stats, select, fit, axes, pathD,
+    reducedMotion, fmt, loop, physicsLoop, perFrame, smooth, lerp, tween, setArrow, stats, select, fit, axes, pathD,
   };
 })();
