@@ -22,7 +22,7 @@ const ids = (tag) => CONCEPTS.filter((c) => c.tag === tag).map((c) => c.id);
 
 /* ---------- Onboarding: brand-new users only ---------- */
 const fresh = E.freshState();
-assert.strictEqual(E.VERSION, 5);
+assert.ok(E.VERSION >= 5, "save has the personalisation fields (v5+)");
 assert.ok(E.needsOnboarding(fresh), "a brand-new user sees the welcome screen");
 assert.ok(!E.needsOnboarding({ ...fresh, xp: 10 }), "never for someone with XP");
 assert.ok(!E.needsOnboarding({ ...fresh, seenConcepts: ["taylor"] }), "never for someone who opened a concept");
@@ -154,7 +154,7 @@ const v4 = {
   minigameXP: { date: "2026-11-28", earned: 44 },
 };
 const m = E.normalizeState(JSON.parse(JSON.stringify(v4)));
-assert.strictEqual(m.version, 5);
+assert.strictEqual(m.version, E.VERSION);
 for (const k of ["xp", "streak", "lastActiveDate", "completedQuestions", "seenConcepts", "perfectConcepts", "chosenAura", "minigameXP"]) {
   assert.deepStrictEqual(m[k], v4[k], `${k} kept`);
 }
@@ -176,7 +176,7 @@ const store = {};
 globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
 store[Storage.KEY] = JSON.stringify(v4);
 const loaded = Storage.load();
-assert.strictEqual(loaded.xp, 640); assert.strictEqual(loaded.version, 5); assert.ok(!E.needsOnboarding(loaded));
+assert.strictEqual(loaded.xp, 640); assert.strictEqual(loaded.version, E.VERSION); assert.ok(!E.needsOnboarding(loaded));
 store[Storage.KEY] = "{ broken json";
 assert.deepStrictEqual(Storage.load(), E.freshState(), "a broken save never crashes, it starts fresh");
 delete globalThis.localStorage;

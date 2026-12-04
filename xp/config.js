@@ -10,7 +10,7 @@
 
     // Minigames. These CAN be replayed, so ALL minigame XP together is capped per day.
     minigames: {
-      dailyCap: 80,                              // most minigame XP you can earn in one day (then it's just for fun)
+      dailyCap: 100,                             // most minigame XP you can earn in one day (then it's just for fun)
       quiz: { perCorrect: 2, perfectBonus: 10 }, // 3-Second Quiz: per correct answer, +bonus for 8/8
       estimate: { byStars: [0, 1, 2, 3] },       // Estimate It: XP for 0, 1, 2 or 3 stars in a round
       predict: { perCorrect: 3 },                // Predict & Reveal: per correct prediction
@@ -19,6 +19,7 @@
       // Subject "signature" games (they live only in their subject's card on the hub)
       "physics/target": { perClear: 4, oneShotBonus: 2 },  // Hit the Target: per cleared level, +bonus for a 1-shot clear
       "physics/righthand": { perCorrect: 2, perfectBonus: 10 }, // Right-Hand Rule Rush: per correct, +bonus for 10/10
+      "physics/orbit": { perClear: 4, firstTryBonus: 2 },  // Orbit Launcher: per cleared level, +bonus for a first-try clear
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round

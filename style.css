@@ -1557,3 +1557,10 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .stat-value .icon { color: var(--amber); width: 1em; height: 1em; margin-inline-end: 0.2em; }
 /* Flex rows that already have a gap: no extra space after the icon */
 .chip .icon, .sb-item .icon, .sb-subject .icon, .subject-h .icon { margin-inline-end: 0; }
+
+/* ---------- Physics signature games (Orbit Launcher and the ones after it) ---------- */
+.phys-caption { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.45; }
+.phys-explain { max-width: 640px; margin: 6px auto 0; text-align: center; color: var(--white); font-size: 0.92rem; line-height: 1.5; }
+.phys-explain p { margin: 4px 0; }
+.phys-explain b { color: var(--amber); }
+.ht-feedback .icon { vertical-align: -0.2em; }

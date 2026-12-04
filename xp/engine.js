@@ -10,15 +10,18 @@
   // Save format version. 2 added minigame best scores and the daily minigame XP tracker;
   // 3 added best scores for the other four minigames;
   // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target");
-  // 5 added personalisation: subjects, goal, onboardingDone, exploreEverything, lastConceptId, activityByDate.
+  // 5 added personalisation: subjects, goal, onboardingDone, exploreEverything, lastConceptId, activityByDate;
+  // 6+ each add a new physics signature game's best score (6 = Orbit Launcher).
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 5;
+  const VERSION = 6;
+  const PERSONAL_VERSION = 5; // the first version with the personalisation fields
   const SUBJECTS = ["Maths", "Physics", "Chemistry", "Biology"];
   const GOALS = ["hsc", "curious"];      // "HSC revision" / "Just curious"
   const ACTIVITY_DAYS = 60;              // how many days of activityByDate to keep
   const GAMES = [
     "quiz", "estimate", "predict", "match", "mistake",                               // Mixed Challenge
     "physics/target", "physics/righthand", "maths/odds", "chemistry/balance", "biology/dna", // signature games
+    "physics/orbit",
   ];
   const emptyMinigames = () => Object.fromEntries(GAMES.map((g) => [g, { best: {} }]));
 
@@ -119,7 +122,7 @@
   function normalizeState(raw) {
     const s = freshState();
     // Version 1–3 saves are upgraded: same fields, plus the newer minigame ones (empty).
-    if (!raw || typeof raw !== "object" || ![1, 2, 3, 4, VERSION].includes(raw.version)) return s;
+    if (!raw || typeof raw !== "object" || !Number.isInteger(raw.version) || raw.version < 1 || raw.version > VERSION) return s;
     const ids = (list) => Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === "string"))] : [];
     s.xp = Number.isFinite(raw.xp) && raw.xp > 0 ? Math.floor(raw.xp) : 0;
     s.streak = Number.isFinite(raw.streak) && raw.streak > 0 ? Math.floor(raw.streak) : 0;
@@ -144,8 +147,8 @@
       s.minigameXP = { date: mx.date, earned: Math.min(Math.floor(mx.earned), CONFIG.minigames.dailyCap) };
     }
 
-    // Personalisation (version 5)
-    if (raw.version === VERSION) {
+    // Personalisation (version 5 and later)
+    if (raw.version >= PERSONAL_VERSION) {
       s.subjects = sortSubjects(Array.isArray(raw.subjects) ? raw.subjects : []);
       s.goal = GOALS.includes(raw.goal) ? raw.goal : null;
       s.onboardingDone = raw.onboardingDone === true;

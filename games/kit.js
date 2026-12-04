@@ -3,6 +3,7 @@
  *   copyText(text)                     copy to the clipboard (with a fallback)
  *   after(seconds, fn)                 wait using animation frames (no setTimeout)
  *   results(box, {...})                the standard results screen with XP, Copy, Play again, Back
+ *   nudgeSlider(parent, opts)          a slider with − / + buttons (used by the physics games)
  */
 (function () {
   // Seedable random numbers (mulberry32): the same seed always gives the same sequence.
@@ -96,6 +97,34 @@
     copyBtn.focus({ preventScroll: true });
   }
 
-  SS.gameKit = Object.assign({ copyText, after, results }, KIT);
+  // A slider with − / + buttons either side (precise taps on phones). opts are SS.slider's options.
+  // Returns { input, buttons, set(v) }. Changing it fires the slider's normal "input" event.
+  function nudgeSlider(parent, opts) {
+    const row = document.createElement("div");
+    row.className = "nudge-row";
+    parent.appendChild(row);
+    const button = (text, label) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "nudge"; b.textContent = text; b.setAttribute("aria-label", label);
+      return b;
+    };
+    const name = opts.label.toLowerCase();
+    const minus = button("−", `Decrease ${name}`);
+    row.appendChild(minus);
+    const input = SS.slider(row, opts);
+    const plus = button("+", `Increase ${name}`);
+    row.appendChild(plus);
+    const decimals = (String(opts.step).split(".")[1] || "").length;
+    const set = (v) => {
+      v = Math.min(opts.max, Math.max(opts.min, v));
+      input.value = (Math.round(v / opts.step) * opts.step).toFixed(decimals);
+      input.dispatchEvent(new Event("input"));
+    };
+    minus.addEventListener("click", () => set(Number(input.value) - opts.step));
+    plus.addEventListener("click", () => set(Number(input.value) + opts.step));
+    return { input, buttons: [minus, plus], set };
+  }
+
+  SS.gameKit = Object.assign({ copyText, after, results, nudgeSlider }, KIT);
   SS.gameData = SS.gameData || {}; // games/data/*.js put their content here
 })();

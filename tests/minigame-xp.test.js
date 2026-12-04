@@ -58,7 +58,22 @@ assert.deepStrictEqual(fromV3.minigameXP, { date: "2026-11-25", earned: 40 });
 // A v4 signature best score survives a reload
 const v4 = E.normalizeState(JSON.parse(JSON.stringify(E.recordMinigame(fromV3, { game: "physics/target", score: 15, total: 18, xp: 10 }, day(30)).state)));
 assert.deepStrictEqual(v4.minigames["physics/target"].best, { All: 15 });
-assert.strictEqual(M.dailyCap, 80, "daily minigame cap is 80 XP");
+assert.strictEqual(M.dailyCap, 100, "daily minigame cap is 100 XP");
+// A version 5 save (personalised, before Orbit Launcher) is upgraded: everything kept, Orbit starts empty
+const v5Save = { ...oldSave, version: 5, subjects: ["Physics"], goal: "hsc", onboardingDone: true, exploreEverything: false, lastConceptId: "vectors",
+  activityByDate: { "2026-11-29": 30 }, minigames: { "physics/target": { best: { All: 12 } } }, minigameXP: { date: "2026-11-29", earned: 70 } };
+const fromV5 = E.normalizeState(JSON.parse(JSON.stringify(v5Save)));
+assert.ok(E.VERSION >= 6);
+assert.strictEqual(fromV5.version, E.VERSION);
+assert.deepStrictEqual([fromV5.xp, fromV5.subjects, fromV5.goal, fromV5.onboardingDone, fromV5.lastConceptId], [437, ["Physics"], "hsc", true, "vectors"], "v5 choices kept");
+assert.deepStrictEqual(fromV5.minigames["physics/target"].best, { All: 12 });
+assert.deepStrictEqual(fromV5.minigames["physics/orbit"].best, {}, "Orbit Launcher starts empty");
+assert.deepStrictEqual(fromV5.minigameXP, { date: "2026-11-29", earned: 70 });
+// A best score for the new game survives a reload
+const v6 = E.normalizeState(JSON.parse(JSON.stringify(E.recordMinigame(fromV5, { game: "physics/orbit", score: 9, total: 12, xp: 14 }, day(30)).state)));
+assert.deepStrictEqual(v6.minigames["physics/orbit"].best, { All: 9 });
+// A save from a newer version than this app knows about is not trusted (starts fresh)
+assert.strictEqual(E.normalizeState({ ...v5Save, version: E.VERSION + 1 }).xp, 0);
 delete globalThis.localStorage;
 console.log("Migration: v1 save with 437 XP → v" + migrated.version + " with", migrated.xp, "XP, all progress kept");
 

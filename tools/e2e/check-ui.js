@@ -19,6 +19,7 @@ const ROOT = process.env.SS_ROOT ? path.resolve(process.env.SS_ROOT) : path.reso
 const ORIGIN = "http://super-science.test";
 const SHOTS = process.argv[2] || null; // e.g. "before" / "after": also take screenshots
 const QUICK = process.argv.includes("--quick"); // screenshots only: skip answering questions and playing games
+const ONLY = (process.argv.find((a) => a.startsWith("--game=")) || "").slice(7) || null; // e.g. --game=physics/orbit: just that game
 const SHOT_DIR = path.join(path.resolve(__dirname, "..", ".."), "screenshots");
 // Emoji: anything pictographic, plus the playing-card / mahjong / domino blocks, keycaps, flags and the
 // emoji variation selector. (Plain text symbols such as ✓ ✗ → × are allowed.)
@@ -111,7 +112,7 @@ async function playThrough(page, where, size) {
     const clicked = await page.evaluate(() => {
       const app = document.getElementById("app");
       const ok = (b) => !b.disabled && b.offsetParent !== null && !b.closest("[hidden]") && !/back|copy/i.test(b.textContent) && !b.matches("a");
-      const prefer = [...app.querySelectorAll("[data-act='next'], [data-act='start'], [data-act='fire'], [data-act='check'], .btn-next")].filter(ok);
+      const prefer = [...app.querySelectorAll("[data-act='next'], [data-act='start'], [data-act='fire'], [data-act='launch'], [data-act='go'], [data-act='run'], [data-act='check'], .btn-next")].filter(ok);
       const answers = [...app.querySelectorAll("button")].filter(ok).filter((b) => !b.matches("[data-act='again'], .sig-play, [data-act='hint']"));
       const b = prefer[0] || answers[0];
       if (!b) return false;
@@ -184,7 +185,7 @@ async function playThrough(page, where, size) {
 
     // Every concept, answering all of its questions (so each explanation shows)
     const concepts = await page.evaluate(() => window.SuperScience.concepts.map((c) => c.id));
-    for (const id of QUICK ? ["projectile"] : concepts) {
+    for (const id of QUICK ? ["projectile"] : ONLY ? [] : concepts) {
       await visit(`#${id}`, `concept ${id}`, 400);
       if (id === "projectile") await shot(page, `concept-${size}`);
       for (let q = 0; q < 12; q++) {
@@ -203,11 +204,12 @@ async function playThrough(page, where, size) {
     await visit("#games", "minigames hub");
     await shot(page, `minigames-${size}`);
     const games = await page.evaluate(() => window.SuperScience.games.filter((g) => g.status === "live").map((g) => g.id));
-    for (const id of QUICK ? [] : games) {
+    for (const id of QUICK ? [] : ONLY ? [ONLY] : games) {
       await visit(`#games/${id}`, `game ${id}`, 500);
       if (id === "quiz") { await page.click("[data-subject]:not(.sb-subject)").catch(() => {}); }
+      if (ONLY) await shot(page, `game-${id.replace("/", "-")}-start-${size}`);
       totalIcons += await playThrough(page, `${size} game ${id}`, size);
-      if (id === "biology/dna" || id === "quiz") await shot(page, `game-${id.replace("/", "-")}-end-${size}`);
+      if (ONLY || id === "biology/dna" || id === "quiz") await shot(page, `game-${id.replace("/", "-")}-end-${size}`);
     }
 
     // Profile
