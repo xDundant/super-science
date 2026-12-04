@@ -72,6 +72,10 @@ assert.deepStrictEqual(fromV5.minigameXP, { date: "2026-11-29", earned: 70 });
 // A best score for the new game survives a reload
 const v6 = E.normalizeState(JSON.parse(JSON.stringify(E.recordMinigame(fromV5, { game: "physics/orbit", score: 9, total: 12, xp: 14 }, day(30)).state)));
 assert.deepStrictEqual(v6.minigames["physics/orbit"].best, { All: 9 });
+// A version 6 save (before Charge Steering) keeps its Orbit best; Charge Steering starts empty
+const fromV6 = E.normalizeState(JSON.parse(JSON.stringify({ ...v6, version: 6 })));
+assert.deepStrictEqual(fromV6.minigames["physics/orbit"].best, { All: 9 });
+assert.deepStrictEqual(fromV6.minigames["physics/charges"].best, {}, "Charge Steering starts empty");
 // A save from a newer version than this app knows about is not trusted (starts fresh)
 assert.strictEqual(E.normalizeState({ ...v5Save, version: E.VERSION + 1 }).xp, 0);
 delete globalThis.localStorage;
