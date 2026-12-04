@@ -51,6 +51,10 @@ body {
 .logo a { color: inherit; text-decoration: none; }
 .logo a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; border-radius: 6px; }
 .logo span { color: var(--white); text-shadow: 0 0 18px rgba(77, 217, 255, 0.25); }
+/* The atom logo next to the "SUPER SCIENCE" wordmark (header and sidebar). Always square, never stretched. */
+.logo a, .sb-logo { display: inline-flex; align-items: center; gap: 0.28em; white-space: nowrap; }
+.logo-mark { flex: none; width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.35)); }
+.sb-logo .logo-mark { width: 30px; height: 30px; }
 
 /* ---------- Concepts ---------- */
 .concepts {
@@ -1377,7 +1381,9 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 
 /* Welcome screen */
 .welcome { max-width: 560px; margin: 8px auto 0; padding: 24px 18px 20px; text-align: center; background: var(--panel); border: 1px solid rgba(255, 179, 0, 0.3); border-radius: 22px; box-shadow: 0 0 40px rgba(255, 179, 0, 0.08); animation: fade-in 0.5s ease-out both; }
-.welcome-wave { margin: 0; font-size: 2.6rem; line-height: 1; }
+.welcome-logo { display: block; width: 96px; height: 96px; margin: 0 auto; filter: drop-shadow(0 0 16px rgba(255, 179, 0, 0.35)); animation: logo-in 0.9s var(--ease-out) 0.1s both; }
+@keyframes logo-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .welcome-logo { animation: fade-in 0.3s ease-out both; } }
 .welcome-title { margin: 8px 0 4px; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 900; color: var(--amber); }
 .welcome-title:focus { outline: none; }
 .welcome-sub { margin: 0 0 18px; color: var(--muted); }
@@ -1493,7 +1499,7 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .icon.is-filled { fill: currentColor; }
 /* Icon-only spots: no gap after the icon */
 .menu-btn .icon, .sound-toggle .icon, .sb-close .icon, .sb-ico .icon, .sb-chev .icon, .sb-subj-ico .icon, .game-icon .icon, .sig-icon .icon,
-.od-icon .icon, .strip-dot .icon, .badge .icon, .welcome-wave .icon, .stars .icon { margin: 0; vertical-align: middle; }
+.od-icon .icon, .strip-dot .icon, .badge .icon, .stars .icon { margin: 0; vertical-align: middle; }
 .menu-btn .icon, .sound-toggle .icon, .sb-close .icon { width: 22px; height: 22px; }
 .sb-close { display: grid; place-items: center; }
 .sb-ico { display: inline-grid; place-items: center; }
@@ -1545,8 +1551,6 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .q3-tier-chip { display: inline-flex; align-items: center; margin: 0 6px; white-space: nowrap; }
 
 /* Home and welcome */
-.welcome-wave { color: var(--amber); }
-.welcome-wave .icon { width: 44px; height: 44px; }
 .home-streak-line .icon, .dash-label .icon { color: var(--amber); }
 .dash-continue .dash-label .icon { color: inherit; }
 .strip-dot .icon { width: 20px; height: 20px; color: var(--amber); }

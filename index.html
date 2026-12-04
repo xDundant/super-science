@@ -9,12 +9,28 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Super Science">
+
+  <!-- Link previews (Instagram, WhatsApp, iMessage, X...): og-image.png is made by tools/icons -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Super Science">
+  <meta property="og:title" content="Super Science">
+  <meta property="og:description" content="Play with maths and science: interactive concepts, quizzes and minigames from @super.science9.">
+  <meta property="og:url" content="https://super-science.vercel.app/">
+  <meta property="og:image" content="https://super-science.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Super Science logo: an amber atom, with the words Super Science and Play with maths and science">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Super Science">
+  <meta name="twitter:description" content="Play with maths and science: interactive concepts, quizzes and minigames from @super.science9.">
+  <meta name="twitter:image" content="https://super-science.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="Super Science logo: an amber atom, with the words Super Science and Play with maths and science">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +40,7 @@
   <div class="backdrop" id="backdrop" hidden></div>
 
   <header class="site-header">
-    <h1 class="logo"><a href="#" aria-label="Super Science home">SUPER <span>SCIENCE</span></a></h1>
+    <h1 class="logo"><a href="#" aria-label="Super Science home"><img class="logo-mark" src="icons/logo-mark.svg" alt="" width="32" height="32">SUPER <span>SCIENCE</span></a></h1>
     <div class="header-row">
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#menu"></use></svg></button>
       <a class="power" id="power" href="#profile" aria-label="Power level. Open profile."></a>

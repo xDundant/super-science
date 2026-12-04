@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-275 -275 550 550" role="img" aria-label="Super Science"><title>Super Science</title><rect x="-275" y="-275" width="550" height="550" rx="0" fill="#000000"/><defs>
+    <linearGradient id="ss-o" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="200" y2="0"><stop offset="0" stop-color="#FFB300"/><stop offset="1" stop-color="#FFD54F"/></linearGradient>
+    <linearGradient id="ss-d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB300"/><stop offset="1" stop-color="#FFD54F"/></linearGradient>
+    <mask id="ss-gap" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600"><rect x="-300" y="-300" width="600" height="600" fill="#fff"/><circle cx="0" cy="-190" r="20"/><circle cx="-141.62" cy="112.73" r="20"/><circle cx="141.62" cy="112.73" r="20"/></mask>
+  </defs>
+  <g fill="none" stroke="url(#ss-o)" stroke-width="10" mask="url(#ss-gap)"><path d="M0 -190A190 80 90 1 1 0 190A190 80 90 1 1 0 -190Z"/><path d="M164.54 -95A190 80 150 1 1 -164.54 95A190 80 150 1 1 164.54 -95Z"/><path d="M164.54 95A190 80 210 1 1 -164.54 -95A190 80 210 1 1 164.54 95Z"/></g>
+  <circle r="44" fill="url(#ss-d)"/>
+  <circle cx="0" cy="-190" r="15" fill="url(#ss-d)"/><circle cx="-141.62" cy="112.73" r="15" fill="url(#ss-d)"/><circle cx="141.62" cy="112.73" r="15" fill="url(#ss-d)"/></svg>

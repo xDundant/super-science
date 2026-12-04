@@ -1,0 +1,11 @@
+{
+  "name": "super-science-icon-tools",
+  "private": true,
+  "description": "Developer tool only (not part of the website): builds the logo SVGs and every icon PNG / favicon.ico / og-image.png from one set of numbers.",
+  "scripts": {
+    "icons": "node make-icons.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
