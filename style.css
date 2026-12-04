@@ -1584,3 +1584,6 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .co-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
 .co-k { color: #4DD9FF; font-weight: 700; }
 .co-p { color: #FFB300; font-weight: 700; }
+
+/* Laser Refraction: live angle readout */
+.lz-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
