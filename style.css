@@ -1575,3 +1575,12 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .col-table th, .col-table td { padding: 4px 10px; border-bottom: 1px solid rgba(169, 180, 214, 0.2); text-align: right; }
 .col-table th:first-child { text-align: left; font-weight: 600; }
 .col-table thead th { color: var(--muted, #A9B4D6); font-weight: 600; }
+
+/* Energy Coaster: kinetic (cyan) + potential (amber) energy bar, and the live readout */
+.co-meter { display: flex; height: 12px; margin: 8px auto 0; max-width: 520px; border-radius: 999px; background: rgba(169, 180, 214, 0.12); overflow: hidden; }
+.co-meter span { display: block; height: 100%; }
+.co-ke { background: #4DD9FF; }
+.co-pe { background: #FFB300; }
+.co-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+.co-k { color: #4DD9FF; font-weight: 700; }
+.co-p { color: #FFB300; font-weight: 700; }
