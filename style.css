@@ -1568,3 +1568,10 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .phys-explain p { margin: 4px 0; }
 .phys-explain b { color: var(--amber); }
 .ht-feedback .icon { vertical-align: -0.2em; }
+
+/* Collision Predictor: live readout and the before/after table */
+.col-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+.col-table { border-collapse: collapse; margin: 8px auto; font-variant-numeric: tabular-nums; font-size: 0.95em; }
+.col-table th, .col-table td { padding: 4px 10px; border-bottom: 1px solid rgba(169, 180, 214, 0.2); text-align: right; }
+.col-table th:first-child { text-align: left; font-weight: 600; }
+.col-table thead th { color: var(--muted, #A9B4D6); font-weight: 600; }

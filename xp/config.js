@@ -21,6 +21,7 @@
       "physics/righthand": { perCorrect: 2, perfectBonus: 10 }, // Right-Hand Rule Rush: per correct, +bonus for 10/10
       "physics/orbit": { perClear: 4, firstTryBonus: 2 },  // Orbit Launcher: per cleared level, +bonus for a first-try clear
       "physics/charges": { perClear: 4, fewerBonus: 2 },   // Charge Steering: per cleared level, +bonus for using fewer charges than allowed
+      "physics/collision": { within10: 3, within25: 1 },   // Collision Predictor: per round, guess within 10 % / within 25 %
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
