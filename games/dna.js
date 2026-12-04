@@ -68,10 +68,10 @@
   const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   const xpFor = (correct, cfg) => correct * cfg.perCorrect;
   function message(correct, total) {
-    if (correct === total) return "Flawless! You read DNA like a ribosome 🧬";
-    if (correct >= total * 0.75) return "Great decoding! Transcription and translation sorted 🔬";
-    if (correct >= total * 0.5) return "Good work! Remember: DNA T pairs with mRNA A 💡";
-    return "Keep at it! Pair the bases, then read the mRNA three letters at a time 💡";
+    if (correct === total) return "Flawless! You read DNA like a ribosome";
+    if (correct >= total * 0.75) return "Great decoding! Transcription and translation sorted";
+    if (correct >= total * 0.5) return "Good work! Remember: DNA T pairs with mRNA A";
+    return "Keep at it! Pair the bases, then read the mRNA three letters at a time";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -82,7 +82,11 @@
   /* ---------- On screen ---------- */
   const SS = window.SuperScience;
   const esc = SS.escapeHTML;
-  const LEVELS = { transcribe: "🧪 Level 1: Transcription", translate: "🧫 Level 2: Translation", mutation: "⚠️ Level 3: Mutations" };
+  const LEVELS = {
+    transcribe: `${SS.icon("test-tube")}Level 1: Transcription`,
+    translate: `${SS.icon("microscope")}Level 2: Translation`,
+    mutation: `${SS.icon("triangle-alert")}Level 3: Mutations`,
+  };
   const ALL_AA = [...new Set(Object.values(DATA.CODONS))];
   const TYPES = [
     { id: "silent", label: "Silent", hint: "same amino acid" },
@@ -95,7 +99,7 @@
     const B = ["U", "C", "A", "G"];
     return `
       <details class="dna-table">
-        <summary>📖 Codon table (mRNA → amino acid)</summary>
+        <summary>${SS.icon("book-open")}Codon table (mRNA → amino acid)</summary>
         <p class="note">Find the first base, then the second, then the third.${pickable ? " Tap an amino acid to use it." : ""}</p>
         <div class="dna-grid">
           ${B.map((a) => B.map((b) => `
@@ -114,7 +118,7 @@
   SS.registerGame({
     id: "biology/dna",
     subject: "Biology",
-    icon: "🧬",
+    icon: "dna",
     title: "DNA Decoder",
     description: "Transcribe DNA, translate mRNA and classify mutations.",
     status: "live",

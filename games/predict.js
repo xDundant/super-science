@@ -49,10 +49,10 @@
   const gravityRatio = (R, h) => Math.pow(R / (R + h), 2);
 
   function message(score, total) {
-    if (score === total) return "Perfect predictions! Your physics intuition is spot on 🔮";
-    if (score >= total - 2) return "Great instincts! Only a couple caught you out 🔥";
-    if (score >= total / 2) return "Not bad! These puzzles fool most people ⚡";
-    return "Science is full of surprises. That's what makes it fun 💡";
+    if (score === total) return "Perfect predictions! Your physics intuition is spot on";
+    if (score >= total - 2) return "Great instincts! Only a couple caught you out";
+    if (score >= total / 2) return "Not bad! These puzzles fool most people";
+    return "Science is full of surprises. That's what makes it fun";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -90,7 +90,7 @@
       const bodies = r.objects.map((o, i) => {
         const g = SS.svgEl("g", {}, svg);
         if (o.icon === "ball") SS.svgEl("circle", { r: 9, fill: colors[i], stroke: "#000", "stroke-width": 2 }, g);
-        else text(g, 0, 10, o.icon, { "font-size": 28, "text-anchor": "middle" });
+        else SS.iconEl(o.icon, 0, 0, 30, g, { style: `color:${colors[i]}` });
         return g;
       });
       r.objects.forEach((o, i) => text(svg, starts[i] + (maxX && i ? 28 : 0), top - 18, o.label, { "font-size": font, "font-weight": 700, "text-anchor": maxX && i ? "start" : "middle", fill: colors[i] }));
@@ -265,7 +265,7 @@
 
   SS.registerGame({
     id: "predict",
-    icon: "🔮",
+    icon: "eye",
     title: "Predict & Reveal",
     description: "Guess what happens next, then watch the experiment play out.",
     status: "live",
@@ -290,7 +290,7 @@
         const p = puzzles[index];
         box.innerHTML = `
           <div class="game-progress"><span>Puzzle ${index + 1} of ${puzzles.length}</span><span aria-label="${score} correct so far">✓ ${score}</span></div>
-          <span class="tag tag-${p.subject.toLowerCase()}">${esc(p.subject)}</span>
+          <span class="tag tag-${p.subject.toLowerCase()}">${SS.subjectIcon(p.subject)}${esc(p.subject)}</span>
           <h2 class="pr-title">${esc(p.title)}</h2>
           <p class="game-prompt" id="pr-q">${esc(p.scenario)}</p>
           <p class="pr-ask">What's your prediction?</p>

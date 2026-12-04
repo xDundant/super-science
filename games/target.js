@@ -1,7 +1,7 @@
 /* Minigame (Physics signature): Hit the Target (#games/physics/target)
  * A cannon on the left. Set the launch angle and speed, press Fire, and the ball flies along
  * the exact projectile path (g = 9.8 m/s², no air resistance), animated in real time.
- * 6 levels × 3 shots. Hit on shot 1 = ⭐⭐⭐, shot 2 = ⭐⭐, shot 3 = ⭐.
+ * 6 levels × 3 shots. Hit on shot 1 = 3 stars, shot 2 = 2 stars, shot 3 = 1 star.
  * Levels live in games/data/target.js.
  */
 (function () {
@@ -73,8 +73,8 @@
 
   // A friendly line about a miss, e.g. "3.2 m too short"
   function missText(r, level) {
-    if (r.hit) return "🎯 Hit!";
-    if (r.face === "side") return r.block.wall ? "💥 Hit the wall!" : "💥 Hit the side of the platform!";
+    if (r.hit) return "Hit!";
+    if (r.face === "side") return r.block.wall ? "Hit the wall!" : "Hit the side of the platform!";
     if (Math.abs(r.y - level.target.y) > 1e-6) return r.x < level.target.x ? "Landed short, on a different level" : "Landed past it, on a different level";
     const d = Math.abs(r.miss).toFixed(1);
     return r.miss < 0 ? `${d} m too short` : `${d} m too far`;
@@ -82,10 +82,10 @@
 
   function message(stars, max) {
     const f = stars / max;
-    if (f >= 0.85) return "Sharpshooter! You've mastered projectile motion 🎯";
-    if (f >= 0.6) return "Great aim! Those parabolas are bending your way 💥";
-    if (f >= 0.3) return "Good shooting! Small changes in angle make big differences 📐";
-    return "Tough targets! Try 45° for the longest range on flat ground 💡";
+    if (f >= 0.85) return "Sharpshooter! You've mastered projectile motion";
+    if (f >= 0.6) return "Great aim! Those parabolas are bending your way";
+    if (f >= 0.3) return "Good shooting! Small changes in angle make big differences";
+    return "Tough targets! Try 45° for the longest range on flat ground";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -96,13 +96,12 @@
   /* ---------- On screen ---------- */
   const SS = window.SuperScience;
   const esc = SS.escapeHTML;
-  const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
   const VIEW_X = [-4, 60]; // metres shown left to right
 
   SS.registerGame({
     id: "physics/target",
     subject: "Physics",
-    icon: "🎯",
+    icon: "crosshair",
     title: "Hit the Target",
     description: "Set angle and speed, fire the cannon, land on the target.",
     status: "live",
@@ -135,14 +134,14 @@
         busy = false;
         const total = stars.reduce((a, b) => a + b, 0);
         box.innerHTML = `
-          <div class="game-progress"><span>Level ${levelIndex + 1} of ${cfg.levels.length}</span><span aria-label="${total} stars so far">⭐ ${total}</span></div>
+          <div class="game-progress"><span>Level ${levelIndex + 1} of ${cfg.levels.length}</span><span aria-label="${total} stars so far">${SS.icon("star", { class: "is-filled" })}${total}</span></div>
           <p class="pr-title">${esc(level.name)}</p>
           <p class="note ht-tip">${esc(level.tip)}</p>
           <div class="graph-wrap ht-stage"><svg class="ht-svg" role="img" aria-label="Side view: a cannon on the left and a target"></svg></div>
           <div class="ht-shots" aria-label="Shots left"></div>
           <p class="ht-feedback" aria-live="polite"></p>
           <div class="ht-controls"></div>
-          <div class="btn-row ht-actions"><button type="button" class="btn btn-launch" data-act="fire">🔥 Fire</button></div>`;
+          <div class="btn-row ht-actions"><button type="button" class="btn btn-launch" data-act="fire">${SS.icon("rocket")}Fire</button></div>`;
 
         // Sliders with − / + nudge buttons
         const controls = box.querySelector(".ht-controls");
@@ -312,7 +311,9 @@
           scene.liveTrail.setAttribute("d", "");
           drawTrails();
           showShots();
-          feedback.textContent = missText(r, level);
+          // Icon first: a target for a hit, a wall for hitting a side, none for a near miss
+          const ico = r.hit ? "target" : r.face === "side" ? "brick-wall" : null;
+          feedback.innerHTML = (ico ? SS.icon(ico) : "") + SS.escapeHTML(missText(r, level));
           feedback.className = "ht-feedback pop " + (r.hit ? "right" : "wrong");
           if (r.hit) burstAt(r);
           if (window.SFX) (r.hit ? SFX.playCorrect() : SFX.playWrong());
@@ -324,7 +325,7 @@
           const last = levelIndex === cfg.levels.length - 1;
           const actions = box.querySelector(".ht-actions");
           actions.innerHTML = `
-            <p class="ht-stars pop stars-${s}" aria-label="${s} stars">${starText(s)}</p>
+            <p class="ht-stars pop stars-${s}">${SS.stars(s)}</p>
             <button type="button" class="btn" data-act="next">${last ? "See results" : "Next level →"}</button>`;
           const next = actions.querySelector('[data-act="next"]');
           next.addEventListener("click", () => { levelIndex++; if (last) finish(); else showLevel(); });
@@ -357,7 +358,7 @@
         Kit.results(box, {
           game: "physics/target", title: "Hit the Target", score: total, total: max, unit: "stars",
           message: message(total, max),
-          details: [`Levels cleared: ${stars.filter((s) => s > 0).length} of ${cfg.levels.length} · first-shot hits: ${stars.filter((s) => s === cfg.shots).length}`, stars.map(starText).join("  ")],
+          details: [`Levels cleared: ${stars.filter((s) => s > 0).length} of ${cfg.levels.length} · first-shot hits: ${stars.filter((s) => s === cfg.shots).length}`, { html: stars.map((n) => SS.stars(n)).join(" ") }],
           xp: xpFor(stars, window.SuperScienceXPConfig.minigames["physics/target"], cfg.shots),
           onAgain: start,
         });

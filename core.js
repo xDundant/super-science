@@ -43,6 +43,7 @@ window.SuperScience = (function () {
 
   // Minigames register themselves the same way as concepts (see games/*.js):
   //   { id, title, icon, description, status: "live" | "soon", render(el) }
+  // icon is a Lucide icon name from icons/sprite.svg, e.g. "timer"
   const games = [];
   function registerGame(game) {
     games.push(game);
@@ -62,6 +63,38 @@ window.SuperScience = (function () {
     for (const key in attrs) node.setAttribute(key, attrs[key]);
     if (parent) parent.appendChild(node);
     return node;
+  }
+
+  /* ---------- Icons (Lucide, in icons/sprite.svg) ----------
+   *   icon("flame")                          decorative: hidden from screen readers
+   *   icon("x", { label: "Close" })          meaningful on its own: read out as "Close"
+   *   icon("star", { class: "is-filled" })   extra classes
+   * Icons take the colour of the text around them and are 1.25em tall (see .icon in style.css).
+   * Every name must be a symbol in icons/sprite.svg (add new ones with tools/e2e/make-sprite.js).
+   */
+  const SPRITE = "icons/sprite.svg";
+  function icon(name, opts = {}) {
+    const cls = `icon icon-${name}${opts.class ? " " + opts.class : ""}`;
+    const a11y = opts.label ? `role="img" aria-label="${escapeHTML(opts.label)}"` : `aria-hidden="true"`;
+    return `<svg class="${cls}" ${a11y} focusable="false"><use href="${SPRITE}#${name}"></use></svg>`;
+  }
+  // The same icon as an SVG element, for drawing inside a diagram: centred on (x, y), size in px.
+  function iconEl(name, x, y, size, parent, attrs = {}) {
+    const svg = svgEl("svg", Object.assign({
+      x: x - size / 2, y: y - size / 2, width: size, height: size, viewBox: "0 0 24 24", class: `icon-draw icon-${name}`, "aria-hidden": "true",
+      fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round",
+    }, attrs), parent);
+    svgEl("use", { href: `${SPRITE}#${name}` }, svg);
+    return svg;
+  }
+  // Each subject's icon (shown in its accent colour by the surrounding tag / heading)
+  const SUBJECT_ICONS = { Maths: "sigma", Physics: "atom", Chemistry: "flask-conical", Biology: "dna" };
+  const subjectIcon = (subject, opts) => (SUBJECT_ICONS[subject] ? icon(SUBJECT_ICONS[subject], opts) : "");
+  // A row of stars: n filled, the rest outlined. Read out as "2 of 3 stars".
+  function stars(n, max = 3) {
+    let html = "";
+    for (let k = 0; k < max; k++) html += icon("star", { class: k < n ? "is-filled" : "is-empty" });
+    return `<span class="stars" role="img" aria-label="${n} of ${max} stars">${html}</span>`;
   }
 
   // Build a labelled slider. Returns the <input>; listen to its "input" event.
@@ -272,5 +305,6 @@ window.SuperScience = (function () {
   return {
     concepts, register, questions, addQuestions, games, registerGame, escapeHTML, svgEl, slider, watchWidth, arrow,
     reducedMotion, fmt, loop, physicsLoop, perFrame, smooth, lerp, tween, setArrow, stats, select, fit, axes, pathD,
+    icon, iconEl, subjectIcon, SUBJECT_ICONS, stars,
   };
 })();

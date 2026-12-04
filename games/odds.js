@@ -31,10 +31,10 @@
 
   const xpFor = (correct, cfg) => correct * cfg.perCorrect;
   function message(correct, total) {
-    if (correct === total) return "Perfect! You think like a probability wizard 🎲";
-    if (correct >= total * 0.75) return "Great instincts! You can smell the odds 👃";
-    if (correct >= total * 0.5) return "Not bad! Some of these fool professional gamblers 🃏";
-    return "Sneaky odds! Counting the ways beats gut feeling 💡";
+    if (correct === total) return "Perfect! You think like a probability wizard";
+    if (correct >= total * 0.75) return "Great instincts! You can smell the odds";
+    if (correct >= total * 0.5) return "Not bad! Some of these fool professional gamblers";
+    return "Sneaky odds! Counting the ways beats gut feeling";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -49,7 +49,7 @@
   SS.registerGame({
     id: "maths/odds",
     subject: "Maths",
-    icon: "🎲",
+    icon: "dices",
     title: "Beat the Odds",
     description: "Pick the more likely event, then watch 1,000 trials decide.",
     status: "live",
@@ -73,7 +73,7 @@
       const card = (side, e) => `
         <button type="button" class="od-card" data-side="${side}">
           <span class="od-letter" aria-hidden="true">${side.toUpperCase()}</span>
-          <span class="od-icon" aria-hidden="true">${e.icon}</span>
+          <span class="od-icon">${e.icon.split(" ").map((n) => SS.icon(n)).join("")}</span>
           <span class="od-text">${esc(e.text)}</span>
         </button>`;
       const bar = (side, e) => `

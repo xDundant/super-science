@@ -43,10 +43,10 @@
 
   function message(total, max) {
     const f = total / max;
-    if (f >= 0.85) return "Incredible instincts! You're a human calculator 🧠";
-    if (f >= 0.6) return "Great estimating! Your gut is well calibrated 🎯";
-    if (f >= 0.35) return "Not bad! Rough numbers are a real science skill 📏";
-    return "Tricky ones! Physicists call these Fermi problems. Practice makes perfect 💡";
+    if (f >= 0.85) return "Incredible instincts! You're a human calculator";
+    if (f >= 0.6) return "Great estimating! Your gut is well calibrated";
+    if (f >= 0.35) return "Not bad! Rough numbers are a real science skill";
+    return "Tricky ones! Physicists call these Fermi problems. Practice makes perfect";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -57,11 +57,10 @@
   /* ---------- On screen ---------- */
   const SS = window.SuperScience;
   const esc = SS.escapeHTML;
-  const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 
   SS.registerGame({
     id: "estimate",
-    icon: "🎯",
+    icon: "target",
     title: "Estimate It",
     description: "No calculator: drag to your gut guess and see how close you get.",
     status: "live",
@@ -86,8 +85,8 @@
         const q = rounds[index];
         const total = got.reduce((a, b) => a + b, 0);
         box.innerHTML = `
-          <div class="game-progress"><span>Round ${index + 1} of ${rounds.length}</span><span aria-label="${total} stars so far">⭐ ${total}</span></div>
-          <span class="tag tag-${q.subject.toLowerCase()}">${esc(q.subject)}</span>
+          <div class="game-progress"><span>Round ${index + 1} of ${rounds.length}</span><span aria-label="${total} stars so far">${SS.icon("star", { class: "is-filled" })}${total}</span></div>
+          <span class="tag tag-${q.subject.toLowerCase()}">${SS.subjectIcon(q.subject)}${esc(q.subject)}</span>
           <p class="game-prompt">${esc(q.prompt)}${q.unit ? ` <span class="est-unit">(${esc(q.unit)})</span>` : ""}</p>
           <div class="est-slider"></div>
           <div class="graph-wrap est-line-wrap" hidden><svg class="est-line" role="img" aria-label="Number line with your guess and the real answer"></svg></div>
@@ -144,7 +143,7 @@
 
         function done() {
           const starsEl = box.querySelector(".est-stars");
-          starsEl.textContent = starText(s);
+          starsEl.innerHTML = SS.stars(s);
           starsEl.className = `est-stars pop stars-${s}`;
           text.textContent += ` · You said ${format(guess)} · ${s} star${s === 1 ? "" : "s"}`;
           const how = box.querySelector(".est-how");
@@ -165,7 +164,7 @@
         Kit.results(box, {
           game: "estimate", title: "Estimate It", score: total, total: ROUNDS * 3, unit: "stars",
           message: message(total, ROUNDS * 3),
-          details: [`3-star rounds: ${got.filter((s) => s === 3).length} of ${ROUNDS}`, got.map(starText).join("  ")],
+          details: [`3-star rounds: ${got.filter((s) => s === 3).length} of ${ROUNDS}`, { html: got.map((n) => SS.stars(n)).join(" ") }],
           xp: xpFor(got, window.SuperScienceXPConfig.minigames.estimate.byStars),
           onAgain: start,
         });

@@ -12,12 +12,12 @@
   function card(c, state, i) {
     const b = H.badge(c.id, state, !!SS.questions[c.id]);
     const badge = b === "perfect"
-      ? `<span class="badge badge-perfect" title="Perfect score on its questions"><span aria-hidden="true">✓</span><span class="sr-only">Perfect score</span></span>`
+      ? `<span class="badge badge-perfect" title="Perfect score on its questions">${SS.icon("check")}<span class="sr-only">Perfect score</span></span>`
       : b === "new" ? `<span class="badge badge-new">New</span>` : "";
     return `
       <li data-subject="${esc(c.tag)}" class="rise" style="--i:${Math.min(i, 12)}">
         <a class="card" href="#${c.id}">
-          <span class="card-top"><span class="tag tag-${c.tag.toLowerCase()}">${esc(c.tag)}</span>${badge}</span>
+          <span class="card-top"><span class="tag tag-${c.tag.toLowerCase()}">${SS.subjectIcon(c.tag)}${esc(c.tag)}</span>${badge}</span>
           <span class="card-title">${esc(c.title)}</span>
           <span class="card-desc">${esc(c.description)}</span>
           <span class="card-go" aria-hidden="true">Open →</span>
@@ -30,7 +30,7 @@
     let i = 0;
     const list = (concepts) => `<ul class="cards">${concepts.map((c) => card(c, state, i++)).join("")}</ul>`;
     if (layout.mode === "grouped") {
-      const groups = (gs) => gs.map((g) => `<h3 class="subject-h"><i class="dot dot-${g.subject.toLowerCase()}" aria-hidden="true"></i>${g.subject}</h3>${list(g.concepts)}`).join("");
+      const groups = (gs) => gs.map((g) => `<h3 class="subject-h subj-${g.subject.toLowerCase()}">${SS.subjectIcon(g.subject)}${g.subject}</h3>${list(g.concepts)}`).join("");
       return `
         <h2 class="home-h">Your subjects</h2>
         ${groups(layout.yours)}
@@ -43,7 +43,7 @@
       <div class="chips" role="group" aria-label="Filter by subject">
         ${subjects.map((s) => `
           <button type="button" class="chip chip-${s.toLowerCase()}" data-filter="${s}" aria-pressed="${s === filter}">
-            ${s} <span class="chip-count">${count(s)}</span>
+            ${SS.subjectIcon(s)}${s} <span class="chip-count">${count(s)}</span>
           </button>`).join("")}
       </div>
       <p class="empty" hidden>No concepts here yet. Coming soon!</p>
@@ -67,31 +67,31 @@
       <section class="home" aria-labelledby="home-title">
         <div class="home-hello rise" style="--i:${n++}">
           <h2 class="home-greet" id="home-title" tabindex="-1">${esc(hello.title)}</h2>
-          <p class="home-streak-line">${esc(hello.line)}</p>
+          <p class="home-streak-line">${SS.icon("flame")}${esc(hello.line)}</p>
         </div>
 
         <div class="dash">
           ${cont ? `
             <a class="dash-card dash-continue rise" style="--i:${n++}" href="#${cont.id}">
-              <span class="dash-label">▶ Continue</span>
+              <span class="dash-label">${SS.icon("play")}Continue</span>
               <span class="dash-big">${esc(cont.title)}</span>
-              <span class="tag tag-${cont.tag.toLowerCase()}">${esc(cont.tag)}</span>
+              <span class="tag tag-${cont.tag.toLowerCase()}">${SS.subjectIcon(cont.tag)}${esc(cont.tag)}</span>
             </a>` : ""}
 
           <div class="dash-card dash-next rise" style="--i:${n++}">
-            <span class="dash-label">✨ Up next</span>
+            <span class="dash-label">${SS.icon("sparkles")}Up next</span>
             ${next ? `
               <a class="dash-next-link" href="#${next.id}">
                 <span class="dash-mid">${esc(next.title)}</span>
                 <span class="dash-sub">${esc(next.description)}</span>
                 <span class="card-go">${fresh ? "Start here →" : "Try it →"}</span>
               </a>` : `
-              <span class="dash-mid">You've explored every concept! 🎉</span>
+              <span class="dash-mid">You've explored every concept!</span>
               <a class="card-go" href="#games">Try the Minigames →</a>`}
           </div>
 
           <div class="dash-card dash-progress rise" style="--i:${n++}">
-            <span class="dash-label">📈 Progress</span>
+            <span class="dash-label">${SS.icon("chart-no-axes-column")}Progress</span>
             <span class="dash-mid"><b class="count" data-to="${prog.explored}">0</b> / ${prog.total} concepts explored</span>
             <span class="bar bar--big" aria-hidden="true"><span class="bar-fill" data-to="${prog.total ? prog.explored / prog.total : 0}"></span></span>
             <ul class="mini-bars">
@@ -104,12 +104,12 @@
           </div>
 
           <div class="dash-card dash-streak rise" style="--i:${n++}">
-            <span class="dash-label">🔥 Streak</span>
+            <span class="dash-label">${SS.icon("flame")}Streak</span>
             <span class="dash-mid"><b class="count" data-to="${streak}">0</b> day${streak === 1 ? "" : "s"}</span>
             <ol class="strip" aria-label="The last 7 days">
               ${strip.map((d) => `
                 <li class="strip-day${d.active ? " is-on" : ""}${d.today ? " is-today" : ""}">
-                  <span class="strip-dot" aria-hidden="true">${d.active ? "🔥" : ""}</span>
+                  <span class="strip-dot">${d.active ? SS.icon("flame") : ""}</span>
                   <span class="strip-name">${d.today ? "Today" : d.label}</span>
                   <span class="sr-only">${d.active ? "earned XP" : "no XP"}</span>
                 </li>`).join("")}
@@ -117,7 +117,7 @@
           </div>
 
           <div class="dash-card dash-daily is-soon rise" style="--i:${n++}" aria-disabled="true">
-            <span class="dash-label">🗓️ Daily challenge</span>
+            <span class="dash-label">${SS.icon("calendar-days")}Daily challenge</span>
             <span class="dash-mid">A new puzzle every day</span>
             <span class="soon-badge">Coming soon</span>
           </div>

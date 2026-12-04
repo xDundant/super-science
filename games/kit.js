@@ -52,7 +52,7 @@
   // The standard results screen.
   //   game, title  e.g. "estimate", "Estimate It"
   //   score, total e.g. 14, 18     unit: e.g. "stars" (optional)
-  //   message      a short line about how it went      details: extra lines (optional)
+  //   message      a short line about how it went      details: extra lines (optional; text, or { html } for icons)
   //   xp           XP the game is worth (before the daily cap)
   //   onAgain      start a new game
   function results(box, { game, title, score, total, unit = "", message, details = [], xp, onAgain }) {
@@ -62,7 +62,7 @@
       <div class="q3-end game-end">
         <p class="quiz-score"><b>${score}</b>/${total}${unit ? ` <small>${esc(unit)}</small>` : ""}</p>
         <p class="quiz-message">${esc(message)}</p>
-        ${details.map((d) => `<p class="game-detail">${esc(d)}</p>`).join("")}
+        ${details.map((d) => `<p class="game-detail">${typeof d === "object" ? d.html : esc(d)}</p>`).join("")}
         <p class="q3-xp" aria-live="polite"></p>
         <div class="btn-row">
           <button type="button" class="btn" data-act="copy">Copy my score</button>

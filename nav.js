@@ -1,7 +1,7 @@
 /* Super Science: sidebar navigation.
  *   Wide screens (1000px+): a permanent sidebar on the left.
- *   Phones / narrow: a slide-out drawer opened by the ☰ button, with a dimmed backdrop.
- *   Closes with the backdrop, Escape, the ✕ button, or choosing an item.
+ *   Phones / narrow: a slide-out drawer opened by the menu button, with a dimmed backdrop.
+ *   Closes with the backdrop, Escape, the close (x) button, or choosing an item.
  * The current page is highlighted with aria-current="page" (the router sends "ss:route").
  */
 (function () {
@@ -23,20 +23,20 @@
     sidebar.innerHTML = `
       <div class="sb-top">
         <a class="sb-logo" href="#" aria-label="Super Science home">SUPER <span>SCIENCE</span></a>
-        <button type="button" class="sb-close" aria-label="Close menu">✕</button>
+        <button type="button" class="sb-close" aria-label="Close menu">${SS.icon("x")}</button>
       </div>
       <ul class="sb-list">
-        <li><a class="sb-item" href="#" data-route="home"><span class="sb-ico" aria-hidden="true">🏠</span>Home</a></li>
+        <li><a class="sb-item" href="#" data-route="home"><span class="sb-ico">${SS.icon("house")}</span>Home</a></li>
         <li>
           <button type="button" class="sb-item sb-toggle" aria-expanded="true" aria-controls="sb-concepts">
-            <span class="sb-ico" aria-hidden="true">📚</span>Concepts<span class="sb-chev" aria-hidden="true">›</span>
+            <span class="sb-ico">${SS.icon("layers")}</span>Concepts<span class="sb-chev">${SS.icon("chevron-right")}</span>
           </button>
           <ul class="sb-sub" id="sb-concepts">
             ${SUBJECTS.map((s) => `
               <li>
                 <button type="button" class="sb-subject sb-toggle" aria-expanded="false" aria-controls="sb-${s}" data-subject="${s}">
-                  <i class="dot dot-${s.toLowerCase()}" aria-hidden="true"></i>${s}
-                  <span class="sb-count">${bySubject(s).length}</span><span class="sb-chev" aria-hidden="true">›</span>
+                  <span class="sb-subj-ico subj-${s.toLowerCase()}">${SS.subjectIcon(s)}</span>${s}
+                  <span class="sb-count">${bySubject(s).length}</span><span class="sb-chev">${SS.icon("chevron-right")}</span>
                 </button>
                 <ul class="sb-concepts" id="sb-${s}" hidden>
                   ${bySubject(s).map((c) => `<li><a class="sb-link" href="#${c.id}" data-route="${c.id}">${esc(c.title)}</a></li>`).join("")}
@@ -44,8 +44,8 @@
               </li>`).join("")}
           </ul>
         </li>
-        <li><a class="sb-item" href="#games" data-route="games"><span class="sb-ico" aria-hidden="true">🎮</span>Minigames</a></li>
-        <li><a class="sb-item" href="#profile" data-route="profile"><span class="sb-ico" aria-hidden="true">👤</span>Profile</a></li>
+        <li><a class="sb-item" href="#games" data-route="games"><span class="sb-ico">${SS.icon("gamepad-2")}</span>Minigames</a></li>
+        <li><a class="sb-item" href="#profile" data-route="profile"><span class="sb-ico">${SS.icon("user")}</span>Profile</a></li>
         <li><button type="button" class="sb-item" data-sound-toggle="label"></button></li>
       </ul>
       <a class="sb-power" href="#profile" data-route="profile-bar">
@@ -66,7 +66,7 @@
     const streak = detail ? detail.streak : E.currentStreak(SS.xp.state);
     box.querySelector(".sb-rank").textContent = info.rank;
     box.querySelector(".sb-level").textContent = `Lv ${info.level}`;
-    box.querySelector(".sb-streak").textContent = `🔥 ${streak}`;
+    box.querySelector(".sb-streak").innerHTML = `${SS.icon("flame")}${streak}`;
     box.querySelector(".sb-xp").textContent = info.maxed ? "Max level" : `${info.xpIntoLevel} / ${info.xpForNextLevel} XP`;
     box.querySelector(".sb-fill").style.transform = `scaleX(${info.progress.toFixed(4)})`;
     box.setAttribute("aria-label", `Power level: ${info.rank}, level ${info.level}, ${streak} day streak. Open profile.`);

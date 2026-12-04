@@ -84,10 +84,10 @@
 
   const xpFor = (correct, total, cfg) => correct * cfg.perCorrect + (correct === total && total > 0 ? cfg.perfectBonus : 0);
   function message(correct, total) {
-    if (correct === total) return "Flawless! Your right hand is a compass 🧲";
-    if (correct >= total * 0.7) return "Great work! Fingers, curl, thumb: you've got it ✋";
-    if (correct >= total * 0.4) return "Getting there! Say the steps out loud as you do them 💡";
-    return "Tricky! Try it slowly with your actual hand first, then speed up 🖐️";
+    if (correct === total) return "Flawless! Your right hand is a compass";
+    if (correct >= total * 0.7) return "Great work! Fingers, curl, thumb: you've got it";
+    if (correct >= total * 0.4) return "Getting there! Say the steps out loud as you do them";
+    return "Tricky! Try it slowly with your actual hand first, then speed up";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -104,7 +104,7 @@
   SS.registerGame({
     id: "physics/righthand",
     subject: "Physics",
-    icon: "🧲",
+    icon: "magnet",
     title: "Right-Hand Rule Rush",
     description: "Which way is the magnetic force? 10 questions, 6 seconds each.",
     status: "live",
@@ -225,7 +225,7 @@
         const correctSoFar = results.filter(Boolean).length;
         box.innerHTML = `
           <div class="q3-top">
-            <span class="q3-tier tier-${tier.id}">${tier.emoji} ${tier.name}</span>
+            <span class="q3-tier tier-${tier.id}"><i class="tier-dot tier-dot--${tier.dot}" aria-hidden="true"></i>${tier.name}</span>
             <span class="q3-count">Question ${index + 1} of ${qs.length} · ✓ ${correctSoFar}</span>
           </div>
           <div class="q3-timer" role="timer" aria-label="${DATA.seconds} second timer"><span class="q3-timer-fill"></span></div>
@@ -259,7 +259,7 @@
             else b.classList.add("is-faded");
           });
           const fb = box.querySelector(".q3-feedback");
-          fb.textContent = correct ? "✓ Correct!" : chosen === null ? `⏰ Time's up! It's ${lower(q.answer)}.` : `✗ Not quite. It's ${lower(q.answer)}.`;
+          fb.innerHTML = correct ? "✓ Correct!" : chosen === null ? `${SS.icon("alarm-clock")}Time's up! It's ${esc(lower(q.answer))}.` : `✗ Not quite. It's ${esc(lower(q.answer))}.`;
           fb.className = "q3-feedback pop " + (correct ? "right" : "wrong");
           if (window.SFX) (correct ? SFX.playCorrect() : SFX.playWrong());
           const ex = explain(q);
@@ -296,7 +296,7 @@
       function finish() {
         stopAll();
         const correct = results.filter(Boolean).length;
-        const byTier = DATA.tiers.map((t, i) => `${t.emoji} ${qs.filter((q, k) => q.tier === i && results[k]).length}/${t.count}`).join("  ");
+        const byTier = DATA.tiers.map((t, i) => `${t.name} ${qs.filter((q, k) => q.tier === i && results[k]).length}/${t.count}`).join(" · ");
         Kit.results(box, {
           game: "physics/righthand", title: "Right-Hand Rule Rush", score: correct, total: qs.length, unit: "correct",
           message: message(correct, qs.length),

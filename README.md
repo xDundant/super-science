@@ -23,7 +23,7 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 
 > **Simplified models:** the natural-selection simulation, the enzyme activity curves and the pH indicator colours are deliberately simple teaching models, not real lab data. The everyday pH values are typical approximate values (real ones vary).
 
-- **Welcome screen (first visit only):** brand-new visitors get one screen: "What do you study?" (Maths, Physics, Chemistry, Biology: pick any) and "What's your goal?" (HSC revision / Just curious), then **Let's go** or **Skip** (Skip = all four subjects + Just curious). No name, age or email, and it's all saved on the device. They land straight in a concept (the first one in their first chosen subject, or the Taylor series if they picked none) with a **"👆 Drag this!"** bubble under the slider that fades after their first touch. Anyone who already has XP never sees it.
+- **Welcome screen (first visit only):** brand-new visitors get one screen: "What do you study?" (Maths, Physics, Chemistry, Biology: pick any) and "What's your goal?" (HSC revision / Just curious), then **Let's go** or **Skip** (Skip = all four subjects + Just curious). No name, age or email, and it's all saved on the device. They land straight in a concept (the first one in their first chosen subject, or the Taylor series if they picked none) with a **"Drag this!"** bubble under the slider that fades after their first touch. Anyone who already has XP never sees it.
 - **Home screen (personalised):** a greeting that matches the goal ("Ready to revise?" / "Ready to explore?") plus a streak line, then dashboard cards:
   - **Continue**: reopens the last concept (hidden until you've opened one).
   - **Up next**: one concept you haven't opened, preferring your subjects and the subject you used last.
@@ -37,9 +37,9 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
   - After each answer it shows green (right) or red (wrong) with a short explanation, then a Next button.
   - At the end it shows your score with a Try again button that reshuffles the order.
   - The quiz score itself lasts for the current visit only, but the XP you earn is saved (see below).
-- **Sidebar:** 🏠 Home, 📚 Concepts (by subject), 🎮 Minigames, 👤 Profile, 🔊 Sound, and a mini Power Level bar. Always visible on laptops; on phones the ☰ button opens it as a drawer (close it with the backdrop, Escape, ✕ or by choosing an item).
+- **Sidebar:** Home, Concepts (by subject), Minigames, Profile, Sound, and a mini Power Level bar, each with its icon. Always visible on laptops; on phones the menu button opens it as a drawer (close it with the backdrop, Escape, the close (x) button or by choosing an item).
 - **Minigames (`#games`):** a **Mixed Challenge** section with five general games, then one card per subject (Maths, Physics, Chemistry, Biology) with that subject's own **signature games**. Every game has its own page and ends on a results screen with the score, a short message, the XP earned, **Copy my score** (a shareable line), **Play again** and **Back to Minigames**. Each hub card shows your best score. See **The minigames** below.
-- **Power Level / XP:** a bar in the header on every page shows your rank, level, XP progress and 🔥 day streak. Tap it to open your **Profile** (`#profile`).
+- **Power Level / XP:** a bar in the header on every page shows your rank, level, XP progress and day streak (flame icon). Tap it to open your **Profile** (`#profile`).
 
 ## Files
 | File | What it does |
@@ -52,10 +52,10 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 | `xp/engine.js` | XP rules: levels, ranks, streaks, anti-farming (no screen code; tested) |
 | `xp/storage.js` | **All saving code** (localStorage). Swap this file for a real backend later |
 | `xp/ui.js` | Power Level bar, "+10 XP" popups, POWER UP! banner, Profile screen |
-| `sound/sfx.js` | **All sound effects**, generated in code (no audio files), plus the 🔊/🔇 button |
+| `sound/sfx.js` | **All sound effects**, generated in code (no audio files), plus the speaker button (volume icons) |
 | `concepts/<id>.js` | One file per concept: its maths, home-card details and drawing code |
 | `questions/<id>.js` | One file per concept: its quiz questions as plain data |
-| `nav.js` | Sidebar: permanent on laptops, slide-out drawer (☰) on phones |
+| `nav.js` | Sidebar: permanent on laptops, slide-out drawer (menu button) on phones |
 | `home/logic.js` | The home screen's rules (no screen code; tested): Up next, progress, 7-day streak strip, badges, grouping, greeting, landing concept |
 | `home/welcome.js` | First-run welcome screen and the "Drag this!" slider hint |
 | `home/home.js` | The personalised home screen (dashboard cards + concept grid) |
@@ -64,7 +64,10 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 | `games/<id>.js` | One file per minigame: its rules (tested) and its screen (e.g. `games/quiz.js` at `#games/quiz`) |
 | `games/data/<id>.js` | The content of a minigame (questions, puzzles, rounds, problems) as plain data |
 | `app.js` | `#hash` routing: welcome screen or home, concepts (adds the quiz automatically), Profile, Minigames |
-| `manifest.json`, `sw.js`, `icons/` | Make it installable and work offline |
+| `manifest.json`, `sw.js`, `icons/icon*` | Make it installable and work offline |
+| `icons/sprite.svg` | **Every icon in the app** (Lucide), in one file. See **Icons** below |
+| `LICENSES.md` | Licence text for the Lucide icons |
+| `tools/e2e/` | Developer tools only, not part of the website: the emoji / icon check (Playwright) and the sprite builder. It has its own `package.json`; Vercel ignores it (`.vercelignore`) |
 | `tests/*.test.js` | All tests (run together by `tests/run-all.js`) |
 | `tests/animation.test.js` | Checks the animation helpers with fake screen refreshes (60/120 Hz, tab switches, fixed physics steps) |
 | `tests/checks/<id>.js` | One file per concept: **calculates** the right answer to each of its quiz questions |
@@ -154,16 +157,16 @@ The question tests check that every question has exactly 4 different options, on
 
 | Minigame | XP (numbers in `xp/config.js` → `minigames`) |
 |---|---|
-| ⏱️ 3-Second Quiz | +2 per correct answer, +10 for a perfect 8/8 |
-| 🎯 Estimate It | +3 / +2 / +1 per round for 3 / 2 / 1 stars |
-| 🔮 Predict & Reveal | +3 per correct prediction |
-| 📈 Match the Graph | +5 per solved round, +2 per speed star |
-| 🕵️ Spot the Mistake | +3 found first try, +1 found on the second try |
-| 🎯 Hit the Target (Physics) | +4 per cleared level, +2 extra for a 1-shot clear |
-| 🧲 Right-Hand Rule Rush (Physics) | +2 per correct answer, +10 for 10/10 |
-| 🎲 Beat the Odds (Maths) | +3 per correct pick |
-| ⚖️ Balance the Equation (Chemistry) | +3 per equation, +1 extra if right on the first check |
-| 🧬 DNA Decoder (Biology) | +3 per correct round |
+| 3-Second Quiz | +2 per correct answer, +10 for a perfect 8/8 |
+| Estimate It | +3 / +2 / +1 per round for 3 / 2 / 1 stars |
+| Predict & Reveal | +3 per correct prediction |
+| Match the Graph | +5 per solved round, +2 per speed star |
+| Spot the Mistake | +3 found first try, +1 found on the second try |
+| Hit the Target (Physics) | +4 per cleared level, +2 extra for a 1-shot clear |
+| Right-Hand Rule Rush (Physics) | +2 per correct answer, +10 for 10/10 |
+| Beat the Odds (Maths) | +3 per correct pick |
+| Balance the Equation (Chemistry) | +3 per equation, +1 extra if right on the first check |
+| DNA Decoder (Biology) | +3 per correct round |
 
 - **Anti-farming:** everything pays once. Retaking a question you already got right shows "XP already collected" and earns 0. A day with no *new* XP doesn't earn a streak bonus.
 - **Streak:** counts the days in a row on which you earned XP. Miss a day and it starts again at 1 (+5).
@@ -187,7 +190,7 @@ All sounds are made in code with the Web Audio API in **`sound/sfx.js`**. There 
 - **Quiet by default.** Change `VOLUME` at the top of `sound/sfx.js` (0 to 1, currently 0.18). A built-in limiter stops sounds stacking up loudly.
 - **No overlaps.** Sounds asked for at the same moment play only the most important one (level-up > correct/wrong > streak > XP ding). A small sound won't cut off a bigger one that's still playing. So a level-up plays only the level-up sound, not the XP ding as well.
 - **Phones:** browsers block audio until you tap, so audio switches on at your first tap or click anywhere. On iPhone, the silent switch also mutes these sounds.
-- **Mute:** the 🔊/🔇 button next to the Power Level bar. The choice is saved on the device (`localStorage` key `superscience.sound`; still works this visit if storage is blocked). If the device has "reduce motion" turned on, sound starts **muted** until you switch it on.
+- **Mute:** the speaker button next to the Power Level bar. The choice is saved on the device (`localStorage` key `superscience.sound`; still works this visit if storage is blocked). If the device has "reduce motion" turned on, sound starts **muted** until you switch it on.
 - **Using sounds in new code (one line):** `SFX.playXP()`, `SFX.playCorrect()`, `SFX.playWrong()`, `SFX.playLevelUp()` or `SFX.playStreak()`. To add a brand-new sound, add a function to `SOUNDS` in `sound/sfx.js`, give it a `PRIORITY`, and add a `playX` line at the bottom.
 
 ## The minigames
@@ -195,22 +198,22 @@ Each game's **content** lives in `games/data/<id>.js`, so you can add or change 
 
 | Game | Page | How it plays | Content file and its shape |
 |---|---|---|---|
-| ⏱️ 3-Second Quiz | `#games/quiz` | Pick a subject; 8 questions, 2 per tier (🟢🟡🟠🔴), 3 seconds each. Best saved per subject. | Uses the concepts' own questions in `questions/<id>.js` (each has a `difficulty`). |
-| 🎯 Estimate It | `#games/estimate` | 6 random questions. Drag a slider to your gut guess, **Lock in**, watch the real answer count up on a number line. ⭐⭐⭐ within 10%, ⭐⭐ 25%, ⭐ 50%. Score out of 18 stars. | `games/data/estimate.js`: `{ id, subject, prompt, unit, min, max, log, answer(), how }`. `answer()` **calculates** the answer from named constants; `log: true` for ranges over many powers of ten. |
-| 🔮 Predict & Reveal | `#games/predict` | 6 puzzles. Read the setup, pick one of 3 predictions, tap **Reveal** to watch it happen, then a 2-sentence explanation. Score out of 6. | `games/data/predict.js`: `{ id, subject, title, scenario, options[3], correct, explanation, reveal }`. `reveal.type` picks a reusable animation: `fall` (objects falling side by side), `scale` (a weight lowered into water on a scale), `bars` (bars growing to values), `monty` (a live Monty Hall simulation), `dice` (the 6 × 6 two-dice grid). |
-| 📈 Match the Graph | `#games/match` | 5 rounds. A dashed target curve; sliders draw your curve live with a **match %** meter (average gap between the curves over the visible range). 97% solves it (the curve flashes), solving within 25 s earns a ⭐. **Skip round** shows the answer. Score out of 10 (5 solves + 5 stars). | `games/data/match.js`: `{ id, title, formula, x, y, f(x, p), params: [{ key, label, min, max, step, start }], fits(p) }`. Targets are random (seedable) but always on the slider steps, so 100% is always reachable. `fits` keeps a target on screen. |
-| 🕵️ Spot the Mistake | `#games/mistake` | 5 random worked solutions, each with exactly one wrong line. Tap it. A wrong tap shakes and gives one retry. Then the corrected line and why. Score out of 5. | `games/data/mistake.js`: `{ id, subject, question, lines: [{ text, check }], wrong, fix: { text, check }, why }`. Each `check()` does that line's sum with real numbers; the tests make sure exactly one line (the `wrong` one) fails and the fix passes. |
+| 3-Second Quiz | `#games/quiz` | Pick a subject; 8 questions, 2 per tier (green, yellow, orange and red dots: easy to expert), 3 seconds each. Best saved per subject. | Uses the concepts' own questions in `questions/<id>.js` (each has a `difficulty`). |
+| Estimate It | `#games/estimate` | 6 random questions. Drag a slider to your gut guess, **Lock in**, watch the real answer count up on a number line. starstarstar within 10%, starstar 25%, star 50%. Score out of 18 stars. | `games/data/estimate.js`: `{ id, subject, prompt, unit, min, max, log, answer(), how }`. `answer()` **calculates** the answer from named constants; `log: true` for ranges over many powers of ten. |
+| Predict & Reveal | `#games/predict` | 6 puzzles. Read the setup, pick one of 3 predictions, tap **Reveal** to watch it happen, then a 2-sentence explanation. Score out of 6. | `games/data/predict.js`: `{ id, subject, title, scenario, options[3], correct, explanation, reveal }`. `reveal.type` picks a reusable animation: `fall` (objects falling side by side), `scale` (a weight lowered into water on a scale), `bars` (bars growing to values), `monty` (a live Monty Hall simulation), `dice` (the 6 × 6 two-dice grid). |
+| Match the Graph | `#games/match` | 5 rounds. A dashed target curve; sliders draw your curve live with a **match %** meter (average gap between the curves over the visible range). 97% solves it (the curve flashes), solving within 25 s earns a star. **Skip round** shows the answer. Score out of 10 (5 solves + 5 stars). | `games/data/match.js`: `{ id, title, formula, x, y, f(x, p), params: [{ key, label, min, max, step, start }], fits(p) }`. Targets are random (seedable) but always on the slider steps, so 100% is always reachable. `fits` keeps a target on screen. |
+| Spot the Mistake | `#games/mistake` | 5 random worked solutions, each with exactly one wrong line. Tap it. A wrong tap shakes and gives one retry. Then the corrected line and why. Score out of 5. | `games/data/mistake.js`: `{ id, subject, question, lines: [{ text, check }], wrong, fix: { text, check }, why }`. Each `check()` does that line's sum with real numbers; the tests make sure exactly one line (the `wrong` one) fails and the fix passes. |
 
 ### Signature games (one subject only)
 These live only in their subject's card on the hub, not in Mixed Challenge. Their links include the subject.
 
 | Subject | Game | Page | How it plays | Content file |
 |---|---|---|---|---|
-| Maths | 🎲 Beat the Odds | `#games/maths/odds` | 8 rounds: tap the MORE likely of two events, then 1,000 random trials run and two bars settle on the exact chances. Score out of 8. | `games/data/odds.js`: 12 matchups, each event has `p()` (exact formula), `formula` (shown) and `trial(r)` (one random trial). |
-| Physics | 🎯 Hit the Target | `#games/physics/target` | Side view with a cannon. Angle (0–90°) and speed (5–40 m/s) sliders with − / + buttons, **Fire**. g = 9.8 m/s², no air resistance, real-time flight. 6 levels × 3 shots; faint trails of earlier shots. Hit on shot 1/2/3 = ⭐⭐⭐/⭐⭐/⭐. Score out of 18. | `games/data/target.js`: `hitRadius` (1.5 m), slider ranges and 6 levels `{ blocks, target, solution }`. |
-| Physics | 🧲 Right-Hand Rule Rush | `#games/physics/righthand` | 10 questions (3 easy, 3 medium, 4 hard), 6 seconds each: which way is the force on a wire or moving charge? 7 answers (arrow keys, O, I, N work too). Then the cross product and the right-hand-rule steps. | `games/data/righthand.js`: directions, answers, tiers. Answers are computed with a real cross product. |
-| Chemistry | ⚖️ Balance the Equation | `#games/chemistry/balance` | 10 equations, easy to hard. + / − for each coefficient, live atom-count table with ✓/✗. **Check** passes only if balanced AND simplest. Stars by checks used. "Show answer" after 3 checks. Score out of 30. | `games/data/balance.js`: `{ left, right, answer }`. A formula parser (brackets too) counts every atom. |
-| Biology | 🧬 DNA Decoder | `#games/biology/dna` | 8 rounds: 3 transcription (tap A U G C), 3 translation (tap amino acids, with a collapsible codon table), 2 mutations (silent / missense / nonsense). Score out of 8. | `games/data/dna.js`: all 64 codons, mRNA strands, point mutations. |
+| Maths | Beat the Odds | `#games/maths/odds` | 8 rounds: tap the MORE likely of two events, then 1,000 random trials run and two bars settle on the exact chances. Score out of 8. | `games/data/odds.js`: 12 matchups, each event has `p()` (exact formula), `formula` (shown) and `trial(r)` (one random trial). |
+| Physics | Hit the Target | `#games/physics/target` | Side view with a cannon. Angle (0–90°) and speed (5–40 m/s) sliders with − / + buttons, **Fire**. g = 9.8 m/s², no air resistance, real-time flight. 6 levels × 3 shots; faint trails of earlier shots. Hit on shot 1/2/3 = starstarstar/starstar/star. Score out of 18. | `games/data/target.js`: `hitRadius` (1.5 m), slider ranges and 6 levels `{ blocks, target, solution }`. |
+| Physics | Right-Hand Rule Rush | `#games/physics/righthand` | 10 questions (3 easy, 3 medium, 4 hard), 6 seconds each: which way is the force on a wire or moving charge? 7 answers (arrow keys, O, I, N work too). Then the cross product and the right-hand-rule steps. | `games/data/righthand.js`: directions, answers, tiers. Answers are computed with a real cross product. |
+| Chemistry | Balance the Equation | `#games/chemistry/balance` | 10 equations, easy to hard. + / − for each coefficient, live atom-count table with ✓/✗. **Check** passes only if balanced AND simplest. Stars by checks used. "Show answer" after 3 checks. Score out of 30. | `games/data/balance.js`: `{ left, right, answer }`. A formula parser (brackets too) counts every atom. |
+| Biology | DNA Decoder | `#games/biology/dna` | 8 rounds: 3 transcription (tap A U G C), 3 translation (tap amino acids, with a collapsible codon table), 2 mutations (silent / missense / nonsense). Score out of 8. | `games/data/dna.js`: all 64 codons, mRNA strands, point mutations. |
 
 **Conventions used:** right-handed axes (x right, y up, z out of the page; ⊙ out, ⊗ in), F = I L × B for a wire with conventional current, F = q v × B for a charge (negative q flips it). DNA template strand shown 3′→5′, mRNA 5′→3′, pairing A→U, T→A, G→C, C→G.
 
@@ -219,7 +222,7 @@ Use a short id, e.g. `estimate`. Its page is `#games/estimate`.
 
 1. **Create `games/estimate.js`.** Copy `games/quiz.js` and keep the same shape:
    - Game rules at the top (no screen code) with a `module.exports` line, so they can be tested.
-   - The **hub card**, which is the `SS.registerGame({ ... })` block: `id`, `icon` (an emoji), `title`, `description`, `status: "live"`, `maxScore`. The card appears on the hub automatically; there is no separate card list.
+   - The **hub card**, which is the `SS.registerGame({ ... })` block: `id`, `icon` (a Lucide icon name from `icons/sprite.svg`, e.g. `"timer"`; see **Icons** below), `title`, `description`, `status: "live"`, `maxScore`. The card appears on the hub automatically; there is no separate card list.
    - **Signature game?** Add `subject: "Physics"` (or Maths, Chemistry, Biology) and make the id `"physics/<name>"`. It then appears as a row in that subject's card (not in Mixed Challenge), at `#games/physics/<name>`. Use the same id for `game` in `results()` and for its XP numbers in `xp/config.js`.
    - `render(root)`: draws the game into `root`. Return a clean-up function that stops timers and loops.
    - When a game ends, call `SuperScience.gameKit.results(box, { game, title, score, total, message, xp, onAgain })`. It draws the standard results screen, saves the best score and pays `xp` within the shared daily cap.
@@ -238,6 +241,15 @@ Edit **`xp/config.js`**. Every reward (including each minigame's XP and the shar
 
 ### Earning XP from new code
 Call `SuperScience.xp.award({ type: "openConcept", conceptId })`, `{ type: "correctAnswer", questionId }` or `{ type: "perfectScore", conceptId }`. The optional second argument is the element the "+XP" popup floats from. The rules live in `award()` in `xp/engine.js`. Quiz answers are checked by `checkAnswer()` in `quiz.js`, and then the quiz calls `SuperScience.xp.award`.
+
+## Icons
+Every icon is a [Lucide](https://lucide.dev) icon (ISC licence, see `LICENSES.md`). The app uses **no emoji** on screen. The one exception is the text that **Copy my score** puts on the clipboard, which keeps its emoji because it's pasted into Instagram.
+
+- **One file:** the icons used are copied into `icons/sprite.svg` (no build step, no requests to other sites; the service worker caches it for offline use).
+- **One helper:** `SuperScience.icon("flame")` returns the icon's markup. Icons take the colour of the text around them, are 1.25× the text size (about 20–24 px), and are hidden from screen readers. Buttons that are only an icon (menu, close, sound) have an `aria-label`. `SuperScience.icon("x", { label: "Close" })` makes an icon that is read out. Also: `SuperScience.subjectIcon("Physics")`, `SuperScience.stars(2)` (filled vs outline stars) and `SuperScience.iconEl(...)` for icons inside SVG drawings.
+- **What's used for what:** Home `house`, Concepts `layers`, Minigames `gamepad-2`, Profile `user`, sound `volume-2` / `volume-x`, menu `menu`, close `x`, expand `chevron-right`. Subjects: Maths `sigma`, Physics `atom`, Chemistry `flask-conical`, Biology `dna`, each in its subject colour. Streak `flame`, XP `zap`, level-up `sparkles`, locked `lock`, done `check`, stars `star`. Games: 3-Second Quiz `timer`, Estimate It `target`, Predict & Reveal `eye`, Match the Graph `chart-line`, Spot the Mistake `search`, Hit the Target `crosshair`, Right-Hand Rule Rush `magnet`, Beat the Odds `dices`, Balance the Equation `scale`, DNA Decoder `dna`. Quiz difficulty tiers are coloured dots drawn in CSS (green, yellow, orange, red).
+- **Adding an icon:** find its name on lucide.dev, add it to the list in `tools/e2e/make-sprite.js`, then in `tools/e2e` run `npm install` once and `node make-sprite.js`. Bump `CACHE_VERSION`.
+- **Checking:** in `tools/e2e`, `npm install` then `node check-ui.js`. It opens every page (welcome, home, every concept and its questions, the Minigames hub, every game played to the end, Profile, the sidebar open and closed) at phone and laptop size, and fails if it finds an emoji on screen, a console error, or an icon that doesn't draw. `node check-ui.js after` also saves screenshots to `screenshots/` (not committed).
 
 ## Updating the live site
 Push to `main` and Vercel redeploys automatically. **Always bump `CACHE_VERSION` in `sw.js`** (e.g. `v3` → `v4`) when you change files, so installed phones fetch the new version.

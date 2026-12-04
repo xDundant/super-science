@@ -13,7 +13,7 @@
 
   // Coming soon (rows only, no game yet). Delete a line when its game goes live.
   [
-    // e.g. { id: "biology/cells", subject: "Biology", icon: "🦠", title: "Cell Builder", description: "…" },
+    // e.g. { id: "biology/cells", subject: "Biology", icon: "microscope", title: "Cell Builder", description: "…" },
   ].forEach((g) => SS.registerGame(Object.assign({ status: "soon" }, g)));
 
   // "Best: 7/8 (Physics)", from the saved best scores
@@ -35,7 +35,7 @@
     if (soon) return `
       <li>
         <div class="card game-card is-soon" aria-disabled="true">
-          <span class="game-icon" aria-hidden="true">${g.icon}</span>
+          <span class="game-icon">${SS.icon(g.icon)}</span>
           <span class="card-title">${esc(g.title)}</span>
           <span class="card-desc">${esc(g.description)}</span>
           <span class="soon-badge">Coming soon</span>
@@ -44,7 +44,7 @@
     return `
       <li>
         <a class="card game-card" href="#games/${g.id}">
-          <span class="game-icon" aria-hidden="true">${g.icon}</span>
+          <span class="game-icon">${SS.icon(g.icon)}</span>
           <span class="card-title">${esc(g.title)}</span>
           <span class="card-desc">${esc(g.description)}</span>
           <span class="game-best">${esc(bestText(g))}</span>
@@ -57,7 +57,7 @@
   function row(g, soon) {
     return `
       <li class="sig-row${soon ? " is-soon" : ""}">
-        <span class="sig-icon" aria-hidden="true">${g.icon}</span>
+        <span class="sig-icon subj-${g.subject.toLowerCase()}">${SS.icon(g.icon)}</span>
         <span class="sig-text">
           <span class="sig-name">${esc(g.title)}</span>
           <span class="sig-desc">${esc(g.description)}</span>
@@ -73,18 +73,18 @@
     const mixed = available(SS.games.filter((g) => !g.subject));
     section.insertAdjacentHTML("beforeend", `
       <p class="intro">Quick games to test what you know. Correct answers earn XP (up to a daily limit).</p>
-      <h3 class="hub-heading">🎲 Mixed Challenge</h3>
+      <h3 class="hub-heading">${SS.icon("shuffle")}Mixed Challenge</h3>
       <ul class="cards game-cards">
         ${mixed.live.map((g) => bigCard(g, false)).join("")}
         ${mixed.soon.map((g) => bigCard(g, true)).join("")}
       </ul>
-      <h3 class="hub-heading">⭐ Signature games by subject</h3>
+      <h3 class="hub-heading">${SS.icon("star")}Signature games by subject</h3>
       <div class="subject-cards">
         ${SUBJECTS.map((s) => {
           const own = available(SS.games.filter((g) => g.subject === s));
           return `
             <section class="subject-card subject-${s.toLowerCase()}" aria-label="${s} games">
-              <h4 class="subject-card-title"><span class="tag tag-${s.toLowerCase()}">${s}</span></h4>
+              <h4 class="subject-card-title"><span class="tag tag-${s.toLowerCase()}">${SS.subjectIcon(s)}${s}</span></h4>
               <ul class="sig-rows">
                 ${own.live.map((g) => row(g, false)).join("")}
                 ${own.soon.map((g) => row(g, true)).join("")}

@@ -1,7 +1,7 @@
 /* Minigame (Chemistry signature): Balance the Equation (#games/chemistry/balance)
  * 10 equations, easy to hard. Tap + / − to set each coefficient. A live table counts every
  * element on each side. "Check" passes only if every count matches AND the coefficients are the
- * simplest whole-number ratio. Stars by checks used: 1 → ⭐⭐⭐, 2 → ⭐⭐, 3+ → ⭐.
+ * simplest whole-number ratio. Stars by checks used: 1 → 3 stars, 2 → 2 stars, 3+ → 1 star.
  * Equations live in games/data/balance.js.
  */
 (function () {
@@ -81,10 +81,10 @@
 
   function message(stars, max) {
     const f = stars / max;
-    if (f >= 0.85) return "Master balancer! Not a single atom lost ⚖️";
-    if (f >= 0.6) return "Great balancing! Atoms are never created or destroyed 🧪";
-    if (f >= 0.3) return "Good work! Tip: balance the element that appears in only one place on each side first 💡";
-    return "Tricky ones! Leave H and O until last, they usually appear in lots of places 💡";
+    if (f >= 0.85) return "Master balancer! Not a single atom lost";
+    if (f >= 0.6) return "Great balancing! Atoms are never created or destroyed";
+    if (f >= 0.3) return "Good work! Tip: balance the element that appears in only one place on each side first";
+    return "Tricky ones! Leave H and O until last, they usually appear in lots of places";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -95,13 +95,12 @@
   /* ---------- On screen ---------- */
   const SS = window.SuperScience;
   const esc = SS.escapeHTML;
-  const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
   const pretty = (f) => esc(f).replace(/(\d+)/g, "<sub>$1</sub>"); // H2O → H₂O with real subscripts
 
   SS.registerGame({
     id: "chemistry/balance",
     subject: "Chemistry",
-    icon: "⚖️",
+    icon: "scale",
     title: "Balance the Equation",
     description: "Set the coefficients until every atom is accounted for.",
     status: "live",
@@ -138,7 +137,7 @@
           </div>`;
         const side = (list, offset) => list.map((f, k) => species(f, k + offset)).join(`<span class="bq-plus" aria-hidden="true">+</span>`);
         box.innerHTML = `
-          <div class="game-progress"><span>Equation ${index + 1} of ${data.equations.length}</span><span aria-label="${total} stars so far">⭐ ${total}</span></div>
+          <div class="game-progress"><span>Equation ${index + 1} of ${data.equations.length}</span><span aria-label="${total} stars so far">${SS.icon("star", { class: "is-filled" })}${total}</span></div>
           <p class="pr-title">${esc(eq.name)}</p>
           <div class="bq-equation" role="group" aria-label="Equation">
             ${side(eq.left, 0)}<span class="bq-arrow" aria-label="makes">→</span>${side(eq.right, eq.left.length)}
@@ -211,7 +210,7 @@
           feedback.className = `q3-feedback bq-feedback pop ${cls}`;
           const last = index === data.equations.length - 1;
           actions.innerHTML = `
-            <p class="ht-stars pop stars-${s}" aria-label="${s} stars">${starText(s)}</p>
+            <p class="ht-stars pop stars-${s}">${SS.stars(s)}</p>
             <button type="button" class="btn" data-act="next">${last ? "See results" : "Next equation →"}</button>`;
           const next = actions.querySelector('[data-act="next"]');
           next.addEventListener("click", () => { index++; if (last) finish(); else showEquation(); });
@@ -235,7 +234,7 @@
         Kit.results(box, {
           game: "chemistry/balance", title: "Balance the Equation", score: total, total: max, unit: "stars",
           message: message(total, max),
-          details: [`Solved: ${stars.filter((s) => s > 0).length} of ${data.equations.length} · first try: ${checksList.filter((c) => c === 1).length}`, stars.map(starText).join("  ")],
+          details: [`Solved: ${stars.filter((s) => s > 0).length} of ${data.equations.length} · first try: ${checksList.filter((c) => c === 1).length}`, { html: stars.map((n) => SS.stars(n)).join(" ") }],
           xp: xpFor(checksList, window.SuperScienceXPConfig.minigames["chemistry/balance"]),
           onAgain: start,
         });

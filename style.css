@@ -897,7 +897,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(
 /* ===================== Sidebar navigation ===================== */
 :root { --sidebar-w: 268px; }
 
-/* ☰ button in the header (phones only) */
+/* Menu button in the header (phones only) */
 .menu-btn {
   flex: none;
   width: 44px;
@@ -1473,3 +1473,87 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .switch-text { display: flex; flex-direction: column; }
 .switch-text small { color: var(--muted); font-size: 0.8rem; }
 @media (prefers-reduced-motion: reduce) { .switch-track, .switch-thumb { transition-duration: 0.01s; } }
+
+/* ===================== Icons (Lucide, from icons/sprite.svg) =====================
+ * Made by SuperScience.icon("name") in core.js. They take the colour of the text around them. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin-inline-end: 0.35em;
+  vertical-align: -0.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.icon.is-filled { fill: currentColor; }
+/* Icon-only spots: no gap after the icon */
+.menu-btn .icon, .sound-toggle .icon, .sb-close .icon, .sb-ico .icon, .sb-chev .icon, .sb-subj-ico .icon, .game-icon .icon, .sig-icon .icon,
+.od-icon .icon, .strip-dot .icon, .badge .icon, .welcome-wave .icon, .stars .icon { margin: 0; vertical-align: middle; }
+.menu-btn .icon, .sound-toggle .icon, .sb-close .icon { width: 22px; height: 22px; }
+.sb-close { display: grid; place-items: center; }
+.sb-ico { display: inline-grid; place-items: center; }
+.sb-ico .icon { width: 20px; height: 20px; }
+.sb-chev { display: inline-grid; place-items: center; }
+.sb-chev .icon { width: 18px; height: 18px; }
+.sb-subj-ico { display: inline-grid; place-items: center; }
+.sb-subj-ico .icon { width: 18px; height: 18px; }
+.sb-streak .icon, .power-streak .icon { color: var(--amber); margin-inline-end: 0.2em; }
+.power-streak.is-cold .icon { color: inherit; }
+
+/* Each subject's icon in its accent colour */
+.subj-maths .icon, .chip-maths .icon { color: var(--amber); }
+.subj-physics .icon, .chip-physics .icon { color: var(--cyan); }
+.subj-chemistry .icon, .chip-chemistry .icon { color: var(--violet); }
+.subj-biology .icon, .chip-biology .icon { color: var(--green); }
+.pick-chip[aria-pressed="true"] .icon, .pick-chip[aria-checked="true"] .icon { color: inherit; }
+.tag .icon { width: 1.35em; height: 1.35em; margin-inline-end: 0.3em; vertical-align: -0.35em; }
+.subject-h .icon { width: 18px; height: 18px; margin: 0; }
+
+/* Minigames */
+.game-icon { color: var(--amber); }
+.game-icon .icon { width: 28px; height: 28px; }
+.sig-icon .icon { width: 26px; height: 26px; }
+.od-icon { display: inline-flex; gap: 4px; color: var(--amber); }
+.od-icon .icon { width: 26px; height: 26px; }
+.od-icon .icon-heart, .od-icon .icon-diamond { color: var(--red); }
+.hub-heading .icon { color: var(--amber); }
+.game-progress .icon, .mg-clock .icon { color: var(--amber); width: 1.1em; height: 1.1em; margin-inline-end: 0.25em; }
+.mg-verdict .icon { color: var(--amber); }
+.pr-title .icon { color: var(--cyan); }
+.icon-draw { overflow: visible; }
+
+/* Stars: filled vs outline */
+.stars { display: inline-flex; gap: 0.12em; vertical-align: middle; color: var(--amber); }
+.stars .icon { width: 1em; height: 1em; }
+.stars .icon.is-empty { opacity: 0.4; }
+.ht-stars .stars .icon, .est-stars .stars .icon { width: 2rem; height: 2rem; filter: drop-shadow(0 0 8px rgba(255, 179, 0, 0.5)); }
+.ht-stars.stars-0 .stars, .est-stars.stars-0 .stars { color: var(--muted); }
+.ht-stars.stars-0 .stars .icon, .est-stars.stars-0 .stars .icon { filter: none; }
+.game-detail .stars { margin: 0 0.25em; }
+
+/* Quiz difficulty tiers: small coloured dots next to the tier name */
+.tier-dot { display: inline-block; flex: none; width: 0.7em; height: 0.7em; margin-inline-end: 0.4em; border-radius: 50%; vertical-align: 0.02em; box-shadow: 0 0 6px currentColor; }
+.tier-dot--green { background: var(--green); color: var(--green); }
+.tier-dot--yellow { background: #FFD666; color: #FFD666; }
+.tier-dot--orange { background: #FF9A3C; color: #FF9A3C; }
+.tier-dot--red { background: var(--red); color: var(--red); }
+.q3-tier-chip { display: inline-flex; align-items: center; margin: 0 6px; white-space: nowrap; }
+
+/* Home and welcome */
+.welcome-wave { color: var(--amber); }
+.welcome-wave .icon { width: 44px; height: 44px; }
+.home-streak-line .icon, .dash-label .icon { color: var(--amber); }
+.dash-continue .dash-label .icon { color: inherit; }
+.strip-dot .icon { width: 20px; height: 20px; color: var(--amber); }
+.badge .icon { width: 15px; height: 15px; stroke-width: 3; }
+.slider-hint-bubble .icon { width: 1.15em; height: 1.15em; }
+.aura-sub .icon { width: 1em; height: 1em; margin-inline-end: 0.25em; }
+.xp-pop .icon { margin-inline-end: 0.2em; }
+.stat-value .icon { color: var(--amber); width: 1em; height: 1em; margin-inline-end: 0.2em; }
+/* Flex rows that already have a gap: no extra space after the icon */
+.chip .icon, .sb-item .icon, .sb-subject .icon, .subject-h .icon { margin-inline-end: 0; }

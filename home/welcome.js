@@ -13,19 +13,19 @@
     let goal = null;
     app.innerHTML = `
       <section class="welcome" aria-labelledby="welcome-title">
-        <p class="welcome-wave" aria-hidden="true">👋</p>
+        <p class="welcome-wave">${SS.icon("hand")}</p>
         <h2 class="welcome-title" id="welcome-title" tabindex="-1">Welcome to Super Science</h2>
         <p class="welcome-sub">Two quick taps and you're in. Nothing personal: it all stays on this device.</p>
 
         <h3 class="welcome-q" id="wq-subjects">What do you study? <small>Pick any</small></h3>
         <div class="pref-chips" role="group" aria-labelledby="wq-subjects">
-          ${H.SUBJECTS.map((s) => `<button type="button" class="chip pick-chip chip-${s.toLowerCase()}" data-subject="${s}" aria-pressed="false">${s}</button>`).join("")}
+          ${H.SUBJECTS.map((s) => `<button type="button" class="chip pick-chip chip-${s.toLowerCase()}" data-subject="${s}" aria-pressed="false">${SS.subjectIcon(s)}${s}</button>`).join("")}
         </div>
 
         <h3 class="welcome-q" id="wq-goal">What's your goal?</h3>
         <div class="pref-chips" role="radiogroup" aria-labelledby="wq-goal">
-          <button type="button" class="chip pick-chip" role="radio" data-goal="hsc" aria-checked="false">📚 HSC revision</button>
-          <button type="button" class="chip pick-chip" role="radio" data-goal="curious" aria-checked="false">✨ Just curious</button>
+          <button type="button" class="chip pick-chip" role="radio" data-goal="hsc" aria-checked="false">${SS.icon("graduation-cap")}HSC revision</button>
+          <button type="button" class="chip pick-chip" role="radio" data-goal="curious" aria-checked="false">${SS.icon("sparkles")}Just curious</button>
         </div>
 
         <button type="button" class="btn-launch welcome-go" data-act="go">Let's go →</button>
@@ -63,7 +63,7 @@
     app.querySelector("[data-subject]").focus({ preventScroll: true });
   };
 
-  // A small bubble under the first slider of a concept: "👆 Drag this!". It gently bobs (not with
+  // A small bubble under the first slider of a concept: "Drag this!" with a pointing hand. It gently bobs (not with
   // reduced motion) and fades away after the first touch, click, key press or drag on the slider.
   SS.sliderHint = function (section) {
     const input = section.querySelector('input[type="range"]');
@@ -73,7 +73,7 @@
     const tip = document.createElement("div");
     tip.className = "slider-hint";
     tip.setAttribute("role", "status");
-    tip.innerHTML = `<span class="slider-hint-bubble">👆 Drag this!</span>`;
+    tip.innerHTML = `<span class="slider-hint-bubble">${SS.icon("pointer")}Drag this!</span>`;
     wrap.appendChild(tip);
     // Point the arrow at the slider's knob
     const place = () => {

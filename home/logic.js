@@ -83,15 +83,15 @@
     };
   }
 
-  // Greeting (changes with the goal) and a short line about the streak
+  // Greeting (changes with the goal) and a short line about the streak (shown after a flame icon)
   function greeting(state, now = new Date()) {
     const title = state.goal === "hsc" ? "Ready to revise?" : state.goal === "curious" ? "Ready to explore?" : "Welcome to Super Science!";
     const streak = Engine.currentStreak(state, now);
     const today = state.lastActiveDate === Engine.dateKey(now);
     let line;
-    if (streak === 0) line = state.xp > 0 ? "Earn some XP today to start a new streak 🔥" : "Open any concept to earn your first XP and start a streak 🔥";
-    else if (today) line = `🔥 ${streak}-day streak. You've earned XP today, nice work!`;
-    else line = `🔥 ${streak}-day streak. Earn XP today to keep it going!`;
+    if (streak === 0) line = state.xp > 0 ? "Earn some XP today to start a new streak" : "Open any concept to earn your first XP and start a streak";
+    else if (today) line = `${streak}-day streak. You've earned XP today, nice work!`;
+    else line = `${streak}-day streak. Earn XP today to keep it going!`;
     return { title, line };
   }
 

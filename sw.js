@@ -1,7 +1,7 @@
 /* Super Science service worker: makes the app work offline.
  * When you change any file, bump CACHE_VERSION so phones get the new version.
  */
-const CACHE_VERSION = "super-science-v22";
+const CACHE_VERSION = "super-science-v23";
 const FILES = [
   "./",
   "index.html",
@@ -71,6 +71,7 @@ const FILES = [
   "app.js",
   "manifest.json",
   "icons/icon.svg",
+  "icons/sprite.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
 ];

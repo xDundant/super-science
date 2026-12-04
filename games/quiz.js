@@ -1,14 +1,14 @@
 /* Minigame: 3-Second Quiz (#games/quiz)
- * 8 questions from the concept question banks, 2 per tier (🟢 easy, 🟡 medium, 🟠 hard, 🔴 expert).
+ * 8 questions from the concept question banks, 2 per tier (easy, medium, hard, expert: green, yellow, orange, red dots).
  * Each question has 3 seconds; no answer in time counts as wrong.
  */
 (function () {
   /* ---------- Game rules (no screen code, so they can be tested in Node) ---------- */
   const TIERS = [
-    { id: "easy", emoji: "🟢", name: "Easy" },
-    { id: "medium", emoji: "🟡", name: "Medium" },
-    { id: "hard", emoji: "🟠", name: "Hard" },
-    { id: "expert", emoji: "🔴", name: "Expert" },
+    { id: "easy", name: "Easy", dot: "green" },
+    { id: "medium", name: "Medium", dot: "yellow" },
+    { id: "hard", name: "Hard", dot: "orange" },
+    { id: "expert", name: "Expert", dot: "red" },
   ];
   const SUBJECTS = ["Maths", "Physics", "Chemistry", "Biology", "Mixed"];
   const PER_TIER = 2;
@@ -50,11 +50,11 @@
   }
 
   function rankMessage(score, total = 8) {
-    if (score === total) return "Perfect! Science legend 🏆";
-    if (score >= total - 2) return "Brilliant! You really know your stuff 🔥";
-    if (score >= total / 2) return "Solid! A few more and you're unstoppable ⚡";
-    if (score >= 2) return "Warming up! Have a play with the concepts and try again 💡";
-    return "Tough round! Every expert started somewhere 🌱";
+    if (score === total) return "Perfect! Science legend";
+    if (score >= total - 2) return "Brilliant! You really know your stuff";
+    if (score >= total / 2) return "Solid! A few more and you're unstoppable";
+    if (score >= 2) return "Warming up! Have a play with the concepts and try again";
+    return "Tough round! Every expert started somewhere";
   }
 
   function shareText(subject, score, total, link) {
@@ -103,7 +103,7 @@
 
   SS.registerGame({
     id: "quiz",
-    icon: "⏱️",
+    icon: "timer",
     title: "3-Second Quiz",
     description: "8 questions, 3 seconds each, from easy to expert. How far can you climb?",
     status: "live",
@@ -123,7 +123,7 @@
         const left = SS.xp ? SS.xp.minigameXPLeft() : 0;
         box.innerHTML = `
           <p class="q3-lead">Pick a subject. You'll get <b>8 questions</b>, two from each tier:
-            <span class="q3-tiers">${TIERS.map((t) => `${t.emoji} ${t.name}`).join(" · ")}</span>
+            <span class="q3-tiers">${TIERS.map((t) => `<span class="q3-tier-chip"><i class="tier-dot tier-dot--${t.dot}" aria-hidden="true"></i>${t.name}</span>`).join(" ")}</span>
             You have <b>3 seconds</b> for each one, and no pausing!</p>
           <div class="q3-subjects">
             ${SUBJECTS.map((s) => `
@@ -152,7 +152,7 @@
         const t = TIERS[tier];
         box.innerHTML = `
           <div class="q3-top">
-            <span class="q3-tier tier-${t.id}">${t.emoji} ${t.name}</span>
+            <span class="q3-tier tier-${t.id}"><i class="tier-dot tier-dot--${t.dot}" aria-hidden="true"></i>${t.name}</span>
             <span class="q3-count">Question ${index + 1} of ${rounds.length}</span>
           </div>
           <div class="q3-timer" role="timer" aria-label="3 second timer"><span class="q3-timer-fill"></span></div>
@@ -181,7 +181,7 @@
             else btn.classList.add("is-faded");
           });
           const fb = box.querySelector(".q3-feedback");
-          fb.textContent = r.correct ? "✓ Correct!" : r.timedOut ? "⏰ Time's up!" : "✗ Not quite";
+          fb.innerHTML = r.correct ? "✓ Correct!" : r.timedOut ? `${SS.icon("alarm-clock")}Time's up!` : "✗ Not quite";
           fb.className = "q3-feedback " + (r.correct ? "right" : "wrong");
           if (window.SFX) (r.correct ? SFX.playCorrect() : SFX.playWrong());
           stopWait = after(r.correct ? 0.7 : 1.1, () => {
@@ -215,7 +215,7 @@
             <span class="quiz-dots" aria-hidden="true">${results.map((r) => `<i class="quiz-dot ${r.correct ? "right" : "wrong"}"></i>`).join("")}</span>
             <p class="quiz-score"><b>${score}</b>/${total}</p>
             <p class="quiz-message">${esc(rankMessage(score, total))}</p>
-            <p class="q3-reached">${reached >= 0 ? `Tier reached: ${TIERS[reached].emoji} <b>${TIERS[reached].name}</b>` : "Tier reached: none yet. Keep going!"}</p>
+            <p class="q3-reached">${reached >= 0 ? `Tier reached: <span class="q3-tier-chip"><i class="tier-dot tier-dot--${TIERS[reached].dot}" aria-hidden="true"></i><b>${TIERS[reached].name}</b></span>` : "Tier reached: none yet. Keep going!"}</p>
             <p class="q3-xp" aria-live="polite"></p>
             <div class="btn-row">
               <button type="button" class="btn" data-act="copy">Copy my score</button>

@@ -55,7 +55,7 @@
     parts.rank.textContent = info.rank;
     parts.level.textContent = info.level;
     parts.xp.textContent = info.maxed ? "MAX" : `${info.xpIntoLevel}/${info.xpForNextLevel}`;
-    parts.streak.textContent = `🔥 ${streak}`;
+    parts.streak.innerHTML = `${SS.icon("flame")}${streak}`;
     parts.streak.classList.toggle("is-cold", !streak);
     // On a level-up the bar restarts from empty instead of sliding backwards.
     if (shownLevel !== null && info.level !== shownLevel) {
@@ -84,7 +84,7 @@
       const pop = document.createElement("div");
       pop.className = "xp-pop" + (gain.streak ? " xp-pop--streak" : "");
       pop.setAttribute("aria-hidden", "true");
-      pop.textContent = gain.streak ? `🔥 +${gain.amount} XP streak` : `+${gain.amount} XP`;
+      pop.innerHTML = gain.streak ? `${SS.icon("flame")}+${gain.amount} XP streak` : `${SS.icon("zap")}+${gain.amount} XP`;
       pop.style.left = clamp(rect.left + rect.width / 2, 70, window.innerWidth - 70) + "px";
       pop.style.top = clamp(rect.top + 6, 60, window.innerHeight - 20) + "px";
       pop.style.animationDelay = i * 0.55 + "s"; // one after another, same spot, floating up
@@ -105,7 +105,7 @@
     banner.setAttribute("role", "status");
     banner.innerHTML = `
       <div class="levelup-card">
-        <p class="levelup-title">POWER UP!</p>
+        <p class="levelup-title">${SS.icon("sparkles")}POWER UP!</p>
         <p class="levelup-level">Level ${result.newLevel}</p>
         <p class="levelup-rank">${result.newRank ? "New rank: " : ""}${esc(info.rank)}</p>
         ${result.newAuras.map((a) => `
@@ -192,8 +192,8 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><span class="stat-label">Total XP</span><span class="stat-value">${state.xp}</span></div>
-        <div class="stat"><span class="stat-label">Day streak</span><span class="stat-value">🔥 ${streak}</span></div>
+        <div class="stat"><span class="stat-label">Total XP</span><span class="stat-value">${SS.icon("zap")}${state.xp}</span></div>
+        <div class="stat"><span class="stat-label">Day streak</span><span class="stat-value">${SS.icon("flame")}${streak}</span></div>
         <div class="stat"><span class="stat-label">Rank</span><span class="stat-value">${esc(info.rank)}</span></div>
       </div>
       <p class="profile-note">${esc(streakTip)}</p>
@@ -209,11 +209,11 @@
       <div class="prefs">
         <div class="pref-chips" role="group" aria-label="Subjects you study">
           ${Engine.SUBJECTS.map((s) => `
-            <button type="button" class="chip pick-chip chip-${s.toLowerCase()}" data-pref-subject="${s}" aria-pressed="${state.subjects.includes(s)}">${s}</button>`).join("")}
+            <button type="button" class="chip pick-chip chip-${s.toLowerCase()}" data-pref-subject="${s}" aria-pressed="${state.subjects.includes(s)}">${SS.subjectIcon(s)}${s}</button>`).join("")}
         </div>
         <div class="pref-chips" role="radiogroup" aria-label="Your goal">
-          ${[["hsc", "📚 HSC revision"], ["curious", "✨ Just curious"]].map(([id, label]) => `
-            <button type="button" class="chip pick-chip" role="radio" data-pref-goal="${id}" aria-checked="${state.goal === id}">${label}</button>`).join("")}
+          ${[["hsc", "graduation-cap", "HSC revision"], ["curious", "sparkles", "Just curious"]].map(([id, ico, label]) => `
+            <button type="button" class="chip pick-chip" role="radio" data-pref-goal="${id}" aria-checked="${state.goal === id}">${SS.icon(ico)}${label}</button>`).join("")}
         </div>
         <button type="button" class="switch" role="switch" data-pref-explore aria-checked="${state.exploreEverything}">
           <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
@@ -232,7 +232,7 @@
               aria-checked="${chosen}" ${unlocked ? "" : "disabled"}>
               <i class="aura-dot" style="--c:${a.color}"></i>
               <span class="aura-name">${esc(a.name)}</span>
-              <span class="aura-sub">${!unlocked ? `🔒 Unlocks at level ${a.level}` : chosen ? "✓ In use" : "Tap to use"}</span>
+              <span class="aura-sub">${!unlocked ? `${SS.icon("lock")}Unlocks at level ${a.level}` : chosen ? `${SS.icon("check")}In use` : "Tap to use"}</span>
             </button>`;
         }).join("")}
       </div>

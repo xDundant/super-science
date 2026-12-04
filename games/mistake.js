@@ -22,10 +22,10 @@
   const xpForAttempt = (attempt, cfg) => (attempt === 1 ? cfg.firstTry : attempt === 2 ? cfg.secondTry : 0);
 
   function message(found, total) {
-    if (found === total) return "Eagle eyes! Nothing gets past you 🕵️";
-    if (found >= total - 1) return "Sharp work! A real proof-reader 🔍";
-    if (found >= total / 2) return "Good spotting! Checking each step is a superpower 💪";
-    return "Sneaky mistakes! Try redoing each line yourself 💡";
+    if (found === total) return "Eagle eyes! Nothing gets past you";
+    if (found >= total - 1) return "Sharp work! A real proof-reader";
+    if (found >= total / 2) return "Good spotting! Checking each step is a superpower";
+    return "Sneaky mistakes! Try redoing each line yourself";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -39,7 +39,7 @@
 
   SS.registerGame({
     id: "mistake",
-    icon: "🕵️",
+    icon: "search",
     title: "Spot the Mistake",
     description: "One line of each worked answer is wrong. Can you find it?",
     status: "live",
@@ -62,8 +62,8 @@
         const p = problems[index];
         const found = attempts.filter((a) => a > 0).length;
         box.innerHTML = `
-          <div class="game-progress"><span>Problem ${index + 1} of ${problems.length}</span><span aria-label="${found} found so far">🔍 ${found}</span></div>
-          <span class="tag tag-${p.subject.toLowerCase()}">${esc(p.subject)}</span>
+          <div class="game-progress"><span>Problem ${index + 1} of ${problems.length}</span><span aria-label="${found} found so far">${SS.icon("search")}${found}</span></div>
+          <span class="tag tag-${p.subject.toLowerCase()}">${SS.subjectIcon(p.subject)}${esc(p.subject)}</span>
           <p class="game-prompt" id="sm-q">${esc(p.question)}</p>
           <p class="pr-ask">Tap the line with the mistake:</p>
           <ol class="sm-lines" aria-labelledby="sm-q">

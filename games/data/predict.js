@@ -60,7 +60,7 @@
       options: ["The hammer lands well before the feather", "The hammer lands just before the feather", "They land at the same time"],
       correct: 2,
       explanation: "With no air there's no air resistance, and gravity gives every object the same acceleration whatever its mass. Astronaut David Scott tried this on the Moon in 1971, and the hammer and feather landed together.",
-      reveal: { type: "fall", height: 1.5, g: 9.8, slow: 4, objects: [{ label: "Hammer", icon: "🔨", vx: 0 }, { label: "Feather", icon: "🪶", vx: 0 }] },
+      reveal: { type: "fall", height: 1.5, g: 9.8, slow: 4, objects: [{ label: "Hammer", icon: "hammer", vx: 0 }, { label: "Feather", icon: "feather", vx: 0 }] },
     },
   ];
 

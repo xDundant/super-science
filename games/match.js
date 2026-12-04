@@ -1,13 +1,13 @@
 /* Minigame: Match the Graph (#games/match)
  * 5 rounds. A dashed target curve is hidden behind sliders: move them until your curve
  * lies on top of it. The live "match %" meter shows how close you are; 97% solves the round.
- * Solve within QUICK_SECONDS for a ⭐ bonus. Rounds live in games/data/match.js.
+ * Solve within QUICK_SECONDS for a speed-star bonus. Rounds live in games/data/match.js.
  */
 (function () {
   /* ---------- Game rules (no screen code, so they can be tested in Node) ---------- */
   const Kit = (typeof window !== "undefined" && window.SuperScience && window.SuperScience.gameKit) || require("./kit.js");
   const SOLVED_AT = 97;      // match % needed to solve a round
-  const QUICK_SECONDS = 25;  // solve faster than this for a ⭐
+  const QUICK_SECONDS = 25;  // solve faster than this for a speed star
   const SAMPLES = 200;       // points compared across the visible range
 
   // Match %: 100 minus the average gap between the two curves, measured over the visible x range,
@@ -44,10 +44,10 @@
 
   function message(score, max) {
     const f = score / max;
-    if (f >= 0.9) return "Graph wizard! You read curves like a pro 📈";
-    if (f >= 0.6) return "Great matching! You know what each knob does 🎛️";
-    if (f >= 0.3) return "Nice work! Every slider changes the shape in its own way 💡";
-    return "Tricky! Try moving one slider at a time and watch what changes 🔍";
+    if (f >= 0.9) return "Graph wizard! You read curves like a pro";
+    if (f >= 0.6) return "Great matching! You know what each knob does";
+    if (f >= 0.3) return "Nice work! Every slider changes the shape in its own way";
+    return "Tricky! Try moving one slider at a time and watch what changes";
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -62,7 +62,7 @@
 
   SS.registerGame({
     id: "match",
-    icon: "📈",
+    icon: "chart-line",
     title: "Match the Graph",
     description: "Move the sliders until your curve sits right on the target.",
     status: "live",
@@ -89,7 +89,7 @@
         const round = rounds[index], target = targets[index];
         const total = results.reduce((s, r) => s + roundScore(r), 0);
         box.innerHTML = `
-          <div class="game-progress"><span>Round ${index + 1} of ${rounds.length}</span><span aria-label="${total} points so far">🏅 ${total}</span></div>
+          <div class="game-progress"><span>Round ${index + 1} of ${rounds.length}</span><span aria-label="${total} points so far">${SS.icon("medal")}${total}</span></div>
           <h2 class="pr-title">${esc(round.title)}</h2>
           <p class="mg-formula">${esc(round.formula)}</p>
           <div class="graph-wrap"><svg class="mg-svg" role="img" aria-label="Graph: dashed target curve and your curve"></svg></div>
@@ -140,12 +140,12 @@
         sliders.forEach((s) => s.addEventListener("input", SS.perFrame(update)));
         update();
 
-        // Clock for the ⭐ (from the real time, so it can't be paused)
+        // Clock for the speed star (from the real time, so it can't be paused)
         const clockText = box.querySelector(".mg-clock");
         let lastSec = -1;
         stopClock = SS.loop(() => {
           const s = Math.floor((performance.now() - startedAt) / 1000);
-          if (s !== lastSec) { lastSec = s; clockText.textContent = s < QUICK_SECONDS ? `⏱ ${s} s · ⭐ under ${QUICK_SECONDS} s` : `⏱ ${s} s`; }
+          if (s !== lastSec) { lastSec = s; clockText.innerHTML = s < QUICK_SECONDS ? `${SS.icon("timer")}${s} s · ${SS.icon("star", { class: "is-filled" })}under ${QUICK_SECONDS} s` : `${SS.icon("timer")}${s} s`; }
         });
 
         function win() {
@@ -157,7 +157,7 @@
           sliders.forEach((s) => { s.disabled = true; });
           mine.classList.add("is-solved");
           const verdict = box.querySelector(".mg-verdict");
-          verdict.textContent = `✓ Solved in ${seconds.toFixed(1)} s${star ? " ⭐ Speed bonus!" : ""}`;
+          verdict.innerHTML = `✓ Solved in ${seconds.toFixed(1)} s${star ? ` ${SS.icon("star", { class: "is-filled" })}Speed bonus!` : ""}`;
           verdict.className = "mg-verdict pop right";
           if (window.SFX) SFX.playCorrect();
           nextButton(`Target was ${describe(round, target)}`);
@@ -197,7 +197,7 @@
         Kit.results(box, {
           game: "match", title: "Match the Graph", score, total: rounds.length * 2, unit: "points",
           message: message(score, rounds.length * 2),
-          details: [`Solved ${solved} of ${rounds.length} · speed stars ⭐ ${stars}`],
+          details: [{ html: `Solved ${solved} of ${rounds.length} · speed stars ${SS.icon("star", { class: "is-filled" })}${stars}` }],
           xp: xpFor(results, window.SuperScienceXPConfig.minigames.match),
           onAgain: start,
         });

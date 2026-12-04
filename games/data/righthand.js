@@ -23,9 +23,9 @@
     noForce: { label: "No force", icon: "∅", key: "n" },
     // 10 questions: 3 easy, 3 medium, 4 hard
     tiers: [
-      { id: "easy", name: "Easy", emoji: "🟢", count: 3 },     // in-page directions, wire or positive charge
-      { id: "medium", name: "Medium", emoji: "🟡", count: 3 }, // in-page directions, charges (mostly negative)
-      { id: "hard", name: "Hard", emoji: "🔴", count: 4 },     // into/out-of-page fields or motion, and parallel = no force
+      { id: "easy", name: "Easy", dot: "green", count: 3 },        // in-page directions, wire or positive charge
+      { id: "medium", name: "Medium", dot: "yellow", count: 3 },  // in-page directions, charges (mostly negative)
+      { id: "hard", name: "Hard", dot: "red", count: 4 },        // into/out-of-page fields or motion, and parallel = no force
     ],
   };
 

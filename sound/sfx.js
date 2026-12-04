@@ -203,10 +203,12 @@
   // Every button with data-sound-toggle (header icon, sidebar item) shows the same state.
   // data-sound-toggle="label" shows words as well as the icon.
   function renderButton() {
+    // Speaker icon from icons/sprite.svg (volume-2 = on, volume-x = off); decorative, the button has a label
+    const icon = () => `<svg class="icon icon-${muted ? "volume-x" : "volume-2"}" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#${muted ? "volume-x" : "volume-2"}"></use></svg>`;
     document.querySelectorAll("[data-sound-toggle]").forEach((b) => {
       if (b.dataset.soundToggle === "label") {
-        b.innerHTML = `<span class="sb-ico" aria-hidden="true">${muted ? "🔇" : "🔊"}</span>Sound: ${muted ? "off" : "on"}`;
-      } else b.textContent = muted ? "🔇" : "🔊";
+        b.innerHTML = `<span class="sb-ico">${icon()}</span>Sound: ${muted ? "off" : "on"}`;
+      } else b.innerHTML = icon();
       b.setAttribute("aria-label", muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off");
       b.setAttribute("aria-pressed", String(!muted));
       b.title = muted ? "Sound off" : "Sound on";
