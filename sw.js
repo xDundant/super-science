@@ -1,7 +1,7 @@
 /* Super Science service worker: makes the app work offline.
  * When you change any file, bump CACHE_VERSION so phones get the new version.
  */
-const CACHE_VERSION = "super-science-v23";
+const CACHE_VERSION = "super-science-v24";
 const FILES = [
   "./",
   "index.html",
@@ -70,10 +70,16 @@ const FILES = [
   "nav.js",
   "app.js",
   "manifest.json",
-  "icons/icon.svg",
   "icons/sprite.svg",
+  "icons/logo-mark.svg",
+  "icons/logo-black.svg",
+  "icons/favicon.svg",
+  "favicon.ico",
+  "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
+  "icons/icon-maskable-192.png",
+  "icons/icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {

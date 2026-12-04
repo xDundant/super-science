@@ -64,9 +64,11 @@ Interactive maths and physics concepts from [@super.science9](https://instagram.
 | `games/<id>.js` | One file per minigame: its rules (tested) and its screen (e.g. `games/quiz.js` at `#games/quiz`) |
 | `games/data/<id>.js` | The content of a minigame (questions, puzzles, rounds, problems) as plain data |
 | `app.js` | `#hash` routing: welcome screen or home, concepts (adds the quiz automatically), Profile, Minigames |
-| `manifest.json`, `sw.js`, `icons/icon*` | Make it installable and work offline |
+| `manifest.json`, `sw.js` | Make it installable and work offline |
+| `icons/logo*.svg`, `icons/icon-*.png`, `icons/apple-touch-icon.png`, `icons/favicon.svg`, `favicon.ico`, `og-image.png` | The **logo** and every app icon. See **Logo and app icons** below |
 | `icons/sprite.svg` | **Every icon in the app** (Lucide), in one file. See **Icons** below |
 | `LICENSES.md` | Licence text for the Lucide icons |
+| `tools/icons/` | Developer tool only: builds the logo SVGs and every icon PNG from one set of numbers, and checks them in a browser. Own `package.json`; Vercel ignores it |
 | `tools/e2e/` | Developer tools only, not part of the website: the emoji / icon check (Playwright) and the sprite builder. It has its own `package.json`; Vercel ignores it (`.vercelignore`) |
 | `tests/*.test.js` | All tests (run together by `tests/run-all.js`) |
 | `tests/animation.test.js` | Checks the animation helpers with fake screen refreshes (60/120 Hz, tab switches, fixed physics steps) |
@@ -250,6 +252,23 @@ Every icon is a [Lucide](https://lucide.dev) icon (ISC licence, see `LICENSES.md
 - **What's used for what:** Home `house`, Concepts `layers`, Minigames `gamepad-2`, Profile `user`, sound `volume-2` / `volume-x`, menu `menu`, close `x`, expand `chevron-right`. Subjects: Maths `sigma`, Physics `atom`, Chemistry `flask-conical`, Biology `dna`, each in its subject colour. Streak `flame`, XP `zap`, level-up `sparkles`, locked `lock`, done `check`, stars `star`. Games: 3-Second Quiz `timer`, Estimate It `target`, Predict & Reveal `eye`, Match the Graph `chart-line`, Spot the Mistake `search`, Hit the Target `crosshair`, Right-Hand Rule Rush `magnet`, Beat the Odds `dices`, Balance the Equation `scale`, DNA Decoder `dna`. Quiz difficulty tiers are coloured dots drawn in CSS (green, yellow, orange, red).
 - **Adding an icon:** find its name on lucide.dev, add it to the list in `tools/e2e/make-sprite.js`, then in `tools/e2e` run `npm install` once and `node make-sprite.js`. Bump `CACHE_VERSION`.
 - **Checking:** in `tools/e2e`, `npm install` then `node check-ui.js`. It opens every page (welcome, home, every concept and its questions, the Minigames hub, every game played to the end, Profile, the sidebar open and closed) at phone and laptop size, and fails if it finds an emoji on screen, a console error, or an icon that doesn't draw. `node check-ui.js after` also saves screenshots to `screenshots/` (not committed).
+
+## Logo and app icons
+The logo is an amber atom: three equal orbits turned 60° from each other, a nucleus and one electron on each orbit, with an amber-to-yellow gradient (#FFB300 → #FFD54F).
+
+| File | Used for |
+|---|---|
+| `icons/logo-mark.svg` (and `icons/logo.svg`, the same picture) | The atom on a transparent background. Shown next to the **SUPER SCIENCE** wordmark in the header and sidebar (32 / 30 px) and above the greeting on the welcome screen (96 px, gentle fade-in; a plain short fade with reduced motion) |
+| `icons/logo-black.svg` | The atom on a black square, like the approved artwork |
+| `icons/icon-192.png`, `icons/icon-512.png` | Home-screen / install icons (`manifest.json`) |
+| `icons/icon-maskable-192.png`, `icons/icon-maskable-512.png` | Android "maskable" icons: the atom stays inside the central safe circle, so any icon shape (circle, squircle) never cuts it |
+| `icons/apple-touch-icon.png` | iPhone / iPad home screen (180 × 180) |
+| `favicon.ico` (16, 32, 48 px), `icons/favicon.svg` | Browser tab icon. These use slightly thicker lines so the atom still reads at tiny sizes |
+| `og-image.png` | The picture shown when someone shares a link (1200 × 630). `index.html` has the Open Graph and Twitter tags pointing at it |
+
+**Don't edit the PNGs by hand.** All of them are made from the numbers at the top of `tools/icons/make-icons.js` (orbit size, line thickness, nucleus, electrons, colours). To change the logo: edit those numbers, then in `tools/icons` run `npm install` once and `node make-icons.js`. Commit the new files (the site has no build step, so the PNGs live in the repo) and bump `CACHE_VERSION`.
+
+**Check it:** in `tools/icons`, `node check-logo.js` (or `node check-logo.js https://super-science.vercel.app` for the live site). At phone and laptop size it checks the logo is visible and square in the header, sidebar and welcome screen, that every icon in `manifest.json` loads (HTTP 200) at the size it claims, and that there are no console errors. It saves screenshots to `screenshots/logo-*.png`. `tests/icons.test.js` (part of `node tests/run-all.js`) checks the same files without a browser.
 
 ## Updating the live site
 Push to `main` and Vercel redeploys automatically. **Always bump `CACHE_VERSION` in `sw.js`** (e.g. `v3` → `v4`) when you change files, so installed phones fetch the new version.

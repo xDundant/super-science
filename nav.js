@@ -22,7 +22,7 @@
     const bySubject = (s) => SS.concepts.filter((c) => c.tag === s);
     sidebar.innerHTML = `
       <div class="sb-top">
-        <a class="sb-logo" href="#" aria-label="Super Science home">SUPER <span>SCIENCE</span></a>
+        <a class="sb-logo" href="#" aria-label="Super Science home"><img class="logo-mark" src="icons/logo-mark.svg" alt="" width="30" height="30">SUPER <span>SCIENCE</span></a>
         <button type="button" class="sb-close" aria-label="Close menu">${SS.icon("x")}</button>
       </div>
       <ul class="sb-list">

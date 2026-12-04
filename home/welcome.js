@@ -13,7 +13,7 @@
     let goal = null;
     app.innerHTML = `
       <section class="welcome" aria-labelledby="welcome-title">
-        <p class="welcome-wave">${SS.icon("hand")}</p>
+        <img class="welcome-logo" src="icons/logo-mark.svg" alt="" width="96" height="96">
         <h2 class="welcome-title" id="welcome-title" tabindex="-1">Welcome to Super Science</h2>
         <p class="welcome-sub">Two quick taps and you're in. Nothing personal: it all stays on this device.</p>
 
