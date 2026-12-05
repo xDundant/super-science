@@ -11,9 +11,9 @@
   // 3 added best scores for the other four minigames;
   // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target");
   // 5 added personalisation: subjects, goal, onboardingDone, exploreEverything, lastConceptId, activityByDate;
-  // 6+ each add a new physics signature game's best score (6 = Orbit Launcher, 7 = Charge Steering, 8 = Collision Predictor, 9 = Energy Coaster, 10 = Laser Refraction; 11+ maths: 11 = Unit Circle Sprint, 12 = Riemann Hunter).
+  // 6+ each add a new physics signature game's best score (6 = Orbit Launcher, 7 = Charge Steering, 8 = Collision Predictor, 9 = Energy Coaster, 10 = Laser Refraction; 11+ maths: 11 = Unit Circle Sprint, 12 = Riemann Hunter, 13 = Slope Detective).
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 12;
+  const VERSION = 13;
   const PERSONAL_VERSION = 5; // the first version with the personalisation fields
   const SUBJECTS = ["Maths", "Physics", "Chemistry", "Biology"];
   const GOALS = ["hsc", "curious"];      // "HSC revision" / "Just curious"
@@ -22,7 +22,7 @@
     "quiz", "estimate", "predict", "match", "mistake",                               // Mixed Challenge
     "physics/target", "physics/righthand", "maths/odds", "chemistry/balance", "biology/dna", // signature games
     "physics/orbit", "physics/charges", "physics/collision", "physics/coaster", "physics/refraction",
-    "maths/unitcircle", "maths/riemann",
+    "maths/unitcircle", "maths/riemann", "maths/slope",
   ];
   const emptyMinigames = () => Object.fromEntries(GAMES.map((g) => [g, { best: {} }]));
 

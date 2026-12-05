@@ -26,6 +26,7 @@
       "physics/refraction": { perClear: 4 },                 // Laser Refraction: per cleared level
       "maths/unitcircle": { perCorrect: 2, perfectBonus: 10 }, // Unit Circle Sprint: per correct, +bonus for 10/10
       "maths/riemann": { perClear: 4 },                      // Riemann Hunter: per cleared level
+      "maths/slope": { perCorrect: 3, perClose: 1 },         // Slope Detective: per correct sign or tangent within 5°, +1 within 12°
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
