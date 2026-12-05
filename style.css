@@ -1607,4 +1607,9 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 
 /* Slope Detective: sign buttons and the tangent readout */
 .sl-signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.pt-terms { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.pt-term { min-width: 2.6ch; padding: 5px 8px; border-radius: 10px; background: rgba(77, 217, 255, 0.1); border: 1px solid rgba(77, 217, 255, 0.35); font-size: clamp(0.98rem, 3.9vw, 1.4rem); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.pt-next { color: var(--accent, #FFB300); border-style: dashed; border-color: rgba(255, 179, 0, 0.7); background: rgba(255, 179, 0, 0.08); transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.pt-next.is-shown { color: #2EE59D; border-style: solid; border-color: rgba(46, 229, 157, 0.7); background: rgba(46, 229, 157, 0.12); }
+@media (prefers-reduced-motion: reduce) { .pt-next { transition: none; } }
 .sl-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
