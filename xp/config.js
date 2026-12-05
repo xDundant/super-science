@@ -28,6 +28,7 @@
       "maths/riemann": { perClear: 4 },                      // Riemann Hunter: per cleared level
       "maths/slope": { perCorrect: 3, perClose: 1 },         // Slope Detective: per correct sign or tangent within 5°, +1 within 12°
       "maths/pattern": { perCorrect: 3 },                    // Pattern Hunter: per correct next term
+      "maths/exponential": { perCorrect: 3 },                // Exponential Escape: per correct pick or estimate within 10%
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
