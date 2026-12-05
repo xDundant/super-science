@@ -25,6 +25,7 @@
       "physics/coaster": { perClear: 4, threeStarBonus: 2 }, // Energy Coaster: per cleared level, +bonus for 3 stars
       "physics/refraction": { perClear: 4 },                 // Laser Refraction: per cleared level
       "maths/unitcircle": { perCorrect: 2, perfectBonus: 10 }, // Unit Circle Sprint: per correct, +bonus for 10/10
+      "maths/riemann": { perClear: 4 },                      // Riemann Hunter: per cleared level
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round

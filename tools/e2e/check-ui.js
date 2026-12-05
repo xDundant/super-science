@@ -204,7 +204,7 @@ async function playThrough(page, where, size) {
     await visit("#games", "minigames hub");
     await shot(page, `minigames-${size}`);
     const games = await page.evaluate(() => window.SuperScience.games.filter((g) => g.status === "live").map((g) => g.id));
-    for (const id of QUICK ? [] : ONLY ? [ONLY] : games) {
+    for (const id of ONLY ? [ONLY] : QUICK ? [] : games) { // a named --game= is always visited, even with --quick
       await visit(`#games/${id}`, `game ${id}`, 500);
       if (id === "quiz") { await page.click("[data-subject]:not(.sb-subject)").catch(() => {}); }
       if (ONLY) await shot(page, `game-${id.replace("/", "-")}-start-${size}`);
