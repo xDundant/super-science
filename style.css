@@ -1587,3 +1587,10 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 
 /* Laser Refraction: live angle readout */
 .lz-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
+
+/* Unit Circle Sprint: 2 × 2 answer grid (keys 1–4) */
+.uc-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+.uc-option { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 52px; }
+.uc-key { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; background: rgba(255, 255, 255, 0.08); color: var(--muted); flex: none; }
+.uc-val { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+@media (min-width: 700px) { .uc-options { grid-template-columns: repeat(4, 1fr); } }

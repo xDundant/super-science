@@ -20,6 +20,7 @@ const ICONS = [
   // Physics signature games 3–7 (Orbit Launcher, Charge Steering, Collision Predictor, Energy Coaster,
   // Laser Refraction) and things inside them
   "orbit", "diff", "arrow-right-left", "roller-coaster", "flashlight", "circle-plus", "circle-minus", "flag", "rotate-ccw",
+  "radius", "chart-column-big", "spline", "puzzle", "trending-up",
   // Welcome screen and hints
   "hand", "graduation-cap", "pointer",
 ];
