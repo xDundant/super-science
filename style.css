@@ -1646,4 +1646,9 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .tt-cell:hover rect { filter: brightness(1.4); }
 .tt-note { text-align: center; margin: 0 0 6px; }
 @media (min-width: 700px) { .tt-options { grid-template-columns: repeat(4, 1fr); } }
+.eq-stress { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 179, 0, 0.1); border: 1px solid rgba(255, 179, 0, 0.4); color: #FFB300; }
+.eq-stress b { color: #fff; }
+.eq-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.eq-choice { flex-direction: column; gap: 4px; min-height: 64px; font-weight: 800; }
+.eq-choice[aria-checked="true"] { border-color: #4DD9FF; background: rgba(77, 217, 255, 0.16); box-shadow: 0 0 0 2px rgba(77, 217, 255, 0.35); }
 .sl-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
