@@ -35,6 +35,7 @@
       "chemistry/mole": { perCorrect: 2, perfectBonus: 10 }, // Mole Master: per correct, +bonus for 10/10
       "chemistry/trends": { perCorrect: 3 },              // Trend Tapper: per correct element
       "chemistry/equilibrium": { perCorrect: 3 },         // Equilibrium Balancer: per correct prediction
+      "chemistry/rates": { perCorrect: 3 },               // Reaction Racer: per correct prediction
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
     },
 
