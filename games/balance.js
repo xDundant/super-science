@@ -94,6 +94,7 @@
 
   /* ---------- On screen ---------- */
   const SS = window.SuperScience;
+  SS.chem = Object.assign(SS.chem || {}, { parse }); // shared with Mole Master (the same parser everywhere)
   const esc = SS.escapeHTML;
   const pretty = (f) => esc(f).replace(/(\d+)/g, "<sub>$1</sub>"); // H2O → H₂O with real subscripts
 

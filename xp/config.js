@@ -32,6 +32,7 @@
       "maths/odds": { perCorrect: 3 },                     // Beat the Odds: per correct pick
       "chemistry/balance": { perSolved: 3, firstTryBonus: 1 }, // Balance the Equation: per solved equation, +1 if first check
       "chemistry/titration": { perClear: 4 },             // Titration Timing: per cleared level (stop within 6%)
+      "chemistry/mole": { perCorrect: 2, perfectBonus: 10 }, // Mole Master: per correct, +bonus for 10/10
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
     },
 
