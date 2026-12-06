@@ -1637,4 +1637,13 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .mo-val { font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .mo-val small { font-weight: 600; font-size: 0.75rem; color: var(--muted); }
 .mo-data { text-align: center; margin: 2px 0 6px; }
+.tt-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+.tt-option { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 2px 8px; min-height: 52px; text-align: left; }
+.tt-sym { font-size: 1.3rem; font-weight: 800; min-width: 2ch; }
+.tt-name { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.tt-value { grid-column: 1 / -1; justify-self: center; font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tt-cell { cursor: pointer; }
+.tt-cell:hover rect { filter: brightness(1.4); }
+.tt-note { text-align: center; margin: 0 0 6px; }
+@media (min-width: 700px) { .tt-options { grid-template-columns: repeat(4, 1fr); } }
 .sl-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
