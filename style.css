@@ -1690,3 +1690,17 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .ez-left { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 6px 0 0; color: #A9B4D6; font-size: 0.9rem; }
 .ez-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #4DD9FF; }
 .ez-dot.is-on { background: #4DD9FF; }
+
+/* Natural Selection Challenge */
+.ns-goal { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(46, 229, 157, 0.08); border: 1px solid rgba(46, 229, 157, 0.35); }
+.ns-goal .icon { flex: none; color: #2EE59D; margin-top: 2px; }
+.ns-stage { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.ns-stage svg { width: 100%; display: block; }
+@media (min-width: 760px) { .ns-stage { grid-template-columns: 1fr 1fr; } }
+.ns-controls { margin-top: 8px; }
+.ns-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 8px 0; }
+.ns-label { font-weight: 700; }
+.ns-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ns-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.5); }
+.ns-bark[aria-checked="true"], .ns-switch[aria-pressed="true"] { color: var(--bg); background: var(--green); border-color: var(--green); }
+.ns-bark:disabled { opacity: 0.8; cursor: default; }
