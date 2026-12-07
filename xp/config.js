@@ -38,6 +38,7 @@
       "chemistry/rates": { perCorrect: 3 },               // Reaction Racer: per correct prediction
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
       "biology/breed": { perSolved: 3 },                  // Breed the Pea: per solved level
+      "biology/enzyme": { perTuned: 4, fastBonus: 2, fastAttempts: 3 }, // Enzyme Tuner: per enzyme tuned, +2 if within 3 tests
     },
 
     // Daily streak bonus, added the first time you earn XP on a new day.

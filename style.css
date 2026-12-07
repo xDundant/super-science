@@ -1680,3 +1680,13 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .br-out[hidden] { display: none; }
 .br-out svg { width: 100%; display: block; }
 @media (min-width: 760px) { .br-out { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* Enzyme Tuner */
+.ez-card { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(46, 229, 157, 0.08); border: 1px solid rgba(46, 229, 157, 0.35); font-size: 0.92rem; }
+.ez-card p { margin: 2px 0; }
+.ez-card b { color: #2EE59D; }
+.ez-sliders { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px; }
+@media (min-width: 760px) { .ez-sliders { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.ez-left { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 6px 0 0; color: #A9B4D6; font-size: 0.9rem; }
+.ez-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #4DD9FF; }
+.ez-dot.is-on { background: #4DD9FF; }

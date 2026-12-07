@@ -32,12 +32,13 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { ENZYMES, DENATURE_ABOVE, tempFactor, pHFactor, denatureTemp, activity, runSample };
+    module.exports = { ENZYMES, DENATURE_ABOVE, PH_WIDTH, tempFactor, pHFactor, denatureTemp, activity, runSample };
   }
   if (typeof window === "undefined" || !window.SuperScience) return;
 
   /* ---------- Drawing ---------- */
   const SS = window.SuperScience;
+  SS.enzymeModel = { DENATURE_ABOVE, PH_WIDTH, tempFactor, pHFactor }; // shared with the Enzyme Tuner minigame
 
   SS.register({
     id: "enzymes",
