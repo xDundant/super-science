@@ -23,6 +23,7 @@ const ICONS = [
   "radius", "chart-column-big", "spline", "puzzle", "trending-up",
   // Chemistry signature games 2–6 (Titration Timing, Mole Master, Trend Tapper, Equilibrium Balancer, Reaction Racer)
   "pipette", "weight", "grid-3x3", "refresh-ccw-dot", "gauge", "arrow-left", "arrow-right", "equal",
+  "flower", "thermometer", "bug", "rabbit", "droplets",
   // Welcome screen and hints
   "hand", "graduation-cap", "pointer",
 ];

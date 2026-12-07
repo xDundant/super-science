@@ -37,6 +37,7 @@
       "chemistry/equilibrium": { perCorrect: 3 },         // Equilibrium Balancer: per correct prediction
       "chemistry/rates": { perCorrect: 3 },               // Reaction Racer: per correct prediction
       "biology/dna": { perCorrect: 3 },                    // DNA Decoder: per correct round
+      "biology/breed": { perSolved: 3 },                  // Breed the Pea: per solved level
     },
 
     // Daily streak bonus, added the first time you earn XP on a new day.

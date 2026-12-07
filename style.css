@@ -1661,3 +1661,22 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .rr-cond li { padding: 2px 0; }
 .rr-cond li.rr-diff { color: #fff; font-weight: 800; background: rgba(46, 229, 157, 0.14); border-radius: 6px; padding: 2px 6px; margin: 2px -6px; }
 .sl-readout { text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 0; min-height: 1.4em; }
+
+/* Breed the Pea */
+.br-parents { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 10px; }
+.br-x { font-size: 1.6rem; font-weight: 800; color: #A9B4D6; }
+.br-parent { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); min-width: 0; }
+.br-parent-title { display: flex; justify-content: space-between; align-items: center; margin: 0; gap: 6px; }
+.br-fixed { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #A9B4D6; }
+.br-fixed .icon { width: 14px; height: 14px; }
+.br-mini { display: block; width: 80px; height: 44px; margin: 4px auto; }
+.br-gene { margin-top: 6px; }
+.br-gene-name { display: block; font-size: 0.78rem; color: #A9B4D6; margin-bottom: 4px; text-align: center; }
+.br-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.br-opt { justify-content: center; padding: 8px 0; min-height: 40px; font-weight: 800; font-size: 0.95rem; }
+.br-opt[aria-checked="true"] { color: var(--bg); background: var(--green); border-color: var(--green); }
+.br-opt:disabled { opacity: 0.75; cursor: default; }
+.br-out { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.br-out[hidden] { display: none; }
+.br-out svg { width: 100%; display: block; }
+@media (min-width: 760px) { .br-out { grid-template-columns: 1fr 1fr; align-items: start; } }

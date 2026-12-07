@@ -129,6 +129,10 @@ assert.deepStrictEqual(fromV18.minigames["chemistry/equilibrium"].best, {}, "Equ
 const fromV19 = E.normalizeState(JSON.parse(JSON.stringify({ ...fromV18, version: 19 })));
 assert.deepStrictEqual(fromV19.minigames["physics/orbit"].best, { All: 9 });
 assert.deepStrictEqual(fromV19.minigames["chemistry/rates"].best, {}, "Reaction Racer starts empty");
+// A version 20 save: Breed the Pea starts empty
+const fromV20 = E.normalizeState(JSON.parse(JSON.stringify({ ...fromV19, version: 20 })));
+assert.deepStrictEqual(fromV20.minigames["physics/orbit"].best, { All: 9 });
+assert.deepStrictEqual(fromV20.minigames["biology/breed"].best, {}, "Breed the Pea starts empty");
 // A save from a newer version than this app knows about is not trusted (starts fresh)
 assert.strictEqual(E.normalizeState({ ...v5Save, version: E.VERSION + 1 }).xp, 0);
 delete globalThis.localStorage;
