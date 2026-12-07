@@ -1704,3 +1704,11 @@ button.dna-codon:hover:not(:disabled) { background: rgba(255, 179, 0, 0.15); col
 .ns-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.5); }
 .ns-bark[aria-checked="true"], .ns-switch[aria-pressed="true"] { color: var(--bg); background: var(--green); border-color: var(--green); }
 .ns-bark:disabled { opacity: 0.8; cursor: default; }
+
+/* Food Web Balancer */
+.fw-stage { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.fw-stage svg { width: 100%; display: block; }
+@media (min-width: 760px) { .fw-stage { grid-template-columns: 1fr 1.3fr; } }
+.fw-sliders { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 6px; }
+.fw-sliders > * { min-width: 0; }
+@media (min-width: 900px) { .fw-sliders { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
