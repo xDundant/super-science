@@ -41,6 +41,7 @@
       "biology/enzyme": { perTuned: 4, fastBonus: 2, fastAttempts: 3 }, // Enzyme Tuner: per enzyme tuned, +2 if within 3 tests
       "biology/selection": { perSolved: 4 },              // Natural Selection Challenge: per solved level
       "biology/foodweb": { perSolved: 4 },                // Food Web Balancer: per solved level
+      "biology/osmosis": { perCorrect: 3 },               // Osmosis Challenge: per correct round
     },
 
     // Daily streak bonus, added the first time you earn XP on a new day.
