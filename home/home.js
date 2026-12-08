@@ -1,6 +1,6 @@
 /* Super Science: the personalised home screen.
- * Top to bottom: greeting + streak line, dashboard cards (Continue, Up next, Progress, Streak,
- * Daily challenge "coming soon"), then the concept grid ("Your subjects" + "Explore more", or one
+ * Top to bottom: greeting + streak line, dashboard cards (Continue, Up next, Progress, Streak),
+ * then the concept grid ("Your subjects" + "Explore more", or one
  * list with filter chips when Explore everything is on). The rules live in home/logic.js.
  */
 (function () {
@@ -10,7 +10,7 @@
   let filter = "All"; // subject filter chip (Explore everything mode), remembered while the app is open
 
   function card(c, state, i) {
-    const b = H.badge(c.id, state, !!SS.questions[c.id]);
+    const b = H.badge(c, state, !!SS.questions[c.id]);
     const badge = b === "perfect"
       ? `<span class="badge badge-perfect" title="Perfect score on its questions">${SS.icon("check")}<span class="sr-only">Perfect score</span></span>`
       : b === "new" ? `<span class="badge badge-new">New</span>` : "";
@@ -116,11 +116,6 @@
             </ol>
           </div>
 
-          <div class="dash-card dash-daily is-soon rise" style="--i:${n++}" aria-disabled="true">
-            <span class="dash-label">${SS.icon("calendar-days")}Daily challenge</span>
-            <span class="dash-mid">A new puzzle every day</span>
-            <span class="soon-badge">Coming soon</span>
-          </div>
         </div>
 
         <div class="home-grid">${grid(state)}</div>

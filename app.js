@@ -27,13 +27,15 @@
   // A page with a back link and a titled card. fill(section) adds the content
   // and may return a cleanup function.
   // back = where the "←" link goes: { route, label } (route "home" is the home screen)
-  function renderPage(title, fill, back = { route: "home", label: "All concepts" }) {
+  // subtitle (optional) = a line under the heading (a concept's question from its card)
+  function renderPage(title, fill, back = { route: "home", label: "All concepts" }, subtitle = "") {
     document.title = `${title} · ${SITE_TITLE}`;
     const backHref = back.route === "home" ? "#" : "#" + back.route;
     app.innerHTML = `
       <a class="back" href="${backHref}">← ${escapeHTML(back.label)}</a>
       <section class="concept" aria-labelledby="concept-title">
         <h2 class="concept-title" id="concept-title" tabindex="-1">${escapeHTML(title)}</h2>
+        ${subtitle && subtitle !== title ? `<p class="concept-sub">${escapeHTML(subtitle)}</p>` : ""}
       </section>`;
 
     app.querySelector(".back").addEventListener("click", (e) => {
@@ -48,7 +50,8 @@
   }
 
   function renderConcept(concept) {
-    renderPage(concept.title, (section) => {
+    // Heading = the plain name ("Punnett squares"); subtitle = the question from its card
+    renderPage(concept.name || concept.title, (section) => {
       const undo = concept.render(section);
       SS.renderQuiz(app, concept.id); // "Test yourself" card, if this concept has questions
       if (SS.xp) {
@@ -59,7 +62,7 @@
       let undoHint = null;
       if (SS.pendingSliderHint) { SS.pendingSliderHint = false; undoHint = SS.sliderHint(section); }
       return () => { if (typeof undo === "function") undo(); if (undoHint) undoHint(); };
-    });
+    }, undefined, concept.title);
   }
 
   function route() {

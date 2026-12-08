@@ -63,10 +63,21 @@
     return days;
   }
 
-  // A concept card's badge: "perfect" (✓, its questions scored 5/5), "new" (never opened) or null
-  function badge(conceptId, state, hasQuestions = true) {
-    if (hasQuestions && state.perfectConcepts.includes(conceptId)) return "perfect";
-    if (!state.seenConcepts.includes(conceptId)) return "new";
+  // How many whole days ago a concept was added ("YYYY-MM-DD" in its data file), counted in local days
+  const NEW_FOR_DAYS = 14;
+  function daysSinceAdded(added, now = new Date()) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(added || "");
+    if (!m) return Infinity; // no date: never "New"
+    const then = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((today - then) / 86400000);
+  }
+
+  // A concept card's badge: "perfect" (✓, its questions scored 5/5), "new" (added in the last 14 days and not
+  // opened yet) or null. concept = { id, added }
+  function badge(concept, state, hasQuestions = true, now = new Date()) {
+    if (hasQuestions && state.perfectConcepts.includes(concept.id)) return "perfect";
+    if (!state.seenConcepts.includes(concept.id) && daysSinceAdded(concept.added, now) < NEW_FOR_DAYS) return "new";
     return null;
   }
 
@@ -95,7 +106,7 @@
     return { title, line };
   }
 
-  const HOME = { SUBJECTS, activeSubjects, firstConcept, continueConcept, upNext, progress, streakStrip, badge, sections, greeting };
+  const HOME = { SUBJECTS, activeSubjects, firstConcept, continueConcept, upNext, progress, streakStrip, NEW_FOR_DAYS, daysSinceAdded, badge, sections, greeting };
   if (typeof module !== "undefined" && module.exports) module.exports = HOME;
   if (typeof window !== "undefined" && window.SuperScience) window.SuperScience.homeLogic = HOME;
 })();

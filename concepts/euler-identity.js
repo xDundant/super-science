@@ -18,6 +18,8 @@
 
   SS.register({
     id: "euler-identity",
+    name: "Euler's identity", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "How can e, i and π make zero?",
     description: "Spin a point round a circle and land on maths' most famous equation.",
     tag: "Maths",

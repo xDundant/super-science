@@ -58,6 +58,8 @@
 
   SS.register({
     id: "taylor",
+    name: "Taylor series", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-23",   // first published (for the "New" badge: 14 days)
     title: "Taylor series of sin(x)",
     description: "Build sin(x) out of simple powers of x, one term at a time.",
     tag: "Maths",

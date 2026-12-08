@@ -41,6 +41,8 @@
 
   SS.register({
     id: "terminal-velocity",
+    name: "Terminal velocity", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Why don't skydivers keep speeding up?",
     description: "Gravity pulls, air pushes back harder and harder, until they balance.",
     tag: "Physics",

@@ -19,6 +19,8 @@
 
   SS.register({
     id: "euler-e",
+    name: "The number e", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Can interest make $1 grow forever?",
     description: "Compound $1 more and more often and watch it hit a mysterious ceiling: e.",
     tag: "Maths",

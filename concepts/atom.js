@@ -50,6 +50,8 @@
 
   SS.register({
     id: "atom",
+    name: "Atom builder", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "What turns one element into another?",
     description: "Add protons, neutrons and electrons to build any of the first 20 elements.",
     tag: "Chemistry",

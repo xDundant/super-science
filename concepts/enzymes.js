@@ -42,6 +42,8 @@
 
   SS.register({
     id: "enzymes",
+    name: "Enzyme activity", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "What happens when you cook an enzyme?",
     description: "Change temperature and pH to see when an enzyme works best, or breaks for good.",
     tag: "Biology",

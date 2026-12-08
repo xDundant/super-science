@@ -26,6 +26,8 @@
 
   SS.register({
     id: "gas",
+    name: "The ideal gas law", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Why does a balloon shrink in the cold?",
     description: "Heat or squeeze a box of bouncing particles and watch the pressure change.",
     tag: "Chemistry",

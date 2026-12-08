@@ -31,6 +31,8 @@
 
   SS.register({
     id: "vectors",
+    name: "Vectors", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Adding vectors",
     description: "Put two arrows tip to tail and see where you end up.",
     tag: "Maths",

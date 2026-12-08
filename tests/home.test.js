@@ -137,9 +137,24 @@ assert.deepStrictEqual(H.activeSubjects(st({ subjects: ["Maths"] })), ["Maths"])
 
 /* ---------- Badges and greeting ---------- */
 const b = st({ seenConcepts: ["taylor", "vectors"], perfectConcepts: ["vectors"] });
-assert.strictEqual(H.badge("ph", b), "new");
-assert.strictEqual(H.badge("taylor", b), null);
-assert.strictEqual(H.badge("vectors", b), "perfect");
+// "New" only for a concept added in the last 14 days that hasn't been opened yet
+const added = (id, date) => ({ id, added: date });
+const today = new Date(2026, 11, 8, 15, 0, 0); // 8 Dec 2026, afternoon
+assert.strictEqual(H.daysSinceAdded("2026-12-08", today), 0);
+assert.strictEqual(H.daysSinceAdded("2026-11-25", today), 13);
+assert.strictEqual(H.daysSinceAdded("2026-11-24", today), 14);
+assert.strictEqual(H.badge(added("ph", "2026-11-25"), b, true, today), "new", "13 days old and unopened: New");
+assert.strictEqual(H.badge(added("ph", "2026-11-24"), b, true, today), null, "14 days old: no badge");
+assert.strictEqual(H.badge(added("ph", "2026-11-25"), b, true, new Date(2026, 11, 9, 9)), null, "the day after: no badge");
+assert.strictEqual(H.badge(added("ph", undefined), b, true, today), null, "no date: no badge");
+assert.strictEqual(H.badge(added("taylor", "2026-12-07"), b, true, today), null, "already opened: no badge");
+assert.strictEqual(H.badge(added("vectors", "2020-01-01"), b, true, today), "perfect", "the perfect tick is unchanged");
+// every concept file has a valid added date
+for (const f of fs.readdirSync(path.join(root, "concepts"))) {
+  const src = fs.readFileSync(path.join(root, "concepts", f), "utf8");
+  assert.ok(/added: "\d{4}-\d{2}-\d{2}"/.test(src), `${f} has an added date`);
+  assert.ok(/name: "[^"]+"/.test(src), `${f} has a plain name`);
+}
 assert.strictEqual(H.greeting(st({ goal: "hsc" }), day(0)).title, "Ready to revise?");
 assert.strictEqual(H.greeting(st({ goal: "curious" }), day(0)).title, "Ready to explore?");
 assert.ok(H.greeting(st({}), day(0)).line.includes("first XP"), "friendly line for a brand-new user");

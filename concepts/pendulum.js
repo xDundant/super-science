@@ -36,6 +36,8 @@
 
   SS.register({
     id: "pendulum",
+    name: "The pendulum", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Does a bigger swing take longer?",
     description: "Race a real pendulum against the textbook formula and watch them drift apart.",
     tag: "Physics",

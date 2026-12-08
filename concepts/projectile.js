@@ -25,6 +25,8 @@
 
   SS.register({
     id: "projectile",
+    name: "Projectile motion", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Projectile motion",
     description: "Launch a ball and find the angle that sends it furthest.",
     tag: "Physics",

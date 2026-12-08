@@ -66,6 +66,8 @@
 
   SS.register({
     id: "natural-selection",
+    name: "Natural selection", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "Can a hungry bird change a whole species?",
     description: "Predators eat the bugs that stand out. Watch the population change colour.",
     tag: "Biology",

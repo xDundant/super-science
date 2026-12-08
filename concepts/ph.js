@@ -38,6 +38,8 @@
 
   SS.register({
     id: "ph",
+    name: "The pH scale", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "How much more acidic is lemon juice than water?",
     description: "Slide along the pH scale. Every step is ten times stronger.",
     tag: "Chemistry",

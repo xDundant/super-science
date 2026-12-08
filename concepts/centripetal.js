@@ -16,6 +16,8 @@
 
   SS.register({
     id: "centripetal",
+    name: "Centripetal force", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "What happens if you let go of the string?",
     description: "Swing a ball in a circle, feel the pull to the centre, then release it.",
     tag: "Physics",

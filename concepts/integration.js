@@ -21,6 +21,8 @@
 
   SS.register({
     id: "integration",
+    name: "Integration", // plain name: the page heading (the card shows the question below)
+    added: "2026-11-25",   // first published (for the "New" badge: 14 days)
     title: "How far does a speeding-up car travel?",
     description: "Chop the area under a speed graph into strips and watch the error vanish.",
     tag: "Maths",
