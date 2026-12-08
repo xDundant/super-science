@@ -1,5 +1,6 @@
 /* Super Science: home screen + simple hash routing.
  *   (no hash)    -> welcome screen (brand-new users, once) or the personalised home (home/)
+ *   #home        -> the same (where the welcome screen lands when it's finished)
  *   #taylor etc. -> that concept
  * Concepts come from SuperScience.register(...) in concepts/*.js.
  */
@@ -93,6 +94,7 @@
   }
 
   window.addEventListener("hashchange", route);
+  SS.route = route; // so the welcome screen can show Home after replacing its history entry
   route();
 
   /* ---------- Offline support (service worker) ---------- */

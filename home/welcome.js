@@ -1,5 +1,5 @@
 /* Super Science: first-run welcome screen (brand-new users only) and the "Drag this!" hint.
- *   SS.renderWelcome(app)   two quick questions, then straight into a concept
+ *   SS.renderWelcome(app)   two quick questions, then Home (#home)
  *   SS.sliderHint(section)  a friendly bubble pointing at the first slider; fades after first use
  * Nothing personal is asked. Choices are saved on this device by SuperScience.xp (xp/storage.js).
  */
@@ -53,9 +53,11 @@
 
     function finish(answers) {
       SS.xp.completeOnboarding(answers);
-      SS.pendingSliderHint = true; // show "Drag this!" on the concept we open next
-      const subjects = answers.skipped ? [] : [...picked];
-      location.hash = "#" + H.firstConcept(SS.concepts, subjects);
+      SS.pendingSliderHint = true; // show "Drag this!" on the first concept they open
+      // Land on Home. replaceState swaps the welcome screen's history entry for #home (so Back doesn't return to
+      // a finished welcome screen), then the router draws Home.
+      history.replaceState(null, "", "#home");
+      SS.route();
     }
     app.querySelector('[data-act="go"]').addEventListener("click", () => finish({ subjects: [...picked], goal }));
     app.querySelector('[data-act="skip"]').addEventListener("click", () => finish({ skipped: true }));
