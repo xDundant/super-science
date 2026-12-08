@@ -40,6 +40,21 @@ for (const version of [1, 2, 3, 4]) {
   assert.ok(E.needsOnboarding(empty), `v${version} save with nothing in it: still brand new`);
 }
 
+/* ---------- The first-time guided tour (save version 26: tourDone) ---------- */
+assert.ok(E.VERSION >= 26, "save has tourDone (v26+)");
+assert.strictEqual(fresh.tourDone, false, "a brand-new user hasn't seen the tour");
+assert.strictEqual(E.completeOnboarding(fresh, { skipped: true }).tourDone, false, "finishing the welcome screen doesn't count as the tour");
+const toured = E.finishTour(E.completeOnboarding(fresh, { goal: "hsc" }));
+assert.strictEqual(toured.tourDone, true);
+assert.strictEqual(fresh.tourDone, false, "finishTour doesn't change the original");
+assert.strictEqual(E.normalizeState(JSON.parse(JSON.stringify(toured))).tourDone, true, "tourDone survives save + load");
+assert.strictEqual(E.normalizeState({ ...JSON.parse(JSON.stringify(toured)), tourDone: "yes" }).tourDone, false, "only true counts");
+// Older saves: anyone past the welcome screen counts as having seen it (existing players don't get it out of the blue)
+assert.strictEqual(E.normalizeState({ version: 25, xp: 0, onboardingDone: true }).tourDone, true, "v25, welcome done: no tour");
+assert.strictEqual(E.normalizeState({ version: 25, xp: 0, onboardingDone: false }).tourDone, false, "v25, welcome not done yet: tour after it");
+assert.strictEqual(E.normalizeState({ version: 4, xp: 120, seenConcepts: ["vectors"] }).tourDone, true, "v4 player with progress: no tour");
+assert.strictEqual(E.normalizeState({ version: 4, xp: 0 }).tourDone, false, "v4 empty save: still brand new");
+
 /* ---------- Skip and Let's go ---------- */
 const skipped = E.completeOnboarding(fresh, { skipped: true });
 assert.deepStrictEqual(skipped.subjects, ALL, "Skip picks all four subjects");

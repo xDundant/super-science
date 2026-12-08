@@ -11,10 +11,12 @@
   // 3 added best scores for the other four minigames;
   // 4 added the subject "signature" games (their ids include the subject, e.g. "physics/target");
   // 5 added personalisation: subjects, goal, onboardingDone, exploreEverything, lastConceptId, activityByDate;
-  // 6+ each add a new physics signature game's best score (6 = Orbit Launcher, 7 = Charge Steering, 8 = Collision Predictor, 9 = Energy Coaster, 10 = Laser Refraction; 11+ maths: 11 = Unit Circle Sprint, 12 = Riemann Hunter, 13 = Slope Detective, 14 = Pattern Hunter, 15 = Exponential Escape; 16+ chemistry: 16 = Titration Timing, 17 = Mole Master, 18 = Trend Tapper, 19 = Equilibrium Balancer, 20 = Reaction Racer; 21+ biology: 21 = Breed the Pea, 22 = Enzyme Tuner, 23 = Natural Selection Challenge, 24 = Food Web Balancer, 25 = Osmosis Challenge).
+  // 6+ each add a new physics signature game's best score (6 = Orbit Launcher, 7 = Charge Steering, 8 = Collision Predictor, 9 = Energy Coaster, 10 = Laser Refraction; 11+ maths: 11 = Unit Circle Sprint, 12 = Riemann Hunter, 13 = Slope Detective, 14 = Pattern Hunter, 15 = Exponential Escape; 16+ chemistry: 16 = Titration Timing, 17 = Mole Master, 18 = Trend Tapper, 19 = Equilibrium Balancer, 20 = Reaction Racer; 21+ biology: 21 = Breed the Pea, 22 = Enzyme Tuner, 23 = Natural Selection Challenge, 24 = Food Web Balancer, 25 = Osmosis Challenge);
+  // 26 added tourDone (the first-time guided tour on Home).
   // Older saves are upgraded in normalizeState(), so nobody loses progress.
-  const VERSION = 25;
+  const VERSION = 26;
   const PERSONAL_VERSION = 5; // the first version with the personalisation fields
+  const TOUR_VERSION = 26;    // the first version with tourDone
   const SUBJECTS = ["Maths", "Physics", "Chemistry", "Biology"];
   const GOALS = ["hsc", "curious"];      // "HSC revision" / "Just curious"
   const ACTIVITY_DAYS = 60;              // how many days of activityByDate to keep
@@ -118,6 +120,7 @@
       exploreEverything: false,  // true = ignore the chosen subjects and show everything
       lastConceptId: null,       // the concept opened most recently (for "Continue")
       activityByDate: {},        // days XP was earned: { "2026-11-30": 35 } (XP that day; 0 = amount unknown)
+      tourDone: false,           // true once the first-time guided tour was finished or skipped (version 26)
     };
   }
 
@@ -175,6 +178,9 @@
       }
     }
     s.activityByDate = pruneActivity(s.activityByDate);
+    // The guided tour (version 26). Older saves: anyone who already got past the welcome screen counts as
+    // having seen it, so existing players don't get the tour out of the blue.
+    s.tourDone = raw.version >= TOUR_VERSION ? raw.tourDone === true : s.onboardingDone;
     return s;
   }
 
@@ -216,6 +222,11 @@
     if (typeof prefs.exploreEverything === "boolean") s.exploreEverything = prefs.exploreEverything;
     s.onboardingDone = true;
     return s;
+  }
+
+  // The first-time tour was finished or skipped: don't show it again automatically
+  function finishTour(state) {
+    return Object.assign(JSON.parse(JSON.stringify(state)), { tourDone: true });
   }
 
   // Remember the concept just opened (for "Continue" and "Up next")
@@ -328,7 +339,7 @@
   }
 
   const ENGINE = {
-    CONFIG, VERSION, GAMES, SUBJECTS, GOALS, needsOnboarding, completeOnboarding, setPreferences, visitConcept, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
+    CONFIG, VERSION, GAMES, SUBJECTS, GOALS, needsOnboarding, completeOnboarding, setPreferences, visitConcept, finishTour, xpToLevelUp, totalXPForLevel, rankFor, levelInfo, aurasForLevel,
     dateKey, streakBonus, currentStreak, freshState, normalizeState, award, chooseAura, recordMinigame, minigameXPLeft,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = ENGINE;

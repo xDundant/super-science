@@ -1,11 +1,12 @@
 {
   "name": "super-science-dev-tools",
   "private": true,
-  "description": "Developer tools only (not part of the website): the emoji / icon check and the icon sprite builder.",
+  "description": "Developer tools only (not part of the website): the emoji / icon check, the guided tour test and the icon sprite builder.",
   "scripts": {
     "check": "node check-ui.js",
     "screenshots": "node check-ui.js after",
-    "sprite": "node make-sprite.js"
+    "sprite": "node make-sprite.js",
+    "test:tour": "node tour.test.js"
   },
   "devDependencies": {
     "lucide-static": "1.87.0",

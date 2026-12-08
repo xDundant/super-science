@@ -1,7 +1,7 @@
 /* Super Science service worker: makes the app work offline.
  * When you change any file, bump CACHE_VERSION so phones get the new version.
  */
-const CACHE_VERSION = "super-science-v46";
+const CACHE_VERSION = "super-science-v47";
 const FILES = [
   "./",
   "index.html",
@@ -107,6 +107,7 @@ const FILES = [
   "home/logic.js",
   "home/welcome.js",
   "home/home.js",
+  "home/tour.js",
   "nav.js",
   "app.js",
   "manifest.json",

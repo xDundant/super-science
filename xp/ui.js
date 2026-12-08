@@ -350,9 +350,10 @@
   const completeOnboarding = (answers) => update(Engine.completeOnboarding(state, answers));
   const setPreferences = (prefs) => update(Engine.setPreferences(state, prefs));
   const visitConcept = (id) => { if (state.lastConceptId !== id) update(Engine.visitConcept(state, id)); };
+  const finishTour = () => { if (!state.tourDone) update(Engine.finishTour(state)); };
 
   SS.xp = {
-    needsOnboarding, completeOnboarding, setPreferences, visitConcept,
+    needsOnboarding, completeOnboarding, setPreferences, visitConcept, finishTour,
     award,
     recordMinigame,
     minigameXPLeft: () => Engine.minigameXPLeft(state),

@@ -47,6 +47,7 @@
         <li><a class="sb-item" href="#games" data-route="games"><span class="sb-ico">${SS.icon("gamepad-2")}</span>Minigames</a></li>
         <li><a class="sb-item" href="#profile" data-route="profile"><span class="sb-ico">${SS.icon("user")}</span>Profile</a></li>
         <li><button type="button" class="sb-item" data-sound-toggle="label"></button></li>
+        <li><button type="button" class="sb-item" data-act="tour"><span class="sb-ico">${SS.icon("rotate-ccw")}</span>Replay tour</button></li>
       </ul>
       <a class="sb-power" href="#profile" data-route="profile-bar">
         <span class="sb-power-top"><b class="sb-rank"></b><span class="sb-level"></span><span class="sb-streak"></span></span>
@@ -142,6 +143,7 @@
     const toggle = e.target.closest(".sb-toggle");
     if (toggle) return setExpanded(toggle, toggle.getAttribute("aria-expanded") !== "true");
     if (e.target.closest(".sb-close")) return closeDrawer(true);
+    if (e.target.closest('[data-act="tour"]')) { closeDrawer(false); if (SS.tour) SS.tour.replay(); return; }
     // Choosing a page closes the drawer; the router then moves focus to the new page's heading.
     if (e.target.closest("a[href]")) closeDrawer(false);
   });
